@@ -20,8 +20,8 @@ this SDK).
   the rules with the web cookbook for all 355 recipes (CHANGELOG).
 - Release groundwork is in the repository and NOTHING has been run: `expo-updates`,
   `eas.json`, manual recipes in `.eas/workflows/` (`docs/AUTOMATION.md`,
-  `docs/OTA_UPDATES.md`), store and privacy drafts (PROPOSED). Open: the owner's icon
-  choice, the Expo project, the App Store Connect record (`ROADMAP.md` rows 9 to 12).
+  `docs/OTA_UPDATES.md`), store and privacy drafts (PROPOSED). The icon is chosen (D-009). Open: the Expo
+  project, the App Store Connect record (`ROADMAP.md` rows 9 to 12).
 - `src/data/youAsked.ts` holds only real requests that were built; it is empty.
 - Purchases, accounts and servers: none. See D-004.
 

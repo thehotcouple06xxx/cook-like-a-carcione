@@ -22,3 +22,4 @@
   follows the app version), `eas.json`, three manual recipes in `.eas/workflows/`,
   `docs/AUTOMATION.md`, `docs/OTA_UPDATES.md`; drafts of the store listing and privacy
   page (PROPOSED). Three icon choices drawn for the owner.
+- 2026-12-07: app icon and splash picture (D-009, the owner's choice: pot badge with a C).
