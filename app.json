@@ -11,8 +11,8 @@
       "icon": "./assets/expo.icon",
       "bundleIdentifier": "com.cooklikeacarcione.app",
       "supportsTablet": true,
-      "config": {
-        "usesNonExemptEncryption": false
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
@@ -45,6 +45,9 @@
       "typedRoutes": false,
       "reactCompiler": true
     },
-    "backgroundColor": "#141414"
+    "backgroundColor": "#141414",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    }
   }
 }

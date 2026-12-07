@@ -1,0 +1,27 @@
+# Over-the-air update to the "production" channel (no store build is spent).
+# MANUAL ONLY. There is no "on:" block on purpose, so nothing here runs by itself.
+# Run it only on the owner's word, and only for changes that docs/OTA_UPDATES.md allows
+# (TypeScript, text, numbers, pictures; never anything native).
+# Start it from a git ref on GitHub (main), never from local files on a computer.
+# The checks run first; if a test fails, nothing is published.
+name: Publish over-the-air update (production)
+
+jobs:
+  check:
+    name: Tests and type check
+    steps:
+      - uses: eas/checkout
+      - uses: eas/install_node_modules
+      - name: Validate
+        run: npm run validate
+
+  publish:
+    name: Publish to production
+    type: update
+    needs: [check]
+    # Production updates come from main only.
+    if: ${{ github.ref_name == 'main' }}
+    environment: production
+    params:
+      channel: production
+      platform: ios

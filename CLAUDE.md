@@ -16,8 +16,12 @@ this SDK).
   eat"), Shopping (combined totals, cook days, cooking plan, freeze and thaw notes),
   Make ("What can I make?"), Macros (targets, My day), More (ideas, photo credits, How
   it works). Recipe page and cook mode (screen stays awake). Everything a person saves
-  is one AsyncStorage entry (`src/state/store.tsx`). Not built yet: icon, store page,
-  Expo project, updates, build recipe (`ROADMAP.md` rows 9 to 12).
+  is one AsyncStorage entry (`src/state/store.tsx`). An independent review compared
+  the rules with the web cookbook for all 355 recipes (CHANGELOG).
+- Release groundwork is in the repository and NOTHING has been run: `expo-updates`,
+  `eas.json`, manual recipes in `.eas/workflows/` (`docs/AUTOMATION.md`,
+  `docs/OTA_UPDATES.md`), store and privacy drafts (PROPOSED). Open: the owner's icon
+  choice, the Expo project, the App Store Connect record (`ROADMAP.md` rows 9 to 12).
 - `src/data/youAsked.ts` holds only real requests that were built; it is empty.
 - Purchases, accounts and servers: none. See D-004.
 
@@ -55,5 +59,9 @@ small, and count the month's builds across all Expo projects first.
 - No secrets in the repository. No servers, accounts or analytics unless a decision is
   APPROVED.
 - Product features reach `main` only through a pull request the owner approves.
+- The recipes in `.eas/workflows/` are manual only. Never add an `on:` block or an
+  `eas-build-*` pull request label. Publish an over-the-air update only on the owner's
+  word after his phone try (`docs/OTA_UPDATES.md`); a pull request that changes anything
+  native raises `version` in `app.json`.
 - Keep `DECISIONS.md`, `ROADMAP.md` and `CHANGELOG.md` true to the code in the same
   commit. Labels: PROPOSED, APPROVED, IN PROGRESS, IMPLEMENTED, TESTED, RELEASED.

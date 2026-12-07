@@ -18,3 +18,7 @@
   cook it"; number fields under the keyboard; VoiceOver now says the step in cook mode;
   chip contrast; large-text clipping on round buttons and tabs; freeze and thaw advice
   for fish and more cuts (D-008). 48 tests.
+- 2026-12-07: release groundwork, nothing run: `expo-updates` installed (runtime version
+  follows the app version), `eas.json`, three manual recipes in `.eas/workflows/`,
+  `docs/AUTOMATION.md`, `docs/OTA_UPDATES.md`; drafts of the store listing and privacy
+  page (PROPOSED). Three icon choices drawn for the owner.
