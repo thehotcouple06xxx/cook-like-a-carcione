@@ -32,7 +32,10 @@ export default function RootLayout() {
     <SavedProvider>
       <StatusBar style="light" />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: C.paper } }}>
-        <Stack.Screen name="index" />
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="avoid" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="ideas" />
+        <Stack.Screen name="credits" />
         <Stack.Screen name="recipe/[id]" />
         <Stack.Screen name="cook/[id]" options={{ presentation: 'fullScreenModal', contentStyle: { backgroundColor: C.black } }} />
       </Stack>

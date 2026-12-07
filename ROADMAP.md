@@ -9,11 +9,11 @@ The web cookbook in the handoff package (`reference/web/index.html`) is the work
 | 1 | Browse: chapters, meal tabs, filter chips, search, favourites | IMPLEMENTED (browser only) |
 | 2 | Recipe page: scaler, 1 serving, cooking for one, swaps, other ways, tags, heat, storage, nutrition estimate, photo credit | IMPLEMENTED (browser only) |
 | 3 | Cook mode: one step at a time, large text, screen stays awake | IMPLEMENTED (browser only; keep-awake needs a phone) |
-| 4 | "I don't eat..." filter (rule and tests exist in `src/core/browse.ts`; no screen yet) | IN PROGRESS |
-| 5 | Shopping list: combined totals, cook days, cooking plan with thaw and freeze notes | not started |
-| 6 | What can I make? (gear and pantry) | not started |
-| 7 | Macros: targets, My day, fits what's left | not started |
-| 8 | Suggest an idea, "You asked, we built it", photo credits page, about | not started |
+| 4 | "I don't eat..." choices: hides recipes unless a swap is written, swap shown first | IMPLEMENTED (browser only) |
+| 5 | Shopping list: combined totals, cook days, cooking plan with thaw and freeze notes, send the list | IMPLEMENTED (browser only) |
+| 6 | What can I make? (gear and pantry, Cook now / Almost there) | IMPLEMENTED (browser only) |
+| 7 | Macros: targets, My day, fits what's left, high-protein picks | IMPLEMENTED (browser only) |
+| 8 | Suggest an idea, "You asked, we built it" (empty until a real request is built), photo credits, How it works | IMPLEMENTED (browser only; the email button needs a phone) |
 | 9 | App icon, splash, store text, privacy and support page | not started |
 | 10 | Over-the-air updates, build recipe (`eas.json`, `.eas/workflows/`), Expo project, App Store Connect record | not started (needs the owner) |
 | 11 | Independent review, iPad pass, VoiceOver and large-text pass | not started |

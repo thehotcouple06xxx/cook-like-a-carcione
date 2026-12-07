@@ -3,7 +3,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { avoidState, FILTERS, isFiltered, matches, MEALS, type BrowseQuery } from '@/core/browse';
+import { AVOID, avoidState, FILTERS, isFiltered, matches, MEALS, type BrowseQuery } from '@/core/browse';
 import type { Recipe } from '@/core/types';
 import { BOOK, RECIPES } from '@/data/cookbook';
 import { useSaved } from '@/state/store';
@@ -11,22 +11,22 @@ import { Chip } from '@/ui/kit';
 import { RecipeCard } from '@/ui/RecipeCard';
 import { C, F } from '@/ui/theme';
 
-const NO_AVOID: ReadonlySet<string> = new Set();
+const AVOID_LABEL = new Map(AVOID.map((a) => [a[0], a[1]]));
 const BY_CHAPTER = BOOK.chapters.map(([name, desc]) => ({ name, desc, recipes: RECIPES.filter((r) => r.ch === name) }));
 
 export default function Browse() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
-  const { favorites, toggleFavorite } = useSaved();
+  const { favorites, toggleFavorite, avoid } = useSaved();
   const [text, setText] = useState('');
   const [meal, setMeal] = useState('');
   const [chapter, setChapter] = useState('');
   const [filters, setFilters] = useState<ReadonlySet<string>>(new Set());
 
   const query: BrowseQuery = useMemo(
-    () => ({ text, meal, chapter, filters, favorites, avoid: NO_AVOID }),
-    [text, meal, chapter, filters, favorites],
+    () => ({ text, meal, chapter, filters, favorites, avoid }),
+    [text, meal, chapter, filters, favorites, avoid],
   );
   const filtered = isFiltered(query);
   const hits = useMemo(() => (filtered ? RECIPES.filter((r) => matches(r, query)) : []), [filtered, query]);
@@ -39,6 +39,10 @@ export default function Browse() {
       else next.add(k);
       return next;
     });
+  const byChapter = useMemo(
+    () => (avoid.size ? BY_CHAPTER.map((c) => ({ ...c, recipes: c.recipes.filter((r) => avoidState(r, avoid).ok) })).filter((c) => c.recipes.length) : BY_CHAPTER),
+    [avoid],
+  );
   const clear = () => {
     setText('');
     setMeal('');
@@ -85,13 +89,19 @@ export default function Browse() {
           <Chip key={k} label={label} on={filters.has(k)} tone="ember" onPress={() => toggleFilter(k)} />
         ))}
       </ScrollView>
+      <Pressable onPress={() => router.push('/avoid')} accessibilityRole="button" style={[s.avoidRow, { marginHorizontal: side }]}>
+        <Text style={s.avoidText} numberOfLines={2}>
+          {avoid.size ? `I don't eat: ${[...avoid].map((k) => AVOID_LABEL.get(k) ?? k).join(', ')}` : "I don't eat… (hide what you can't have)"}
+        </Text>
+        <Text style={s.clear}>{avoid.size ? 'Change' : 'Set'}</Text>
+      </Pressable>
       {filtered ? (
         <View style={[s.resultRow, { marginHorizontal: side }]}>
           <Text style={s.result} accessibilityLiveRegion="polite">
             {hits.length} of {RECIPES.length} recipes{chapter ? ` · ${chapter}` : ''}
           </Text>
           <Pressable onPress={clear} accessibilityRole="button" hitSlop={10}>
-            <Text style={s.clear}>Clear all</Text>
+            <Text style={s.clear}>Clear filters</Text>
           </Pressable>
         </View>
       ) : null}
@@ -119,7 +129,7 @@ export default function Browse() {
               recipe={item}
               width={cardW}
               favorite={favorites.has(item.id)}
-              swap={avoidState(item, NO_AVOID).hit.length > 0}
+              swap={avoidState(item, avoid).hit.length > 0}
               onOpen={open}
               onStar={toggleFavorite}
             />
@@ -133,7 +143,7 @@ export default function Browse() {
     <FlatList
       key="chapters"
       style={s.page}
-      data={BY_CHAPTER}
+      data={byChapter}
       keyExtractor={(c) => c.name}
       ListHeaderComponent={header}
       contentContainerStyle={{ paddingBottom: insets.bottom + 32 }}
@@ -162,7 +172,7 @@ export default function Browse() {
             initialNumToRender={3}
             windowSize={3}
             renderItem={({ item: r }) => (
-              <RecipeCard recipe={r} width={railW} favorite={favorites.has(r.id)} onOpen={open} onStar={toggleFavorite} />
+              <RecipeCard recipe={r} width={railW} favorite={favorites.has(r.id)} swap={avoid.size > 0 && avoidState(r, avoid).hit.length > 0} onOpen={open} onStar={toggleFavorite} />
             )}
           />
         </View>
@@ -179,6 +189,8 @@ const s = StyleSheet.create({
   searchWrap: { marginTop: 14 },
   search: { backgroundColor: C.card, borderWidth: 1, borderColor: C.rule, borderRadius: 12, minHeight: 50, paddingHorizontal: 14, fontFamily: F.body, fontSize: 17, color: C.ink },
   row: { gap: 8, paddingTop: 12 },
+  avoidRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 12, backgroundColor: C.card, borderWidth: 1, borderColor: C.rule, borderRadius: 12, paddingHorizontal: 14, minHeight: 48, paddingVertical: 8 },
+  avoidText: { flex: 1, fontFamily: F.body, fontSize: 15, lineHeight: 20, color: C.muted },
   resultRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 14, marginBottom: 2 },
   result: { fontFamily: F.mono, fontSize: 13, color: C.muted, flex: 1 },
   clear: { fontFamily: F.bodyBold, fontSize: 15, color: C.accent },

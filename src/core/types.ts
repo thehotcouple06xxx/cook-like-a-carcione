@@ -44,10 +44,14 @@ export interface Recipe {
   time?: number;
   serves?: number;
   date?: string;
+  need?: string[][];
+  eq?: { parts: string[][][]; alt: string[] } | null;
 }
 
 export interface Cookbook {
   edition: string;
   chapters: Pair[];
   recipes: Recipe[];
+  pantry?: { groups: string[]; items: Triple[] };
+  tools?: Pair[];
 }

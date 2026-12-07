@@ -102,8 +102,9 @@ export interface BrowseQuery {
   avoid: ReadonlySet<string>;
 }
 
+/** True when the person searched or picked a filter. "I don't eat" choices alone keep the chapter view. */
 export function isFiltered(q: BrowseQuery): boolean {
-  return !!(q.text.trim() || q.filters.size || q.chapter || q.meal || q.avoid.size);
+  return !!(q.text.trim() || q.filters.size || q.chapter || q.meal);
 }
 
 export function matches(r: Recipe, q: BrowseQuery): boolean {

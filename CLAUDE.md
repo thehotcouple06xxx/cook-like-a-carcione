@@ -10,11 +10,15 @@ this SDK).
   355 recipes). Direction APPROVED by the owner (D-001 to D-006). Bundle id
   `com.cooklikeacarcione.app` (D-003). No Expo project, no App Store Connect record, no
   build yet.
-- Built so far (branch `claude/project-thread-ghf1ul`, IMPLEMENTED, seen in a desktop
-  browser only, never on a phone): browse (meal tabs, filter chips, search, chapters,
-  favourites), the recipe page (batch scaler, 1 serving, cooking for one, swaps, other
-  ways to cook, nutrition estimate, photo credit) and cook mode (one step at a time,
-  screen stays awake). Not built yet: see `ROADMAP.md`.
+- Built so far (branch `claude/project-thread-ghf1ul`, pull request 1, IMPLEMENTED, seen
+  in a desktop browser only, never on a phone): every feature of the web cookbook.
+  Five tabs: Recipes (meal tabs, filter chips, search, chapters, favourites, "I don't
+  eat"), Shopping (combined totals, cook days, cooking plan, freeze and thaw notes),
+  Make ("What can I make?"), Macros (targets, My day), More (ideas, photo credits, How
+  it works). Recipe page and cook mode (screen stays awake). Everything a person saves
+  is one AsyncStorage entry (`src/state/store.tsx`). Not built yet: icon, store page,
+  Expo project, updates, build recipe (`ROADMAP.md` rows 9 to 12).
+- `src/data/youAsked.ts` holds only real requests that were built; it is empty.
 - Purchases, accounts and servers: none. See D-004.
 
 ## Owner approvals required

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { avoidState } from '@/core/browse';
 import { scale } from '@/core/quantities';
 import { CONTAINS_LABEL, DIET_LABEL, portionLabel } from '@/core/text';
 import { photoFor, recipeById } from '@/data/cookbook';
@@ -33,7 +34,8 @@ export default function RecipeScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { favorites, toggleFavorite } = useSaved();
+  const { favorites, toggleFavorite, avoid, list, toggleList, setBatches, addToDay } = useSaved();
+  const [logged, setLogged] = useState('');
   /** 0 means "1 serving". */
   const [mult, setMult] = useState(1);
   const [portion, setPortion] = useState(1);
@@ -49,6 +51,13 @@ export default function RecipeScreen() {
   }
 
   const fav = favorites.has(r.id);
+  const onList = !!list[r.id];
+  const av = avoidState(r, avoid);
+  const swaps = (r.swaps ?? []).slice().sort((a, b) => Number(av.swapKeys.includes(b[0])) - Number(av.swapKeys.includes(a[0])));
+  const pickMult = (m: number) => {
+    setMult(m);
+    if (onList && m) setBatches(r.id, m);
+  };
   const one = mult === 0;
   const single = r.single ?? { type: 'batch' as const, ing: [], changes: [] };
   const cook = () => router.push({ pathname: '/cook/[id]', params: { id: r.id } });
@@ -97,7 +106,7 @@ export default function RecipeScreen() {
                 ))}
                 {r.contains?.length ? <Text style={s.containsLabel}>Contains:</Text> : null}
                 {(r.contains ?? []).map((c) => (
-                  <Tag key={c} label={CONTAINS_LABEL[c] ?? c} />
+                  <Tag key={c} label={CONTAINS_LABEL[c] ?? c} tone={av.hitTags.includes(c) ? 'ember' : undefined} />
                 ))}
               </View>
             ) : null}
@@ -107,7 +116,7 @@ export default function RecipeScreen() {
             <View style={s.scaler}>
               {r.single ? <Chip label="1 serving" on={one} onPress={() => setMult(0)} /> : null}
               {MULTS.map(([m, label]) => (
-                <Chip key={m} label={label} on={mult === m} onPress={() => setMult(m)} />
+                <Chip key={m} label={label} on={mult === m} onPress={() => pickMult(m)} />
               ))}
             </View>
 
@@ -169,7 +178,15 @@ export default function RecipeScreen() {
                 <Text style={s.small}>My portion</Text>
                 <View style={s.scaler}>
                   {PORTIONS.map((p) => (
-                    <Chip key={p} label={portionLabel(p)} on={portion === p} onPress={() => setPortion(p)} />
+                    <Chip
+                      key={p}
+                      label={portionLabel(p)}
+                      on={portion === p}
+                      onPress={() => {
+                        setPortion(p);
+                        setLogged('');
+                      }}
+                    />
                   ))}
                 </View>
                 <View style={s.tiles}>
@@ -190,7 +207,16 @@ export default function RecipeScreen() {
                     </View>
                   ))}
                 </View>
-                <Text style={s.fine}>Estimates, not medical advice.</Text>
+                <Button
+                  ghost
+                  label={logged || '+ My day'}
+                  onPress={() => {
+                    addToDay(r.id, portion);
+                    setLogged(`✓ Added ${portionLabel(portion)} serving`);
+                  }}
+                  style={{ marginTop: 12 }}
+                />
+                <Text style={s.fine}>Estimates, not medical advice. See your day on the Macros tab.</Text>
               </View>
             ) : null}
 
@@ -207,10 +233,10 @@ export default function RecipeScreen() {
                   ) : null}
                 </Box>
               ) : null}
-              {r.swaps?.length ? (
+              {swaps.length ? (
                 <Box title="Swaps" tone="ember">
-                  {r.swaps.map(([k, label, t]) => (
-                    <RichText key={k} lead={`${label}:`} text={t} style={s.body} />
+                  {swaps.map(([k, label, t]) => (
+                    <RichText key={k} lead={`${av.swapKeys.includes(k) ? '★ For you · ' : ''}${label}:`} text={t} style={s.body} />
                   ))}
                 </Box>
               ) : null}
@@ -276,7 +302,10 @@ export default function RecipeScreen() {
       </View>
 
       <View style={[s.bottomBar, { paddingBottom: insets.bottom + 10 }]}>
-        <Button label="▶  Start cooking" onPress={cook} style={s.cookBtn} />
+        <View style={s.cookBtn}>
+          <Button ghost label={onList ? '✓ On list' : '+ Shopping list'} onPress={() => toggleList(r.id, mult || 1)} style={{ flex: 1 }} />
+          <Button label="▶  Cook" onPress={cook} style={{ flex: 1 }} />
+        </View>
       </View>
     </View>
   );
@@ -324,5 +353,5 @@ const s = StyleSheet.create({
   round: { width: 46, height: 46, borderRadius: 23, backgroundColor: 'rgba(10,10,10,0.72)', alignItems: 'center', justifyContent: 'center' },
   roundText: { color: C.ink, fontSize: 32, lineHeight: 34, marginTop: -2 },
   bottomBar: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingTop: 10, paddingHorizontal: 18, backgroundColor: 'rgba(20,20,20,0.96)', borderTopWidth: 1, borderTopColor: C.rule, alignItems: 'center' },
-  cookBtn: { width: '100%', maxWidth: MAX_W - 36 },
+  cookBtn: { width: '100%', maxWidth: MAX_W - 36, flexDirection: 'row', gap: 10 },
 });
