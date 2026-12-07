@@ -1,6 +1,7 @@
 /** Everything the person has saved on this device. Nothing leaves the phone. */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { AppState } from 'react-native';
 
 import { DEFAULT_TOOLS } from '@/core/kitchen';
 import { DEFAULT_PROFILE, type DayItem, type Profile } from '@/core/macros';
@@ -42,16 +43,28 @@ function useStore() {
   const [data, setData] = useState<Data>(EMPTY);
   const loaded = useRef(false);
 
+  /** Today's date, kept fresh when the app comes back to the front or midnight passes. */
+  const [today, setToday] = useState(() => isoDay(new Date()));
+  useEffect(() => {
+    const refresh = () => setToday(isoDay(new Date()));
+    const sub = AppState.addEventListener('change', (st) => st === 'active' && refresh());
+    const timer = setInterval(refresh, 60_000);
+    return () => {
+      sub.remove();
+      clearInterval(timer);
+    };
+  }, []);
+
   useEffect(() => {
     AsyncStorage.getItem(KEY)
       .then((v) => {
-        if (v) setData({ ...EMPTY, ...(JSON.parse(v) as Partial<Data>) });
+        const saved = v ? (JSON.parse(v) as Partial<Data>) : {};
+        setData({ ...EMPTY, ...saved });
+        // Saving starts only after a good read, so a failed read can never wipe what was saved.
+        loaded.current = true;
       })
       .catch(() => {})
-      .finally(() => {
-        loaded.current = true;
-        setReady(true);
-      });
+      .finally(() => setReady(true));
   }, []);
   useEffect(() => {
     if (loaded.current) AsyncStorage.setItem(KEY, JSON.stringify(data)).catch(() => {});
@@ -104,7 +117,6 @@ function useStore() {
     [patch],
   );
 
-  const today = isoDay(new Date());
   return useMemo(
     () => ({
       ready,

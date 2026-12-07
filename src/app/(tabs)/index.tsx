@@ -57,7 +57,7 @@ export default function Browse() {
   const railW = Math.min(280, width * 0.72);
 
   const header = (
-    <View style={{ paddingTop: insets.top + 12 }}>
+    <View style={{ paddingTop: insets.top + 12, paddingBottom: 10, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.rule }}>
       <View style={[s.top, { marginHorizontal: side }]}>
         <Text style={s.kicker}>
           {BOOK.edition.split('·')[0].trim()} · {RECIPES.length} recipes
@@ -97,7 +97,7 @@ export default function Browse() {
       </Pressable>
       {filtered ? (
         <View style={[s.resultRow, { marginHorizontal: side }]}>
-          <Text style={s.result} accessibilityLiveRegion="polite">
+          <Text style={s.result}>
             {hits.length} of {RECIPES.length} recipes{chapter ? ` · ${chapter}` : ''}
           </Text>
           <Pressable onPress={clear} accessibilityRole="button" hitSlop={10}>
@@ -108,76 +108,72 @@ export default function Browse() {
     </View>
   );
 
-  if (filtered) {
-    return (
+  type Chapter = (typeof BY_CHAPTER)[number];
+  const renderHit = ({ item }: { item: Recipe }) => (
+    <View style={[{ marginTop: gap }, cols === 1 ? { paddingHorizontal: side } : null]}>
+      <RecipeCard recipe={item} width={cardW} favorite={favorites.has(item.id)} swap={avoid.size > 0 && avoidState(item, avoid).hit.length > 0} onOpen={open} onStar={toggleFavorite} />
+    </View>
+  );
+  const renderChapter = ({ item, index }: { item: Chapter; index: number }) => (
+    <View style={s.chapter}>
+      <Pressable onPress={() => setChapter(item.name)} accessibilityRole="button" accessibilityLabel={`${item.name}, ${item.recipes.length} recipes. See all`} style={[s.chapterHead, { marginHorizontal: side }]}>
+        <View style={{ flex: 1 }}>
+          <Text style={s.chNo}>
+            CH {index + 1} · {item.recipes.length} recipes
+          </Text>
+          <Text style={s.h2}>{item.name}</Text>
+        </View>
+        <Text style={s.seeAll}>See all ›</Text>
+      </Pressable>
+      <Text style={[s.chDesc, { marginHorizontal: side }]}>{item.desc}</Text>
       <FlatList
-        key={`hits-${cols}`}
-        style={s.page}
-        data={hits}
+        horizontal
+        data={item.recipes}
         keyExtractor={(r) => r.id}
-        numColumns={cols}
-        columnWrapperStyle={cols > 1 ? { gap, paddingHorizontal: side } : undefined}
-        ListHeaderComponent={header}
-        ListEmptyComponent={<Text style={[s.empty, { marginHorizontal: side }]}>No recipes match. Try fewer filters or a different word.</Text>}
-        contentContainerStyle={{ paddingBottom: insets.bottom + 32, gap }}
-        keyboardShouldPersistTaps="handled"
-        keyboardDismissMode="on-drag"
-        initialNumToRender={6}
-        renderItem={({ item }: { item: Recipe }) => (
-          <View style={cols === 1 ? { paddingHorizontal: side } : null}>
-            <RecipeCard
-              recipe={item}
-              width={cardW}
-              favorite={favorites.has(item.id)}
-              swap={avoidState(item, avoid).hit.length > 0}
-              onOpen={open}
-              onStar={toggleFavorite}
-            />
-          </View>
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={{ paddingHorizontal: side, gap: 12 }}
+        initialNumToRender={3}
+        windowSize={3}
+        renderItem={({ item: r }) => (
+          <RecipeCard recipe={r} width={railW} favorite={favorites.has(r.id)} swap={avoid.size > 0 && avoidState(r, avoid).hit.length > 0} onOpen={open} onStar={toggleFavorite} />
         )}
       />
-    );
-  }
+    </View>
+  );
 
+  // The search box sits above the list, outside it, so typing never loses the keyboard
+  // when the list underneath changes from chapters to results.
   return (
-    <FlatList
-      key="chapters"
-      style={s.page}
-      data={byChapter}
-      keyExtractor={(c) => c.name}
-      ListHeaderComponent={header}
-      contentContainerStyle={{ paddingBottom: insets.bottom + 32 }}
-      keyboardShouldPersistTaps="handled"
-      keyboardDismissMode="on-drag"
-      initialNumToRender={3}
-      windowSize={5}
-      renderItem={({ item, index }) => (
-        <View style={s.chapter}>
-          <Pressable onPress={() => setChapter(item.name)} accessibilityRole="button" accessibilityLabel={`${item.name}, ${item.recipes.length} recipes. See all`} style={[s.chapterHead, { marginHorizontal: side }]}>
-            <View style={{ flex: 1 }}>
-              <Text style={s.chNo}>
-                CH {index + 1} · {item.recipes.length} recipes
-              </Text>
-              <Text style={s.h2}>{item.name}</Text>
-            </View>
-            <Text style={s.seeAll}>See all ›</Text>
-          </Pressable>
-          <Text style={[s.chDesc, { marginHorizontal: side }]}>{item.desc}</Text>
-          <FlatList
-            horizontal
-            data={item.recipes}
-            keyExtractor={(r) => r.id}
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={{ paddingHorizontal: side, gap: 12 }}
-            initialNumToRender={3}
-            windowSize={3}
-            renderItem={({ item: r }) => (
-              <RecipeCard recipe={r} width={railW} favorite={favorites.has(r.id)} swap={avoid.size > 0 && avoidState(r, avoid).hit.length > 0} onOpen={open} onStar={toggleFavorite} />
-            )}
-          />
-        </View>
+    <View style={s.page}>
+      {header}
+      {filtered ? (
+        <FlatList
+          key={`hits-${cols}`}
+          data={hits}
+          keyExtractor={(r) => r.id}
+          numColumns={cols}
+          columnWrapperStyle={cols > 1 ? { gap, paddingHorizontal: side } : undefined}
+          ListEmptyComponent={<Text style={[s.empty, { marginHorizontal: side }]}>No recipes match. Try fewer filters or a different word.</Text>}
+          contentContainerStyle={{ paddingBottom: 32 }}
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="on-drag"
+          initialNumToRender={6}
+          renderItem={renderHit}
+        />
+      ) : (
+        <FlatList
+          key="chapters"
+          data={byChapter}
+          keyExtractor={(c) => c.name}
+          contentContainerStyle={{ paddingBottom: 32 }}
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="on-drag"
+          initialNumToRender={3}
+          windowSize={5}
+          renderItem={renderChapter}
+        />
       )}
-    />
+    </View>
   );
 }
 
@@ -195,7 +191,7 @@ const s = StyleSheet.create({
   result: { fontFamily: F.mono, fontSize: 13, color: C.muted, flex: 1 },
   clear: { fontFamily: F.bodyBold, fontSize: 15, color: C.accent },
   empty: { fontFamily: F.body, fontSize: 17, color: C.muted, marginTop: 24, textAlign: 'center' },
-  chapter: { marginTop: 26 },
+  chapter: { marginTop: 22 },
   chapterHead: { flexDirection: 'row', alignItems: 'flex-end' },
   chNo: { fontFamily: F.mono, fontSize: 11, letterSpacing: 1, color: C.muted, textTransform: 'uppercase' },
   h2: { fontFamily: F.display, fontSize: 24, lineHeight: 30, color: C.ink, textTransform: 'uppercase', letterSpacing: 0.4 },

@@ -24,6 +24,7 @@ export default function TabsLayout() {
         tabBarInactiveTintColor: C.muted,
         tabBarStyle: { backgroundColor: C.black, borderTopColor: C.rule, height: 60 + insets.bottom, paddingTop: 4 },
         tabBarLabelStyle: { fontFamily: F.bodyBold, fontSize: 11 },
+        tabBarAllowFontScaling: false,
         tabBarBadgeStyle: { backgroundColor: C.ember, color: C.ink },
         sceneStyle: { backgroundColor: C.paper },
       }}>

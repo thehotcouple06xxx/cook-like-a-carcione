@@ -9,7 +9,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
-import { SavedProvider } from '@/state/store';
+import { SavedProvider, useSaved } from '@/state/store';
 import { C } from '@/ui/theme';
 
 SplashScreen.preventAutoHideAsync();
@@ -22,14 +22,23 @@ export default function RootLayout() {
     SourceSans3_700Bold,
     IBMPlexMono_500Medium,
   });
-  const ready = loaded || !!error;
+  if (!loaded && !error) return null;
+  return (
+    <SavedProvider>
+      <Screens />
+    </SavedProvider>
+  );
+}
+
+/** Shown once the person's saved things are read, so an early tap is never lost. */
+function Screens() {
+  const { ready } = useSaved();
   useEffect(() => {
     if (ready) SplashScreen.hideAsync();
   }, [ready]);
   if (!ready) return null;
-
   return (
-    <SavedProvider>
+    <>
       <StatusBar style="light" />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: C.paper } }}>
         <Stack.Screen name="(tabs)" />
@@ -39,6 +48,6 @@ export default function RootLayout() {
         <Stack.Screen name="recipe/[id]" />
         <Stack.Screen name="cook/[id]" options={{ presentation: 'fullScreenModal', contentStyle: { backgroundColor: C.black } }} />
       </Stack>
-    </SavedProvider>
+    </>
   );
 }

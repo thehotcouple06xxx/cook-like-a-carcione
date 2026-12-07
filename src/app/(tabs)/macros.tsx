@@ -19,7 +19,7 @@ function Num({ label, value, onChange, placeholder }: { label: string; value: st
   return (
     <View style={s.num}>
       <Text style={kit.fieldLabel}>{label}</Text>
-      <TextInput value={value} onChangeText={(t) => onChange(digits(t))} keyboardType="number-pad" placeholder={placeholder} placeholderTextColor={C.rule} style={kit.input} accessibilityLabel={label} />
+      <TextInput value={value} onChangeText={(t) => onChange(digits(t))} keyboardType="number-pad" placeholder={placeholder} placeholderTextColor={C.muted} style={kit.input} accessibilityLabel={label} />
     </View>
   );
 }

@@ -19,6 +19,7 @@ const MULTS: [number, string][] = [
   [4, '×4'],
 ];
 const PORTIONS = [0.5, 1, 1.5, 2];
+const openLink = (url: string) => Linking.openURL(url).catch(() => {});
 
 function IngLine({ line, mult }: { line: string; mult: number }) {
   const x = scale(line, mult);
@@ -36,8 +37,8 @@ export default function RecipeScreen() {
   const insets = useSafeAreaInsets();
   const { favorites, toggleFavorite, avoid, list, toggleList, setBatches, addToDay } = useSaved();
   const [logged, setLogged] = useState('');
-  /** 0 means "1 serving". */
-  const [mult, setMult] = useState(1);
+  /** 0 means "1 serving". Opens at the batch size already on the shopping list. */
+  const [mult, setMult] = useState(() => (id && list[id]) || 1);
   const [portion, setPortion] = useState(1);
   const r = recipeById(id);
 
@@ -72,11 +73,11 @@ export default function RecipeScreen() {
             {credit ? (
               <Text style={s.credit}>
                 Example photo, not from our kitchen. Photo:{' '}
-                <Text style={s.link} accessibilityRole="link" onPress={() => Linking.openURL(credit.src)}>
+                <Text style={s.link} accessibilityRole="link" onPress={() => openLink(credit.src)}>
                   {credit.by}
                 </Text>
                 ,{' '}
-                <Text style={s.link} accessibilityRole="link" onPress={() => Linking.openURL(credit.lurl)}>
+                <Text style={s.link} accessibilityRole="link" onPress={() => openLink(credit.lurl)}>
                   {credit.lic}
                 </Text>
                 . Cropped.
@@ -199,11 +200,11 @@ export default function RecipeScreen() {
                     ] as [string, number, string][]
                   ).map(([label, v, unit]) => (
                     <View key={label} style={s.tile} accessible accessibilityLabel={`${label} about ${Math.round(v * portion)}${unit}`}>
-                      <Text style={s.tileV}>
+                      <Text style={s.tileV} maxFontSizeMultiplier={1.4}>
                         {Math.round(v * portion)}
                         {unit}
                       </Text>
-                      <Text style={s.tileK}>{label}</Text>
+                      <Text style={s.tileK} maxFontSizeMultiplier={1.4}>{label}</Text>
                     </View>
                   ))}
                 </View>
@@ -235,15 +236,15 @@ export default function RecipeScreen() {
               ) : null}
               {swaps.length ? (
                 <Box title="Swaps" tone="ember">
-                  {swaps.map(([k, label, t]) => (
-                    <RichText key={k} lead={`${av.swapKeys.includes(k) ? '★ For you · ' : ''}${label}:`} text={t} style={s.body} />
+                  {swaps.map(([k, label, t], i) => (
+                    <RichText key={`${k}-${i}`} lead={`${av.swapKeys.includes(k) ? '★ For you · ' : ''}${label}:`} text={t} style={s.body} />
                   ))}
                 </Box>
               ) : null}
               {r.alt?.length ? (
                 <Box title="Other ways to cook it" tone="accent">
-                  {r.alt.map(([k, label, t]) => (
-                    <RichText key={k} lead={label} text={t} style={s.body} />
+                  {r.alt.map(([k, label, t], i) => (
+                    <RichText key={`${k}-${i}`} lead={label} text={t} style={s.body} />
                   ))}
                 </Box>
               ) : null}
@@ -288,7 +289,7 @@ export default function RecipeScreen() {
 
       <View style={[s.topBar, { top: insets.top + 8, left: Math.max(12, insets.left), right: Math.max(12, insets.right) }]} pointerEvents="box-none">
         <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Back to all recipes" style={s.round} hitSlop={6}>
-          <Text style={s.roundText}>‹</Text>
+          <Text style={s.roundText} maxFontSizeMultiplier={1.2}>‹</Text>
         </Pressable>
         <Pressable
           onPress={() => toggleFavorite(r.id)}
@@ -297,7 +298,7 @@ export default function RecipeScreen() {
           accessibilityState={{ selected: fav }}
           style={s.round}
           hitSlop={6}>
-          <Text style={[s.roundText, { fontSize: 24, lineHeight: 28 }, fav && { color: C.accent }]}>{fav ? '★' : '☆'}</Text>
+          <Text maxFontSizeMultiplier={1.2} style={[s.roundText, { fontSize: 24, lineHeight: 28 }, fav && { color: C.accent }]}>{fav ? '★' : '☆'}</Text>
         </Pressable>
       </View>
 

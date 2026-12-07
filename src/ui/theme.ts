@@ -6,6 +6,8 @@ export const C = {
   ink: '#EFE9E1',
   muted: '#A89F94',
   rule: '#3A3530',
+  /** Edge of a chip: light enough to read as a button on a card. */
+  chipEdge: '#6B6258',
   accent: '#E8A33D',
   accentSoft: '#2C2418',
   ember: '#E5603A',

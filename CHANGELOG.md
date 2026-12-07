@@ -11,3 +11,10 @@
   choices; What can I make?; Macros with My day; Suggest an idea, "You asked, we built
   it", photo credits and How it works. Rules ported from the web cookbook into
   `src/core/` (44 tests). Browser-checked only.
+- 2026-12-07: independent review of the whole app (11 findings, all handled). Fixed:
+  the search box losing the keyboard after one letter; "today" not moving on when the
+  app stays open past midnight; a failed read of saved things could wipe them; the recipe
+  page now opens at the batch size on the shopping list; duplicate keys in "Other ways to
+  cook it"; number fields under the keyboard; VoiceOver now says the step in cook mode;
+  chip contrast; large-text clipping on round buttons and tabs; freeze and thaw advice
+  for fish and more cuts (D-008). 48 tests.

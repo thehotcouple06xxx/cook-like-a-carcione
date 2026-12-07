@@ -18,7 +18,8 @@ export function aisle(line: string): Aisle {
   if (/bell pepper|jalape|zucchini|\bonions?\b(?! powder)|garlic clove|cloves? garlic|head garlic|potato|carrot|\blimes?\b|lemon|cherry tomatoes|spinach|coleslaw mix|cabbage|cucumber|berr|banana|romaine|broccoli|florets|\bears\b|chives|green onion|avocado/.test(l)) return 'Produce';
   if (/powder|paprika|cumin|oregano|thyme|seasoning|kosher salt|black pepper|celery seed|bay lea|sugar|honey|flour|cornmeal|cornstarch|\boil\b|vinegar|ketchup|mustard|worcestershire|marinara|tomato paste|crushed tomatoes|\bbeans\b|refried|\brice\b|pasta|cavatappi|oats|chia|whey|broth|salsa|chili with beans|peanut butter|horseradish|cloves|juice|granola/.test(l)) return 'Pantry & spices';
   if (/\beggs?\b|egg whites/.test(l)) return 'Dairy & eggs';
-  if (/beef|chuck|steak|chicken|turkey|pork|\bham\b|bacon|sausage|ribeye|sirloin/.test(l)) return 'Meat';
+  // Wider than the web cookbook (D-008): fish, shellfish, lamb, brisket, ribs and tri-tip are shopped at the meat counter too.
+  if (/beef|chuck|steak|chicken|turkey|pork|\bham\b|bacon|sausage|ribeye|sirloin|shrimp|salmon|\bcod\b|mahi|tilapia|halibut|\btuna steaks?\b|scallops?|\blamb\b|brisket|(?<!celery )\bribs\b|tri-tip|picanha/.test(l)) return 'Meat';
   if (/milk|cream|butter|cheese|cheddar|parmesan|feta|gouda|yogurt|oikos|cotija|mayonnaise/.test(l)) return 'Dairy & eggs';
   return 'Pantry & spices';
 }
@@ -175,9 +176,9 @@ export function buildItems(list: Readonly<Record<string, number>>, recipes: read
 /** How many days raw meat keeps in the fridge (foodsafety.gov), or null when it is cured, cooked or not meat. */
 export function fridgeDays(name: string): 2 | 5 | null {
   const t = name.toLowerCase();
-  if (/bacon|ham\b|hot dog|deli|smoked sausage|kielbasa|andouille|pepperoni|salami|jerky|cooked|rotisserie|pouch|canned/.test(t)) return null;
-  if (/ground|chicken|turkey|poultry|duck|salmon|shrimp|fish|cod|mahi|tilapia|halibut|sausage|brats?\b|chorizo/.test(t)) return 2;
-  if (/steak|chop|roast|loin|tenderloin|brisket|ribs?\b|chuck|beef|pork|lamb|picanha|tri-tip/.test(t)) return 5;
+  if (/bacon|ham\b|hot dog|deli|smoked sausage|kielbasa|andouille|pepperoni|salami|jerky|cooked|rotisserie|pouch|canned|stock|broth|bouillon|gravy|seasoning|frozen|smoked|shelf-stable|leftover/.test(t)) return null;
+  if (/ground|chicken|turkey|poultry|duck|salmon|shrimp|scallop|fish|\bcod\b|mahi|tilapia|halibut|tuna|sausage|brats?\b|chorizo/.test(t)) return 2;
+  if (/steak|ribeye|chop|roast|loin|tenderloin|brisket|ribs?\b|chuck|beef|pork|lamb|picanha|tri-tip/.test(t)) return 5;
   return null;
 }
 

@@ -33,11 +33,11 @@ export default function Credits() {
           <Text style={kit.bold}>{r.title}</Text>
           <Text style={kit.hint}>
             Photo:{' '}
-            <Text style={s.link} accessibilityRole="link" onPress={() => Linking.openURL(r.photoCredit!.src)}>
+            <Text style={s.link} accessibilityRole="link" onPress={() => Linking.openURL(r.photoCredit!.src).catch(() => {})}>
               {r.photoCredit!.by}
             </Text>
             ,{' '}
-            <Text style={s.link} accessibilityRole="link" onPress={() => Linking.openURL(r.photoCredit!.lurl)}>
+            <Text style={s.link} accessibilityRole="link" onPress={() => Linking.openURL(r.photoCredit!.lurl).catch(() => {})}>
               {r.photoCredit!.lic}
             </Text>
           </Text>

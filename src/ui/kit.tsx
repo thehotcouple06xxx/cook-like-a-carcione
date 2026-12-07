@@ -64,7 +64,7 @@ export function Box({ title, tone, children }: { title: string; tone?: 'ok' | 'e
 }
 
 const s = StyleSheet.create({
-  chip: { borderWidth: 1, borderColor: C.rule, backgroundColor: C.card, borderRadius: 999, paddingHorizontal: 14, minHeight: 40, justifyContent: 'center' },
+  chip: { borderWidth: 1, borderColor: C.chipEdge, backgroundColor: C.card2, borderRadius: 999, paddingHorizontal: 14, minHeight: 40, justifyContent: 'center' },
   chipOn: { backgroundColor: C.accent, borderColor: C.accent },
   chipEmber: { backgroundColor: C.ember, borderColor: C.ember },
   chipText: { fontFamily: F.bodyBold, fontSize: 15, color: C.ink },

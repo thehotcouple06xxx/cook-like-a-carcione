@@ -1,6 +1,7 @@
 import {
-  aisle, buildItems, cookingPlan, dayLabel, dayOptions, daysOut, fmtAmt, freezeNote, fridgeDays, listAsText, parseLine, prepNote,
+  aisle, batchLabel, buildItems, cookingPlan, dayLabel, dayOptions, daysOut, fmtAmt, freezeNote, fridgeDays, isoDay, listAsText, parseLine, prepNote,
 } from '../shopping';
+import { portionLabel } from '../text';
 import type { Cookbook, Recipe } from '../types';
 
 const book = require('../../../content/recipes.json') as Cookbook;
@@ -116,5 +117,35 @@ describe('listAsText', () => {
     const t = listAsText({ A: 2 }, { A: '2026-12-08' }, [fake('A', ['1 lb ground beef'])], TODAY);
     expect(t).toContain('• Recipe A (×2) — Tomorrow');
     expect(t).toContain('MEAT\n[ ] 2 lb ground beef');
+  });
+});
+
+describe('meat counter rules (wider than the web cookbook, D-008)', () => {
+  it('puts fish, brisket and ribs in Meat', () => {
+    expect(aisle('1 lb large shrimp, peeled and deveined')).toBe('Meat');
+    expect(aisle('4 salmon fillets, 6 oz each')).toBe('Meat');
+    expect(aisle('1 whole packer brisket, 12–14 lb')).toBe('Meat');
+    expect(aisle('2 racks baby back ribs')).toBe('Meat');
+  });
+  it('gives ribeye 5 days and never tells you to freeze stock', () => {
+    expect(fridgeDays('ribeye')).toBe(5);
+    expect(fridgeDays('shrimp')).toBe(2);
+    expect(fridgeDays('low-sodium chicken stock')).toBeNull();
+    expect(fridgeDays('beef broth')).toBeNull();
+    expect(fridgeDays('sliced smoked turkey breast')).toBeNull();
+    expect(aisle('2 celery ribs, diced')).not.toBe('Meat');
+  });
+});
+
+describe('small helpers', () => {
+  it('labels batches and reads local dates', () => {
+    expect(batchLabel(0.5)).toBe('×½');
+    expect(batchLabel(3)).toBe('×3');
+    expect(isoDay(new Date(2026, 0, 5, 23, 59))).toBe('2026-01-05');
+  });
+  it('labels portions', () => {
+    expect(portionLabel(0.5)).toBe('½');
+    expect(portionLabel(1.5)).toBe('1½');
+    expect(portionLabel(2)).toBe('2');
   });
 });

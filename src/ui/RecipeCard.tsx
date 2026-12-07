@@ -22,7 +22,7 @@ export const RecipeCard = memo(function RecipeCard({ recipe: r, favorite, swap, 
   const serves = r.g[0] ? `${r.g[0][0]} ${r.g[0][1]}` : '';
   return (
     <View style={[s.card, width ? { width } : null]}>
-      <Pressable onPress={() => onOpen(r.id)} accessibilityRole="button" accessibilityLabel={`${r.title}. ${total}. ${serves}`} style={({ pressed }) => pressed && { opacity: 0.85 }}>
+      <Pressable onPress={() => onOpen(r.id)} accessibilityRole="button" accessibilityLabel={`${r.title}. ${total}. ${serves}.${r.status === 'Tested' ? ' Tested.' : ''}${swap ? ' Swap available.' : ''}`} style={({ pressed }) => pressed && { opacity: 0.85 }}>
         <Image source={photoFor(r)} style={s.photo} contentFit="cover" transition={150} accessible={false} />
         <View style={s.body}>
           <Text style={s.kicker} numberOfLines={1}>
@@ -51,7 +51,7 @@ export const RecipeCard = memo(function RecipeCard({ recipe: r, favorite, swap, 
         accessibilityState={{ selected: favorite }}
         hitSlop={6}
         style={s.star}>
-        <Text style={[s.starText, favorite && { color: C.accent }]}>{favorite ? '★' : '☆'}</Text>
+        <Text maxFontSizeMultiplier={1.2} style={[s.starText, favorite && { color: C.accent }]}>{favorite ? '★' : '☆'}</Text>
       </Pressable>
     </View>
   );

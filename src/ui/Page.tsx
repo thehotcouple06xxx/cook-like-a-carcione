@@ -10,7 +10,8 @@ export function Page({ children, top = true, ...rest }: ScrollViewProps & { top?
     <ScrollView
       style={{ flex: 1, backgroundColor: C.paper }}
       keyboardShouldPersistTaps="handled"
-      keyboardDismissMode="on-drag"
+      keyboardDismissMode="interactive"
+      automaticallyAdjustKeyboardInsets
       contentContainerStyle={{
         paddingTop: (top ? insets.top : 0) + 12,
         paddingBottom: insets.bottom + 32,

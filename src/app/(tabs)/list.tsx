@@ -90,7 +90,7 @@ export default function ShoppingList() {
         <Panel title="Your cooking plan">
           {plan.map((p) => (
             <View key={p.id} style={s.planRow}>
-              <Text style={s.planDay}>{p.label}</Text>
+              <Text style={s.planDay} maxFontSizeMultiplier={1.3}>{p.label}</Text>
               <View style={{ flex: 1, gap: 4 }}>
                 <Text style={kit.bold}>{recipeById(p.id)?.title}</Text>
                 {p.thaw.length ? <Text style={s.thaw}>❄ The day before: move the {p.thaw.join(', ')} from the freezer to the fridge to thaw.</Text> : null}

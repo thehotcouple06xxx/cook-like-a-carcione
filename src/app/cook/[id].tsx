@@ -1,7 +1,7 @@
 import { useKeepAwake } from 'expo-keep-awake';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { AccessibilityInfo, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { recipeById } from '@/data/cookbook';
@@ -16,6 +16,11 @@ export default function CookMode() {
   const insets = useSafeAreaInsets();
   const [step, setStep] = useState(0);
   const r = recipeById(id);
+  const steps = r?.steps.length ?? 0;
+  useEffect(() => {
+    // VoiceOver says where you are each time the step changes.
+    if (steps) AccessibilityInfo.announceForAccessibility(`Step ${step + 1} of ${steps}`);
+  }, [step, steps]);
   if (!r) {
     return (
       <View style={[s.page, { paddingTop: insets.top + 40, paddingHorizontal: 20 }]}>
@@ -37,7 +42,7 @@ export default function CookMode() {
           <Text style={s.title} numberOfLines={1}>
             {r.title}
           </Text>
-          <Text style={s.count} accessibilityLiveRegion="polite">
+          <Text style={s.count} maxFontSizeMultiplier={1.4}>
             Step {step + 1} of {n}
           </Text>
         </View>
