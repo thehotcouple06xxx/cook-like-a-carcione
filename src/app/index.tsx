@@ -1,98 +1,192 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
+import { useCallback, useMemo, useState } from 'react';
+import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { avoidState, FILTERS, isFiltered, matches, MEALS, type BrowseQuery } from '@/core/browse';
+import type { Recipe } from '@/core/types';
+import { BOOK, RECIPES } from '@/data/cookbook';
+import { useSaved } from '@/state/store';
+import { Chip } from '@/ui/kit';
+import { RecipeCard } from '@/ui/RecipeCard';
+import { C, F } from '@/ui/theme';
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
+const NO_AVOID: ReadonlySet<string> = new Set();
+const BY_CHAPTER = BOOK.chapters.map(([name, desc]) => ({ name, desc, recipes: RECIPES.filter((r) => r.ch === name) }));
+
+export default function Browse() {
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
+  const { favorites, toggleFavorite } = useSaved();
+  const [text, setText] = useState('');
+  const [meal, setMeal] = useState('');
+  const [chapter, setChapter] = useState('');
+  const [filters, setFilters] = useState<ReadonlySet<string>>(new Set());
+
+  const query: BrowseQuery = useMemo(
+    () => ({ text, meal, chapter, filters, favorites, avoid: NO_AVOID }),
+    [text, meal, chapter, filters, favorites],
+  );
+  const filtered = isFiltered(query);
+  const hits = useMemo(() => (filtered ? RECIPES.filter((r) => matches(r, query)) : []), [filtered, query]);
+
+  const open = useCallback((id: string) => router.push({ pathname: '/recipe/[id]', params: { id } }), [router]);
+  const toggleFilter = (k: string) =>
+    setFilters((old) => {
+      const next = new Set(old);
+      if (next.has(k)) next.delete(k);
+      else next.add(k);
+      return next;
+    });
+  const clear = () => {
+    setText('');
+    setMeal('');
+    setChapter('');
+    setFilters(new Set());
+  };
+
+  const side = Math.max(16, insets.left, insets.right);
+  const cols = width >= 1000 ? 3 : width >= 640 ? 2 : 1;
+  const gap = 14;
+  const cardW = (width - side * 2 - gap * (cols - 1)) / cols;
+  const railW = Math.min(280, width * 0.72);
+
+  const header = (
+    <View style={{ paddingTop: insets.top + 12 }}>
+      <View style={[s.top, { marginHorizontal: side }]}>
+        <Text style={s.kicker}>
+          {BOOK.edition.split('·')[0].trim()} · {RECIPES.length} recipes
+        </Text>
+        <Text style={s.h1} accessibilityRole="header">
+          Cook Like a Carcione
+        </Text>
+      </View>
+      <View style={[s.searchWrap, { marginHorizontal: side }]}>
+        <TextInput
+          value={text}
+          onChangeText={setText}
+          placeholder="Search recipes or ingredients"
+          placeholderTextColor={C.muted}
+          style={s.search}
+          returnKeyType="search"
+          autoCorrect={false}
+          clearButtonMode="while-editing"
+          accessibilityLabel="Search recipes or ingredients"
+        />
+      </View>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={[s.row, { paddingHorizontal: side }]}>
+        {MEALS.map(([k, label]) => (
+          <Chip key={k} label={label} on={meal === k} onPress={() => setMeal(k)} />
+        ))}
+      </ScrollView>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={[s.row, { paddingHorizontal: side }]}>
+        {FILTERS.map(([k, label]) => (
+          <Chip key={k} label={label} on={filters.has(k)} tone="ember" onPress={() => toggleFilter(k)} />
+        ))}
+      </ScrollView>
+      {filtered ? (
+        <View style={[s.resultRow, { marginHorizontal: side }]}>
+          <Text style={s.result} accessibilityLiveRegion="polite">
+            {hits.length} of {RECIPES.length} recipes{chapter ? ` · ${chapter}` : ''}
+          </Text>
+          <Pressable onPress={clear} accessibilityRole="button" hitSlop={10}>
+            <Text style={s.clear}>Clear all</Text>
+          </Pressable>
+        </View>
+      ) : null}
+    </View>
+  );
+
+  if (filtered) {
     return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
+      <FlatList
+        key={`hits-${cols}`}
+        style={s.page}
+        data={hits}
+        keyExtractor={(r) => r.id}
+        numColumns={cols}
+        columnWrapperStyle={cols > 1 ? { gap, paddingHorizontal: side } : undefined}
+        ListHeaderComponent={header}
+        ListEmptyComponent={<Text style={[s.empty, { marginHorizontal: side }]}>No recipes match. Try fewer filters or a different word.</Text>}
+        contentContainerStyle={{ paddingBottom: insets.bottom + 32, gap }}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+        initialNumToRender={6}
+        renderItem={({ item }: { item: Recipe }) => (
+          <View style={cols === 1 ? { paddingHorizontal: side } : null}>
+            <RecipeCard
+              recipe={item}
+              width={cardW}
+              favorite={favorites.has(item.id)}
+              swap={avoidState(item, NO_AVOID).hit.length > 0}
+              onOpen={open}
+              onStar={toggleFavorite}
+            />
+          </View>
+        )}
+      />
     );
   }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
+    <FlatList
+      key="chapters"
+      style={s.page}
+      data={BY_CHAPTER}
+      keyExtractor={(c) => c.name}
+      ListHeaderComponent={header}
+      contentContainerStyle={{ paddingBottom: insets.bottom + 32 }}
+      keyboardShouldPersistTaps="handled"
+      keyboardDismissMode="on-drag"
+      initialNumToRender={3}
+      windowSize={5}
+      renderItem={({ item, index }) => (
+        <View style={s.chapter}>
+          <Pressable onPress={() => setChapter(item.name)} accessibilityRole="button" accessibilityLabel={`${item.name}, ${item.recipes.length} recipes. See all`} style={[s.chapterHead, { marginHorizontal: side }]}>
+            <View style={{ flex: 1 }}>
+              <Text style={s.chNo}>
+                CH {index + 1} · {item.recipes.length} recipes
+              </Text>
+              <Text style={s.h2}>{item.name}</Text>
+            </View>
+            <Text style={s.seeAll}>See all ›</Text>
+          </Pressable>
+          <Text style={[s.chDesc, { marginHorizontal: side }]}>{item.desc}</Text>
+          <FlatList
+            horizontal
+            data={item.recipes}
+            keyExtractor={(r) => r.id}
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={{ paddingHorizontal: side, gap: 12 }}
+            initialNumToRender={3}
+            windowSize={3}
+            renderItem={({ item: r }) => (
+              <RecipeCard recipe={r} width={railW} favorite={favorites.has(r.id)} onOpen={open} onStar={toggleFavorite} />
+            )}
+          />
+        </View>
+      )}
+    />
   );
 }
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
+const s = StyleSheet.create({
+  page: { flex: 1, backgroundColor: C.paper },
+  top: { borderBottomWidth: 2, borderBottomColor: C.accent, paddingBottom: 12 },
+  kicker: { fontFamily: F.mono, fontSize: 12, letterSpacing: 1.2, textTransform: 'uppercase', color: C.accent },
+  h1: { fontFamily: F.display, fontSize: 34, lineHeight: 40, color: C.ink, textTransform: 'uppercase', letterSpacing: 0.6, marginTop: 4 },
+  searchWrap: { marginTop: 14 },
+  search: { backgroundColor: C.card, borderWidth: 1, borderColor: C.rule, borderRadius: 12, minHeight: 50, paddingHorizontal: 14, fontFamily: F.body, fontSize: 17, color: C.ink },
+  row: { gap: 8, paddingTop: 12 },
+  resultRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 14, marginBottom: 2 },
+  result: { fontFamily: F.mono, fontSize: 13, color: C.muted, flex: 1 },
+  clear: { fontFamily: F.bodyBold, fontSize: 15, color: C.accent },
+  empty: { fontFamily: F.body, fontSize: 17, color: C.muted, marginTop: 24, textAlign: 'center' },
+  chapter: { marginTop: 26 },
+  chapterHead: { flexDirection: 'row', alignItems: 'flex-end' },
+  chNo: { fontFamily: F.mono, fontSize: 11, letterSpacing: 1, color: C.muted, textTransform: 'uppercase' },
+  h2: { fontFamily: F.display, fontSize: 24, lineHeight: 30, color: C.ink, textTransform: 'uppercase', letterSpacing: 0.4 },
+  seeAll: { fontFamily: F.bodyBold, fontSize: 15, color: C.accent, paddingBottom: 4 },
+  chDesc: { fontFamily: F.body, fontSize: 15, lineHeight: 21, color: C.muted, marginTop: 2, marginBottom: 12 },
 });

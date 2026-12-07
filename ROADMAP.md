@@ -1,0 +1,27 @@
+# Roadmap - APP-004 Cook Like a Carcione
+
+The web cookbook in the handoff package (`reference/web/index.html`) is the working spec.
+
+## Version 1.0 (TestFlight for family and friends)
+
+| # | Piece | Status |
+|---|---|---|
+| 1 | Browse: chapters, meal tabs, filter chips, search, favourites | IMPLEMENTED (browser only) |
+| 2 | Recipe page: scaler, 1 serving, cooking for one, swaps, other ways, tags, heat, storage, nutrition estimate, photo credit | IMPLEMENTED (browser only) |
+| 3 | Cook mode: one step at a time, large text, screen stays awake | IMPLEMENTED (browser only; keep-awake needs a phone) |
+| 4 | "I don't eat..." filter (rule and tests exist in `src/core/browse.ts`; no screen yet) | IN PROGRESS |
+| 5 | Shopping list: combined totals, cook days, cooking plan with thaw and freeze notes | not started |
+| 6 | What can I make? (gear and pantry) | not started |
+| 7 | Macros: targets, My day, fits what's left | not started |
+| 8 | Suggest an idea, "You asked, we built it", photo credits page, about | not started |
+| 9 | App icon, splash, store text, privacy and support page | not started |
+| 10 | Over-the-air updates, build recipe (`eas.json`, `.eas/workflows/`), Expo project, App Store Connect record | not started (needs the owner) |
+| 11 | Independent review, iPad pass, VoiceOver and large-text pass | not started |
+| 12 | ONE build on the owner's "build", TestFlight "Founding Family" group | not started |
+
+## Later (each needs its own decision)
+
+- Paid: purchase code switched off, then the free and premium split, and how the first
+  users keep everything (D-005).
+- Reminders for thaw and marinate, shared family list, "I made this" photos and ratings,
+  week planner, step timers, US/metric, leftovers mode, hosted content feed.

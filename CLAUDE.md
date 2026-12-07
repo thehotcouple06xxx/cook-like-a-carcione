@@ -1,0 +1,55 @@
+# CLAUDE.md - APP-004 Cook Like a Carcione
+
+Guidance for any AI agent (Claude, ChatGPT, others) or person working here. Read
+`DECISIONS.md` first, then `ROADMAP.md`. Also read `AGENTS.md` (Expo's own guidance for
+this SDK).
+
+## Current state (keep current)
+
+- 2026-12-07: APP-004 started from the Cooking project's handoff package (Edition 2,
+  355 recipes). Direction APPROVED by the owner (D-001 to D-006). Bundle id
+  `com.cooklikeacarcione.app` (D-003). No Expo project, no App Store Connect record, no
+  build yet.
+- Built so far (branch `claude/project-thread-ghf1ul`, IMPLEMENTED, seen in a desktop
+  browser only, never on a phone): browse (meal tabs, filter chips, search, chapters,
+  favourites), the recipe page (batch scaler, 1 serving, cooking for one, swaps, other
+  ways to cook, nutrition estimate, photo credit) and cook mode (one step at a time,
+  screen stays awake). Not built yet: see `ROADMAP.md`.
+- Purchases, accounts and servers: none. See D-004.
+
+## Owner approvals required
+
+Ask before: purchases or paid services, creating accounts, App Store or TestFlight
+submission, anything irreversible, architecture changes, and merging product features
+into `main`. A build happens only on the owner's word "build", after he has tried the
+code in Expo Go from his PC (`npx expo start --go --lan --port 8084`). The free Expo plan
+gives 15 iOS builds a month shared by all his apps: never ask for a build for something
+small, and count the month's builds across all Expo projects first.
+
+## Rules
+
+- This repository is independent of APP-001 (KindCut), APP-002 (Emberhop) and APP-003
+  (Yanni's PuzzleWick Island). Share no code or design decisions without the owner's
+  approval. The same free tools are used, nothing else.
+- CONTENT IS INPUT. `content/recipes.json` and `content/photos/` come from the owner's
+  Cooking project and are never hand-edited here. A change the app needs is written in
+  `docs/CONTENT_REQUESTS.md`. After new content arrives run `npm run content`.
+- Never ship `index_personal.html` or any per-person data. `npm run content` fails if the
+  recipes file is not the family copy.
+- Never use "Traeger" or "Blackstone" in the app name, icon, store text or screenshots.
+- Photos are example photos under Creative Commons licences: the credit and the words
+  "Example photo, not from our kitchen" stay under every photo (`docs/Photo_Credits.md`).
+- Nutrition numbers always carry "estimates"; no health claims.
+- `src/core/` is pure TypeScript: no imports from react, react-native or expo (ESLint
+  enforces it). Every rule there has a Jest test. Screens in `src/app/` and `src/ui/`
+  only call it.
+- Run `npm run validate` before every commit. Do not claim a check passed without
+  running it.
+- Add packages with `npx expo install`. Where that cannot reach Expo's servers (cloud
+  sessions), read the version from `node_modules/expo/bundledNativeModules.json` and
+  `npm install` exactly that. Do not hand-edit `ios/` or `android/`.
+- No secrets in the repository. No servers, accounts or analytics unless a decision is
+  APPROVED.
+- Product features reach `main` only through a pull request the owner approves.
+- Keep `DECISIONS.md`, `ROADMAP.md` and `CHANGELOG.md` true to the code in the same
+  commit. Labels: PROPOSED, APPROVED, IN PROGRESS, IMPLEMENTED, TESTED, RELEASED.
