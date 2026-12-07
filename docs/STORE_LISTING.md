@@ -8,7 +8,7 @@ called "tested" unless its status is Tested (9 of 355 today).
 |---|---|---|
 | Name | Cook Like a Carcione | 20 of 30 |
 | Subtitle | Smoker, flat-top & weeknights | 29 of 30 |
-| Label under the icon | Carcione | |
+| Label under the icon | Cook (owner, 2026-12-07) | |
 | Category | Food & Drink | |
 | SKU | CLAC-001 | |
 | Price | Free (TestFlight phase: everything unlocked) | |
