@@ -24,3 +24,12 @@
   page (PROPOSED). Three icon choices drawn for the owner.
 - 2026-12-07: app icon and splash picture (D-009, the owner's choice: pot badge with a C).
 - 2026-12-07: the label under the icon is "Cook" (D-010).
+- 2026-12-07: "My recipes" (D-011, on the owner's "go"). A cook adds their own recipe by
+  typing it or pasting it; "Sort it for me" puts pasted text into name, serves, minutes,
+  ingredients, steps and notes without losing a line (`src/core/myRecipes.ts`, 19 tests).
+  Saved recipes show first on Recipes and work with batch size, cook mode, the shopping
+  list, favourites and search. Kept in the same saved entry on the device (`mine`).
+  Independent review: 23 findings; fixed the ones that lost text, mis-sorted lines or
+  scaled a typed "1 1/2" wrongly, and a regression it caught (cards had lost "Makes 12"
+  on 92 cookbook recipes). Left for later: a persisted id counter, a Done key on the
+  number pad. 67 tests; browser-checked only.

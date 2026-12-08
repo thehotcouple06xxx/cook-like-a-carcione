@@ -14,6 +14,9 @@ The web cookbook in the handoff package (`reference/web/index.html`) is the work
 | 6 | What can I make? (gear and pantry, Cook now / Almost there) | IMPLEMENTED (browser only) |
 | 7 | Macros: targets, My day, fits what's left, high-protein picks | IMPLEMENTED (browser only) |
 | 8 | Suggest an idea, "You asked, we built it" (empty until a real request is built), photo credits, How it works | IMPLEMENTED (browser only; the email button needs a phone) |
+| 8a | My recipes (D-011): add your own by typing or pasting, sorted on the phone; edit and delete; a "My recipes" row first on Recipes; a line that points out a step with no time or temperature | IMPLEMENTED (browser only; the keyboard over the long boxes needs the owner's phone try) |
+| 8b | Import a recipe from a website link, on the phone (D-011 step 2) | PROPOSED, not started |
+| 8c | Import from a video or a photo (D-011 step 3): research both routes and bring the owner costs | PROPOSED, not started |
 | 9 | App icon and splash (D-009, in the app), store text and privacy page drafts (`docs/STORE_LISTING.md`, `docs/PRIVACY_POLICY.md`, PROPOSED) | IN PROGRESS |
 | 10 | Over-the-air updates installed, `eas.json`, manual recipes in `.eas/workflows/` (`docs/AUTOMATION.md`, `docs/OTA_UPDATES.md`); Expo project and App Store Connect record need the owner | files IMPLEMENTED, nothing run |
 | 11 | Independent review, iPad pass, VoiceOver and large-text pass | not started |

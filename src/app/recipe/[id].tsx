@@ -7,7 +7,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { avoidState } from '@/core/browse';
 import { scale } from '@/core/quantities';
 import { CONTAINS_LABEL, DIET_LABEL, portionLabel } from '@/core/text';
-import { photoFor, recipeById } from '@/data/cookbook';
+import { isMine, vagueSteps } from '@/core/myRecipes';
+import { photoFor } from '@/data/cookbook';
+import { useBook } from '@/state/book';
 import { useSaved } from '@/state/store';
 import { Box, Button, Chip, RichText, Tag } from '@/ui/kit';
 import { C, F, MAX_W } from '@/ui/theme';
@@ -40,7 +42,7 @@ export default function RecipeScreen() {
   /** 0 means "1 serving". Opens at the batch size already on the shopping list. */
   const [mult, setMult] = useState(() => (id && list[id]) || 1);
   const [portion, setPortion] = useState(1);
-  const r = recipeById(id);
+  const r = useBook().byId(id);
 
   if (!r) {
     return (
@@ -63,12 +65,14 @@ export default function RecipeScreen() {
   const single = r.single ?? { type: 'batch' as const, ing: [], changes: [] };
   const cook = () => router.push({ pathname: '/cook/[id]', params: { id: r.id } });
   const credit = r.photoCredit;
+  const mine = isMine(r.id);
+  const vague = mine ? vagueSteps(r.steps.map((x) => x[1]).join('\n')) : [];
 
   return (
     <View style={s.page}>
       <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 110 }}>
         <View style={s.wrap}>
-          <Image source={photoFor(r)} style={s.hero} contentFit="cover" accessibilityLabel={`Example photo of ${r.title}`} />
+          {mine ? <View style={{ height: insets.top + 56 }} /> : <Image source={photoFor(r)} style={s.hero} contentFit="cover" accessibilityLabel={`Example photo of ${r.title}`} />}
           <View style={s.pad}>
             {credit ? (
               <Text style={s.credit}>
@@ -84,12 +88,15 @@ export default function RecipeScreen() {
               </Text>
             ) : null}
             <Text style={s.crumbs}>
-              {r.ch} · {r.id} · {r.status}
+              {mine ? 'My recipe · only on this device' : `${r.ch} · ${r.id} · ${r.status}`}
             </Text>
             <Text style={s.h1} accessibilityRole="header">
               {r.title}
             </Text>
-            <Text style={s.head}>{r.head}</Text>
+            {r.head ? <Text style={s.head}>{r.head}</Text> : null}
+            {mine ? (
+              <Button ghost label="Edit this recipe" onPress={() => router.push({ pathname: '/my', params: { id: r.id } })} style={{ marginTop: 14 }} />
+            ) : null}
 
             <View style={s.glance}>
               {r.g.map(([k, v]) => (
@@ -154,9 +161,9 @@ export default function RecipeScreen() {
                 </>
               )
             ) : (
-              r.ing.map(([h, lines]) => (
-                <View key={h}>
-                  <Text style={s.group}>{h}</Text>
+              r.ing.map(([h, lines], gi) => (
+                <View key={`${h}-${gi}`}>
+                  {mine && h === 'Ingredients' ? null : <Text style={s.group}>{h}</Text>}
                   {lines.map((l, i) => (
                     <IngLine key={i} line={l} mult={mult} />
                   ))}
@@ -165,6 +172,14 @@ export default function RecipeScreen() {
             )}
 
             <Text style={s.h2}>Method</Text>
+            {vague.length ? (
+              <View style={s.banner}>
+                <Text style={s.bannerText}>
+                  <Text style={s.bold}>Step {vague.join(' and ')} gives no time or temperature. </Text>
+                  Add one when you next cook it, so it works every time.
+                </Text>
+              </View>
+            ) : null}
             {r.steps.map(([a, b], i) => (
               <View key={i} style={s.step}>
                 <Text style={s.stepNo}>{i + 1}</Text>
@@ -257,9 +272,16 @@ export default function RecipeScreen() {
                   ))}
                 </Box>
               ) : null}
-              <Box title="Make ahead & storage">
-                <Text style={s.body}>{r.store}</Text>
-              </Box>
+              {r.store ? (
+                <Box title="Make ahead & storage">
+                  <Text style={s.body}>{r.store}</Text>
+                </Box>
+              ) : null}
+              {mine ? (
+                <Box title="Your own recipe">
+                  <Text style={s.body}>"I don't eat", "What can I make?" and Macros do not check recipes you add yourself.</Text>
+                </Box>
+              ) : null}
               {r.note ? (
                 <>
                   <Box title="Honest note" tone="accent">

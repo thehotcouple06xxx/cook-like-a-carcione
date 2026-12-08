@@ -25,10 +25,11 @@ function Row({ icon, title, sub, onPress }: { icon: React.ComponentProps<typeof 
 
 export default function More() {
   const router = useRouter();
-  const { avoid } = useSaved();
+  const { avoid, mine } = useSaved();
   return (
     <Page>
       <PageHead kicker={`${BOOK.edition}`} title="More" />
+      <Row icon="create-outline" title="Add my own recipe" sub={mine.length ? `${mine.length} of your own. Type one in or paste it` : 'Type one in or paste it. It stays on this device'} onPress={() => router.push('/my')} />
       <Row icon="bulb-outline" title="Your ideas shape this cookbook" sub="See what cooks asked for and what we built" onPress={() => router.push('/ideas')} />
       <Row icon="mail-outline" title="Suggest an idea" sub="A recipe, a fix or a new tool. We read every one" onPress={suggestIdea} />
       <Row icon="ban-outline" title="I don't eat…" sub={avoid.size ? `${avoid.size} picked. Recipes with a swap stay` : "Hide recipes with food you can't have"} onPress={() => router.push('/avoid')} />
@@ -45,6 +46,9 @@ export default function More() {
           <Text style={kit.bold}>Shopping list. </Text>Add recipes, pick a cook day for each, and the same ingredients are added together. It tells you what to freeze and when to thaw.
         </Text>
         <Text style={kit.body}>
+          <Text style={kit.bold}>My recipes. </Text>Add your own by typing or pasting. They scale, work in cook mode and go on the shopping list like any other, and they are kept only on this device.
+        </Text>
+        <Text style={kit.body}>
           <Text style={kit.bold}>Draft and Tested. </Text>A Tested recipe has been cooked in our kitchen as written. Drafts are written with care and still waiting for their turn.
         </Text>
         <Text style={kit.body}>
@@ -59,7 +63,7 @@ export default function More() {
       </Panel>
 
       <Text style={s.foot}>
-        Cook Like a Carcione {Constants.expoConfig?.version ?? ''} · {RECIPES.length} recipes{'\n'}Your favorites, lists and targets stay on this device.
+        Cook Like a Carcione {Constants.expoConfig?.version ?? ''} · {RECIPES.length} recipes{'\n'}Your recipes, favorites, lists and targets stay on this device.
       </Text>
     </Page>
   );

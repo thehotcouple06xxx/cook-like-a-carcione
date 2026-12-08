@@ -6,6 +6,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AVOID, avoidState, FILTERS, isFiltered, matches, MEALS, type BrowseQuery } from '@/core/browse';
 import type { Recipe } from '@/core/types';
 import { BOOK, RECIPES } from '@/data/cookbook';
+import { MY_CHAPTER } from '@/core/myRecipes';
+import { useBook } from '@/state/book';
 import { useSaved } from '@/state/store';
 import { Chip } from '@/ui/kit';
 import { RecipeCard } from '@/ui/RecipeCard';
@@ -19,6 +21,7 @@ export default function Browse() {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const { favorites, toggleFavorite, avoid } = useSaved();
+  const { all, own } = useBook();
   const [text, setText] = useState('');
   const [meal, setMeal] = useState('');
   const [chapter, setChapter] = useState('');
@@ -29,7 +32,7 @@ export default function Browse() {
     [text, meal, chapter, filters, favorites, avoid],
   );
   const filtered = isFiltered(query);
-  const hits = useMemo(() => (filtered ? RECIPES.filter((r) => matches(r, query)) : []), [filtered, query]);
+  const hits = useMemo(() => (filtered ? all.filter((r) => matches(r, query)) : []), [filtered, query, all]);
 
   const open = useCallback((id: string) => router.push({ pathname: '/recipe/[id]', params: { id } }), [router]);
   const toggleFilter = (k: string) =>
@@ -39,10 +42,11 @@ export default function Browse() {
       else next.add(k);
       return next;
     });
-  const byChapter = useMemo(
-    () => (avoid.size ? BY_CHAPTER.map((c) => ({ ...c, recipes: c.recipes.filter((r) => avoidState(r, avoid).ok) })).filter((c) => c.recipes.length) : BY_CHAPTER),
-    [avoid],
-  );
+  const byChapter = useMemo(() => {
+    const book = avoid.size ? BY_CHAPTER.map((c) => ({ ...c, recipes: c.recipes.filter((r) => avoidState(r, avoid).ok) })).filter((c) => c.recipes.length) : BY_CHAPTER;
+    return own.length ? [{ name: MY_CHAPTER, desc: 'Recipes you added. They are kept only on this device.', recipes: own }, ...book] : book;
+  }, [avoid, own]);
+  const addMine = () => router.push('/my');
   const clear = () => {
     setText('');
     setMeal('');
@@ -59,9 +63,14 @@ export default function Browse() {
   const header = (
     <View style={{ paddingTop: insets.top + 12, paddingBottom: 10, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.rule }}>
       <View style={[s.top, { marginHorizontal: side }]}>
-        <Text style={s.kicker}>
-          {BOOK.edition.split('·')[0].trim()} · {RECIPES.length} recipes
-        </Text>
+        <View style={s.kickerRow}>
+          <Text style={[s.kicker, { flex: 1 }]}>
+            {BOOK.edition.split('·')[0].trim()} · {RECIPES.length} recipes
+          </Text>
+          <Pressable onPress={addMine} accessibilityRole="button" accessibilityLabel="Add my own recipe" hitSlop={12}>
+            <Text style={s.clear}>+ My recipe</Text>
+          </Pressable>
+        </View>
         <Text style={s.h1} accessibilityRole="header">
           Cook Like a Carcione
         </Text>
@@ -98,7 +107,7 @@ export default function Browse() {
       {filtered ? (
         <View style={[s.resultRow, { marginHorizontal: side }]}>
           <Text style={s.result}>
-            {hits.length} of {RECIPES.length} recipes{chapter ? ` · ${chapter}` : ''}
+            {hits.length} of {all.length} recipes{chapter ? ` · ${chapter}` : ''}
           </Text>
           <Pressable onPress={clear} accessibilityRole="button" hitSlop={10}>
             <Text style={s.clear}>Clear filters</Text>
@@ -119,7 +128,7 @@ export default function Browse() {
       <Pressable onPress={() => setChapter(item.name)} accessibilityRole="button" accessibilityLabel={`${item.name}, ${item.recipes.length} recipes. See all`} style={[s.chapterHead, { marginHorizontal: side }]}>
         <View style={{ flex: 1 }}>
           <Text style={s.chNo}>
-            CH {index + 1} · {item.recipes.length} recipes
+            {item.name === MY_CHAPTER ? 'Yours' : `CH ${index + (own.length ? 0 : 1)}`} · {item.recipes.length} {item.recipes.length === 1 ? 'recipe' : 'recipes'}
           </Text>
           <Text style={s.h2}>{item.name}</Text>
         </View>
@@ -180,6 +189,7 @@ export default function Browse() {
 const s = StyleSheet.create({
   page: { flex: 1, backgroundColor: C.paper },
   top: { borderBottomWidth: 2, borderBottomColor: C.accent, paddingBottom: 12 },
+  kickerRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   kicker: { fontFamily: F.mono, fontSize: 12, letterSpacing: 1.2, textTransform: 'uppercase', color: C.accent },
   h1: { fontFamily: F.display, fontSize: 34, lineHeight: 40, color: C.ink, textTransform: 'uppercase', letterSpacing: 0.6, marginTop: 4 },
   searchWrap: { marginTop: 14 },

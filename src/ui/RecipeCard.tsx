@@ -3,6 +3,7 @@ import { memo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { FILTER_LABEL } from '@/core/browse';
+import { glance } from '@/core/text';
 import type { Recipe } from '@/core/types';
 import { photoFor } from '@/data/cookbook';
 import { Tag } from './kit';
@@ -18,12 +19,21 @@ interface Props {
 }
 
 export const RecipeCard = memo(function RecipeCard({ recipe: r, favorite, swap, width, onOpen, onStar }: Props) {
-  const total = r.g[2]?.[1] ?? '';
-  const serves = r.g[0] ? `${r.g[0][0]} ${r.g[0][1]}` : '';
+  const total = glance(r, 'Total');
+  // The first cell is "Serves 4" on most recipes and "Makes 12 rolls" on the rest.
+  const first = r.g.find((x) => x[0] === 'Serves' || x[0] === 'Makes');
+  const serves = first ? `${first[0]} ${first[1]}` : '';
+  const photo = photoFor(r);
   return (
     <View style={[s.card, width ? { width } : null]}>
-      <Pressable onPress={() => onOpen(r.id)} accessibilityRole="button" accessibilityLabel={`${r.title}. ${total}. ${serves}.${r.status === 'Tested' ? ' Tested.' : ''}${swap ? ' Swap available.' : ''}`} style={({ pressed }) => pressed && { opacity: 0.85 }}>
-        <Image source={photoFor(r)} style={s.photo} contentFit="cover" transition={150} accessible={false} />
+      <Pressable onPress={() => onOpen(r.id)} accessibilityRole="button" accessibilityLabel={`${[r.title, total, serves].filter(Boolean).join('. ')}.${r.status === 'Tested' ? ' Tested.' : ''}${swap ? ' Swap available.' : ''}`} style={({ pressed }) => pressed && { opacity: 0.85 }}>
+        {photo ? (
+          <Image source={photo} style={s.photo} contentFit="cover" transition={150} accessible={false} />
+        ) : (
+          <View style={[s.photo, s.noPhoto]} accessible={false}>
+            <Text style={s.initial} maxFontSizeMultiplier={1}>{(Array.from(r.title)[0] ?? '').toUpperCase()}</Text>
+          </View>
+        )}
         <View style={s.body}>
           <Text style={s.kicker} numberOfLines={1}>
             {r.ch}
@@ -60,6 +70,8 @@ export const RecipeCard = memo(function RecipeCard({ recipe: r, favorite, swap, 
 const s = StyleSheet.create({
   card: { backgroundColor: C.card, borderRadius: 14, borderWidth: 1, borderColor: C.rule, overflow: 'hidden' },
   photo: { width: '100%', aspectRatio: 16 / 9, backgroundColor: C.card2 },
+  noPhoto: { alignItems: 'center', justifyContent: 'center' },
+  initial: { fontFamily: F.display, fontSize: 64, color: C.chipEdge },
   body: { padding: 12, gap: 4 },
   kicker: { fontFamily: F.mono, fontSize: 11, letterSpacing: 0.8, textTransform: 'uppercase', color: C.accent },
   title: { fontFamily: F.display, fontSize: 19, lineHeight: 24, color: C.ink, textTransform: 'uppercase', letterSpacing: 0.3 },

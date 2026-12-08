@@ -5,7 +5,8 @@ import { StyleSheet, Text, TextInput, View } from 'react-native';
 import { ACTIVITY, calcTargets, dayTotals, FAT, fitsWhatsLeft, GOALS, highProtein, PROTEIN, type Profile } from '@/core/macros';
 import { portionLabel } from '@/core/text';
 import type { Recipe } from '@/core/types';
-import { recipeById, RECIPES } from '@/data/cookbook';
+import { RECIPES } from '@/data/cookbook';
+import { useBook } from '@/state/book';
 import { useSaved, type TargetText } from '@/state/store';
 import { Button, Choice, kit, PageHead, Panel, TextLink } from '@/ui/kit';
 import { Page } from '@/ui/Page';
@@ -44,6 +45,7 @@ const macroLine = (r: Recipe) => (r.serving ? `${r.serving[1]} kcal · ${r.servi
 export default function Macros() {
   const router = useRouter();
   const { profile, target, dayItems, avoid, setProfile, setTarget, removeFromDay, clearDay } = useSaved();
+  const { byId: recipeById } = useBook();
   const est = useMemo(() => calcTargets(profile), [profile]);
   const totals = useMemo(() => dayTotals(dayItems, RECIPES), [dayItems]);
   const T = { kcal: +target.kcal || 0, p: +target.p || 0, c: +target.c || 0, f: +target.f || 0 };

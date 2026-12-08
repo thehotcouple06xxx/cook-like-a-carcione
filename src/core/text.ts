@@ -31,3 +31,8 @@ export const DIET_LABEL: Record<string, string> = {
 export function portionLabel(p: number): string {
   return p === 0.5 ? '½' : p === 1.5 ? '1½' : String(p);
 }
+
+/** A value from a recipe's "at a glance" row, by its label ("Serves", "Total"). */
+export function glance(r: { g: [string, string][] }, key: string): string {
+  return r.g.find((x) => x[0] === key)?.[1] ?? '';
+}

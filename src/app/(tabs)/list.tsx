@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 import { Alert, Platform, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 
 import { AISLES, batchLabel, buildItems, cookingPlan, dayLabel, dayOptions, fmtAmt, freezeNote, listAsText, type ShopItem } from '@/core/shopping';
-import { recipeById, RECIPES } from '@/data/cookbook';
+import { useBook } from '@/state/book';
 import { useSaved } from '@/state/store';
 import { Button, Chip, kit, PageHead, Panel, TextLink } from '@/ui/kit';
 import { Page } from '@/ui/Page';
@@ -16,9 +16,10 @@ const short = (t: string) => (t.length > 28 ? t.slice(0, 26).trim() + '…' : t)
 export default function ShoppingList() {
   const router = useRouter();
   const { list, cookDay, have, today, toggleList, setBatches, setCookDay, toggleHave, uncheckAll, clearList } = useSaved();
+  const { all: RECIPES, byId: recipeById } = useBook();
   const ids = Object.keys(list).filter((id) => recipeById(id));
-  const groups = useMemo(() => buildItems(list, RECIPES), [list]);
-  const plan = useMemo(() => cookingPlan(list, cookDay, RECIPES, today), [list, cookDay, today]);
+  const groups = useMemo(() => buildItems(list, RECIPES), [list, RECIPES]);
+  const plan = useMemo(() => cookingPlan(list, cookDay, RECIPES, today), [list, cookDay, today, RECIPES]);
   const days = useMemo(() => dayOptions(today), [today]);
   const total = AISLES.reduce((n, a) => n + groups[a].length, 0);
   const got = AISLES.reduce((n, a) => n + groups[a].filter((i) => have.has(i.key)).length, 0);
@@ -96,7 +97,7 @@ export default function ShoppingList() {
                 {p.thaw.length ? <Text style={s.thaw}>❄ The day before: move the {p.thaw.join(', ')} from the freezer to the fridge to thaw.</Text> : null}
                 {p.prep.length ? (
                   <Text style={kit.hint}>
-                    Heads-up: this one has a {p.prep.join(' / ')}. Check the recipe's Make ahead line{p.daysOut > 0 ? ' and start it the day before if needed' : ''}.
+                    Heads-up: this one has a {p.prep.join(' / ')}. Check the recipe{/^M\d+$/.test(p.id) ? '' : "'s Make ahead line"}{p.daysOut > 0 ? ' and start it the day before if needed' : ''}.
                   </Text>
                 ) : null}
               </View>

@@ -5,6 +5,7 @@ import { AppState } from 'react-native';
 
 import { DEFAULT_TOOLS } from '@/core/kitchen';
 import { DEFAULT_PROFILE, type DayItem, type Profile } from '@/core/macros';
+import { newId, type MyRecipe } from '@/core/myRecipes';
 import { isoDay } from '@/core/shopping';
 
 const KEY = 'clac-state-v1';
@@ -30,10 +31,12 @@ interface Data {
   target: TargetText;
   profile: Profile;
   day: { date: string; items: DayItem[] };
+  /** Recipes the person added themselves. They never leave the phone. */
+  mine: MyRecipe[];
 }
 const EMPTY: Data = {
   favorites: [], list: {}, cookDay: {}, have: [], avoid: [], pantry: [], tools: DEFAULT_TOOLS, basics: true,
-  target: { kcal: '', p: '', c: '', f: '' }, profile: DEFAULT_PROFILE, day: { date: '', items: [] },
+  target: { kcal: '', p: '', c: '', f: '' }, profile: DEFAULT_PROFILE, day: { date: '', items: [] }, mine: [],
 };
 
 const toggle = (arr: string[], k: string) => (arr.includes(k) ? arr.filter((x) => x !== k) : [...arr, k]);
@@ -113,6 +116,28 @@ function useStore() {
         }),
       removeFromDay: (index: number) => patch((d) => ({ day: { ...d.day, items: d.day.items.filter((_, i) => i !== index) } })),
       clearDay: () => patch((d) => ({ day: { ...d.day, items: [] } })),
+      /** Saves a new recipe (no id) or the changes to one the person already has. */
+      saveMine: (r: Omit<MyRecipe, 'id'> & { id?: string }) =>
+        patch((d) => {
+          const id = r.id;
+          if (id && d.mine.some((x) => x.id === id)) return { mine: d.mine.map((x) => (x.id === id ? { ...r, id } : x)) };
+          return { mine: [...d.mine, { ...r, id: id ?? newId(d.mine) }] };
+        }),
+      /** Deletes one of the person's recipes and takes it off the list, favorites and today's log. */
+      deleteMine: (id: string) =>
+        patch((d) => {
+          const list = { ...d.list };
+          const cookDay = { ...d.cookDay };
+          delete list[id];
+          delete cookDay[id];
+          return {
+            mine: d.mine.filter((x) => x.id !== id),
+            favorites: d.favorites.filter((x) => x !== id),
+            list,
+            cookDay,
+            day: { ...d.day, items: d.day.items.filter((x) => x.id !== id) },
+          };
+        }),
     }),
     [patch],
   );
@@ -132,6 +157,7 @@ function useStore() {
       basics: data.basics,
       target: data.target,
       profile: data.profile,
+      mine: data.mine,
       /** Today's log; yesterday's is dropped. */
       dayItems: data.day.date === today ? data.day.items : [],
     }),

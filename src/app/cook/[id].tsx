@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { AccessibilityInfo, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { recipeById } from '@/data/cookbook';
+import { useBook } from '@/state/book';
 import { Button, RichText } from '@/ui/kit';
 import { C, F, MAX_W } from '@/ui/theme';
 
@@ -15,7 +15,7 @@ export default function CookMode() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const [step, setStep] = useState(0);
-  const r = recipeById(id);
+  const r = useBook().byId(id);
   const steps = r?.steps.length ?? 0;
   useEffect(() => {
     // VoiceOver says where you are each time the step changes.
@@ -52,7 +52,7 @@ export default function CookMode() {
 
         <ScrollView key={step} style={{ flex: 1 }} contentContainerStyle={{ paddingVertical: 20 }}>
           <Text style={s.stepNo}>{step + 1}</Text>
-          <Text style={s.lead}>{lead}</Text>
+          {lead ? <Text style={s.lead}>{lead}</Text> : null}
           <RichText text={body} style={s.body} />
         </ScrollView>
 

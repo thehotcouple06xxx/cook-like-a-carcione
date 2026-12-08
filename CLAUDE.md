@@ -18,6 +18,11 @@ this SDK).
   it works). Recipe page and cook mode (screen stays awake). Everything a person saves
   is one AsyncStorage entry (`src/state/store.tsx`). An independent review compared
   the rules with the web cookbook for all 355 recipes (CHANGELOG).
+- My recipes (D-011, owner's "go" 2026-12-07): a cook adds their own recipes by typing or
+  pasting (`src/app/my.tsx`, rules in `src/core/myRecipes.ts`). They live in the saved
+  entry (`mine`), never in `content/`, and are turned into the cookbook's recipe shape by
+  `toRecipe`; screens read the combined list through `useBook()` in `src/state/book.ts`.
+  Browser only. Import from a link, a video or a photo is PROPOSED, not built.
 - Release groundwork is in the repository and NOTHING has been run: `expo-updates`,
   `eas.json`, manual recipes in `.eas/workflows/` (`docs/AUTOMATION.md`,
   `docs/OTA_UPDATES.md`), store and privacy drafts (PROPOSED). The icon is chosen (D-009). Open: the Expo

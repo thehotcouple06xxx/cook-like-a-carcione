@@ -4,6 +4,7 @@ import { StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 
 import { MEALS } from '@/core/browse';
 import { BASICS, findRecipes, GEAR_PRESETS, TIME_OPTIONS, type Match } from '@/core/kitchen';
+import { glance } from '@/core/text';
 import { BOOK, RECIPES } from '@/data/cookbook';
 import { useSaved } from '@/state/store';
 import { Chip, Choice, kit, PageHead, Panel, TextLink } from '@/ui/kit';
@@ -29,7 +30,7 @@ export default function Kitchen() {
   const open = (id: string) => router.push({ pathname: '/recipe/[id]', params: { id } });
 
   const row = (m: Match) => (
-    <RecipeRow key={m.recipe.id} recipe={m.recipe} detail={`${m.recipe.g[2]?.[1] ?? ''} · uses ${m.used} of your items`} onPress={() => open(m.recipe.id)}>
+    <RecipeRow key={m.recipe.id} recipe={m.recipe} detail={`${glance(m.recipe, 'Total')} · uses ${m.used} of your items`} onPress={() => open(m.recipe.id)}>
       {m.miss.length ? (
         m.miss.map((g, i) => (
           <Text key={i} style={s.need}>

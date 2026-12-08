@@ -9,7 +9,7 @@ import { C, F } from './theme';
 export function RecipeRow({ recipe: r, detail, onPress, children }: { recipe: Recipe; detail: string; onPress: () => void; children?: React.ReactNode }) {
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${r.title}. ${detail}`} style={({ pressed }) => [s.row, pressed && { opacity: 0.8 }]}>
-      <Image source={photoFor(r)} style={s.photo} contentFit="cover" accessible={false} />
+      {photoFor(r) ? <Image source={photoFor(r)} style={s.photo} contentFit="cover" accessible={false} /> : <View style={s.photo} accessible={false} />}
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={s.title} numberOfLines={2}>
           {r.title}
