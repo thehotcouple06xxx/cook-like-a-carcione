@@ -45,6 +45,7 @@ function Screens() {
         <Stack.Screen name="avoid" options={{ presentation: 'modal' }} />
         <Stack.Screen name="ideas" />
         <Stack.Screen name="my" options={{ gestureEnabled: false }} />
+        <Stack.Screen name="family/[name]" />
         <Stack.Screen name="credits" />
         <Stack.Screen name="recipe/[id]" />
         <Stack.Screen name="cook/[id]" options={{ presentation: 'fullScreenModal', contentStyle: { backgroundColor: C.black } }} />

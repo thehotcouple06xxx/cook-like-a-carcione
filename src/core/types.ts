@@ -46,6 +46,10 @@ export interface Recipe {
   date?: string;
   need?: string[][];
   eq?: { parts: string[][][]; alt: string[] } | null;
+  /** Several ways to make one dish share a family name ("Mac and Cheese"). */
+  family?: string;
+  /** One line on what sets this version apart. */
+  familyNote?: string;
 }
 
 export interface Cookbook {

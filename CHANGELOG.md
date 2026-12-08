@@ -33,3 +33,9 @@
   scaled a typed "1 1/2" wrongly, and a regression it caught (cards had lost "Makes 12"
   on 92 cookbook recipes). Left for later: a persisted id counter, a Done key on the
   number pad. 67 tests; browser-checked only.
+- 2026-12-08: recipe families (D-012). A "Several ways to make it" row of stacked cards on
+  Recipes, a version list page (`src/app/family/[name].tsx`) and a family box with chips
+  on the recipe page; rules in `src/core/families.ts` (6 tests, 73 in all). Eight
+  families from a temporary id list (`src/data/families.ts`). Checked in a desktop
+  browser at phone size (card, list, a version, switching with a chip, Back); not on a
+  phone. `npm run validate` passes.

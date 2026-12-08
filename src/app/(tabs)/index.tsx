@@ -6,9 +6,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AVOID, avoidState, FILTERS, isFiltered, matches, MEALS, type BrowseQuery } from '@/core/browse';
 import type { Recipe } from '@/core/types';
 import { BOOK, RECIPES } from '@/data/cookbook';
+import { foldRail, visibleMembers, type RailItem } from '@/core/families';
 import { MY_CHAPTER } from '@/core/myRecipes';
-import { useBook } from '@/state/book';
+import { FAMILIES, FAMILY_OF, useBook } from '@/state/book';
 import { useSaved } from '@/state/store';
+import { FamilyCard } from '@/ui/FamilyCard';
 import { Chip } from '@/ui/kit';
 import { RecipeCard } from '@/ui/RecipeCard';
 import { C, F } from '@/ui/theme';
@@ -47,6 +49,8 @@ export default function Browse() {
     return own.length ? [{ name: MY_CHAPTER, desc: 'Recipes you added. They are kept only on this device.', recipes: own }, ...book] : book;
   }, [avoid, own]);
   const addMine = () => router.push('/my');
+  const openFamily = useCallback((name: string) => router.push({ pathname: '/family/[name]', params: { name } }), [router]);
+  const families = useMemo(() => FAMILIES.map((f) => ({ name: f.name, recipes: visibleMembers(f, avoid) })).filter((f) => f.recipes.length >= 2), [avoid]);
   const clear = () => {
     setText('');
     setMeal('');
@@ -135,17 +139,21 @@ export default function Browse() {
         <Text style={s.seeAll}>See all ›</Text>
       </Pressable>
       <Text style={[s.chDesc, { marginHorizontal: side }]}>{item.desc}</Text>
-      <FlatList
+      <FlatList<RailItem>
         horizontal
-        data={item.recipes}
-        keyExtractor={(r) => r.id}
+        data={foldRail(item.recipes, FAMILY_OF)}
+        keyExtractor={(x) => (x.kind === 'family' ? `f-${x.family.name}` : x.recipe.id)}
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ paddingHorizontal: side, gap: 12 }}
+        contentContainerStyle={{ paddingHorizontal: side, gap: 12, alignItems: 'flex-end' }}
         initialNumToRender={3}
         windowSize={3}
-        renderItem={({ item: r }) => (
-          <RecipeCard recipe={r} width={railW} favorite={favorites.has(r.id)} swap={avoid.size > 0 && avoidState(r, avoid).hit.length > 0} onOpen={open} onStar={toggleFavorite} />
-        )}
+        renderItem={({ item: x }) =>
+          x.kind === 'family' ? (
+            <FamilyCard name={x.family.name} recipes={x.recipes} width={railW} onOpen={openFamily} />
+          ) : (
+            <RecipeCard recipe={x.recipe} width={railW} favorite={favorites.has(x.recipe.id)} swap={avoid.size > 0 && avoidState(x.recipe, avoid).hit.length > 0} onOpen={open} onStar={toggleFavorite} />
+          )
+        }
       />
     </View>
   );
@@ -180,6 +188,30 @@ export default function Browse() {
           initialNumToRender={3}
           windowSize={5}
           renderItem={renderChapter}
+          ListHeaderComponent={
+            families.length ? (
+              <View style={s.chapter}>
+                <View style={[s.chapterHead, { marginHorizontal: side }]}>
+                  <View style={{ flex: 1 }}>
+                    <Text style={s.chNo}>{families.length} dishes</Text>
+                    <Text style={s.h2} accessibilityRole="header">
+                      Several ways to make it
+                    </Text>
+                  </View>
+                </View>
+                <Text style={[s.chDesc, { marginHorizontal: side }]}>One dish, different versions. Tap a stack to pick yours.</Text>
+                <FlatList
+                  horizontal
+                  data={families}
+                  keyExtractor={(f) => f.name}
+                  showsHorizontalScrollIndicator={false}
+                  contentContainerStyle={{ paddingHorizontal: side, gap: 12, alignItems: 'flex-end' }}
+                  initialNumToRender={3}
+                  renderItem={({ item: f }) => <FamilyCard name={f.name} recipes={f.recipes} width={railW} onOpen={openFamily} />}
+                />
+              </View>
+            ) : undefined
+          }
         />
       )}
     </View>

@@ -23,6 +23,10 @@ this SDK).
   entry (`mine`), never in `content/`, and are turned into the cookbook's recipe shape by
   `toRecipe`; screens read the combined list through `useBook()` in `src/state/book.ts`.
   Browser only. Import from a link, a video or a photo is PROPOSED, not built.
+- Recipe families (D-012): several versions of one dish show as one stacked card on
+  Recipes, a version list (`src/app/family/[name].tsx`) and chips on the recipe page;
+  rules in `src/core/families.ts`. `src/data/families.ts` is a TEMPORARY id list until
+  the content carries `family` and `familyNote` (content request 3). Browser only.
 - Release groundwork is in the repository and NOTHING has been run: `expo-updates`,
   `eas.json`, manual recipes in `.eas/workflows/` (`docs/AUTOMATION.md`,
   `docs/OTA_UPDATES.md`), store and privacy drafts (PROPOSED). The icon is chosen (D-009). Open: the Expo

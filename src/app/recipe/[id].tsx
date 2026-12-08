@@ -1,15 +1,16 @@
 import { Image } from 'expo-image';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { avoidState } from '@/core/browse';
 import { scale } from '@/core/quantities';
 import { CONTAINS_LABEL, DIET_LABEL, portionLabel } from '@/core/text';
+import { memberLine, visibleMembers } from '@/core/families';
 import { isMine, vagueSteps } from '@/core/myRecipes';
 import { photoFor } from '@/data/cookbook';
-import { useBook } from '@/state/book';
+import { FAMILY_OF, useBook } from '@/state/book';
 import { useSaved } from '@/state/store';
 import { Box, Button, Chip, RichText, Tag } from '@/ui/kit';
 import { C, F, MAX_W } from '@/ui/theme';
@@ -44,6 +45,7 @@ export default function RecipeScreen() {
   const [portion, setPortion] = useState(1);
   const r = useBook().byId(id);
 
+  const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
   if (!r) {
     return (
       <View style={[s.page, { paddingTop: insets.top + 40, paddingHorizontal: 20 }]}>
@@ -66,11 +68,17 @@ export default function RecipeScreen() {
   const cook = () => router.push({ pathname: '/cook/[id]', params: { id: r.id } });
   const credit = r.photoCredit;
   const mine = isMine(r.id);
+  const family = FAMILY_OF.get(r.id);
+  const siblings = family ? visibleMembers(family, avoid).filter((x) => x.id !== r.id) : [];
+  const switchTo = (to: string) => {
+    router.setParams({ id: to });
+    scrollRef.current?.scrollTo({ y: 0, animated: false });
+  };
   const vague = mine ? vagueSteps(r.steps.map((x) => x[1]).join('\n')) : [];
 
   return (
     <View style={s.page}>
-      <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 110 }}>
+      <ScrollView ref={scrollRef} contentContainerStyle={{ paddingBottom: insets.bottom + 110 }}>
         <View style={s.wrap}>
           {mine ? <View style={{ height: insets.top + 56 }} /> : <Image source={photoFor(r)} style={s.hero} contentFit="cover" accessibilityLabel={`Example photo of ${r.title}`} />}
           <View style={s.pad}>
@@ -96,6 +104,26 @@ export default function RecipeScreen() {
             {r.head ? <Text style={s.head}>{r.head}</Text> : null}
             {mine ? (
               <Button ghost label="Edit this recipe" onPress={() => router.push({ pathname: '/my', params: { id: r.id } })} style={{ marginTop: 14 }} />
+            ) : null}
+
+            {family && siblings.length ? (
+              <View style={s.family}>
+                <Pressable onPress={() => router.push({ pathname: '/family/[name]', params: { name: family.name } })} accessibilityRole="button" hitSlop={8}>
+                  <Text style={s.small}>
+                    {family.name} · {siblings.length + 1} ways  ›
+                  </Text>
+                </Pressable>
+                <Text style={s.familyNote}>
+                  <Text style={s.bold}>This version: </Text>
+                  {memberLine(r)}
+                </Text>
+                <Text style={s.small}>Other ways to make it</Text>
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingTop: 6 }}>
+                  {siblings.map((x) => (
+                    <Chip key={x.id} label={x.title} onPress={() => switchTo(x.id)} />
+                  ))}
+                </ScrollView>
+              </View>
             ) : null}
 
             <View style={s.glance}>
@@ -344,6 +372,8 @@ const s = StyleSheet.create({
   crumbs: { fontFamily: F.mono, fontSize: 12, letterSpacing: 0.8, textTransform: 'uppercase', color: C.accent, marginTop: 16 },
   h1: { fontFamily: F.display, fontSize: 30, lineHeight: 36, color: C.ink, textTransform: 'uppercase', letterSpacing: 0.4, marginTop: 4 },
   head: { fontFamily: F.body, fontSize: 17, lineHeight: 25, color: C.ink, marginTop: 10 },
+  family: { backgroundColor: C.card, borderRadius: 12, borderWidth: 1, borderColor: C.rule, padding: 12, paddingTop: 0, marginTop: 16 },
+  familyNote: { fontFamily: F.body, fontSize: 15, lineHeight: 21, color: C.ink, marginTop: 6 },
   glance: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 16 },
   glanceCell: { backgroundColor: C.card, borderRadius: 10, borderWidth: 1, borderColor: C.rule, paddingHorizontal: 12, paddingVertical: 8, flexGrow: 1, minWidth: '30%' },
   glanceK: { fontFamily: F.mono, fontSize: 11, letterSpacing: 0.8, textTransform: 'uppercase', color: C.muted },
