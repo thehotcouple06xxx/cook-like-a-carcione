@@ -16,6 +16,7 @@ The web cookbook in the handoff package (`reference/web/index.html`) is the work
 | 8 | Suggest an idea, "You asked, we built it" (empty until a real request is built), photo credits, How it works | IMPLEMENTED (browser only; the email button needs a phone) |
 | 8a | My recipes (D-011): add your own by typing or pasting, sorted on the phone; edit and delete; a "My recipes" row first on Recipes; a line that points out a step with no time or temperature | IMPLEMENTED (browser only; the keyboard over the long boxes needs the owner's phone try) |
 | 8d | Recipe families (D-012): stacked card on Recipes, version list, chips on the recipe page | IMPLEMENTED (browser only; families are a temporary list until the content carries `family`) |
+| 8e | Added batches (D-013): 65 from the owner's saved collection and 100 new, all Draft, no photos | IMPLEMENTED (browser only). Open: the owner's cooking, example photos with credits, the Cooking project taking them in |
 | 8b | Import a recipe from a website link, on the phone (D-011 step 2) | PROPOSED, not started |
 | 8c | Import from a video or a photo (D-011 step 3): research both routes and bring the owner costs | PROPOSED, not started |
 | 9 | App icon and splash (D-009, in the app), store text and privacy page drafts (`docs/STORE_LISTING.md`, `docs/PRIVACY_POLICY.md`, PROPOSED) | IN PROGRESS |

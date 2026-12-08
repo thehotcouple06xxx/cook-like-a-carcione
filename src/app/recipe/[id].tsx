@@ -80,7 +80,7 @@ export default function RecipeScreen() {
     <View style={s.page}>
       <ScrollView ref={scrollRef} contentContainerStyle={{ paddingBottom: insets.bottom + 110 }}>
         <View style={s.wrap}>
-          {mine ? <View style={{ height: insets.top + 56 }} /> : <Image source={photoFor(r)} style={s.hero} contentFit="cover" accessibilityLabel={`Example photo of ${r.title}`} />}
+          {mine || !photoFor(r) ? <View style={{ height: insets.top + 56 }} /> : <Image source={photoFor(r)} style={s.hero} contentFit="cover" accessibilityLabel={`Example photo of ${r.title}`} />}
           <View style={s.pad}>
             {credit ? (
               <Text style={s.credit}>

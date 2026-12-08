@@ -39,3 +39,11 @@
   families from a temporary id list (`src/data/families.ts`). Checked in a desktop
   browser at phone size (card, list, a version, switching with a chip, Back); not on a
   phone. `npm run validate` passes.
+- 2026-12-07 evening: 165 recipes added on the owner's word (D-013), R356 to R520, in
+  `content/additions/`: 65 reworked from his saved collection and 100 new across 16
+  chapters. All Draft, no photos, never cooked as written. The book shows 520 recipes.
+  `npm run content` now checks the added files too. Families grew from 8 to about 45
+  (the added recipes carry `family`; their cookbook siblings are in the temporary list).
+  A recipe page and a family card cope with a recipe that has no photo. Independent
+  review of all 165 before they went in. Browser-checked (five recipe pages, search);
+  `npm run validate` passes (73 tests).

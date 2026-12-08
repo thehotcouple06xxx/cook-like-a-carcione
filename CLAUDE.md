@@ -27,6 +27,10 @@ this SDK).
   Recipes, a version list (`src/app/family/[name].tsx`) and chips on the recipe page;
   rules in `src/core/families.ts`. `src/data/families.ts` is a TEMPORARY id list until
   the content carries `family` and `familyNote` (content request 3). Browser only.
+- Added batches (D-013, owner's word 2026-12-07): 165 Draft recipes (R356 to R520) live
+  in `content/additions/*.json`, joined to the book in `src/data/cookbook.ts`. No photos,
+  never cooked as written. They are also input for the Cooking project (content request
+  4), which takes them into `recipes.json`; do not polish them here beyond fixes.
 - Release groundwork is in the repository and NOTHING has been run: `expo-updates`,
   `eas.json`, manual recipes in `.eas/workflows/` (`docs/AUTOMATION.md`,
   `docs/OTA_UPDATES.md`), store and privacy drafts (PROPOSED). The icon is chosen (D-009). Open: the Expo

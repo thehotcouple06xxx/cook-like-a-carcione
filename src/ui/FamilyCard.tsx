@@ -22,7 +22,7 @@ export const FamilyCard = memo(function FamilyCard({ name, recipes, width, onOpe
         accessibilityLabel={`${name}, ${n} ways to make it. ${times}`}
         style={({ pressed }) => [s.card, pressed && { opacity: 0.85 }]}>
         <View>
-          <Image source={photoFor(recipes[0])} style={s.photo} contentFit="cover" transition={150} accessible={false} />
+          <Image source={photoFor(recipes.find((x) => photoFor(x)) ?? recipes[0])} style={s.photo} contentFit="cover" transition={150} accessible={false} />
           <View style={s.badge}>
             <Text style={s.badgeText} maxFontSizeMultiplier={1.2}>
               {n} WAYS
