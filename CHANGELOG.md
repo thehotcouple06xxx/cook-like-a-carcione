@@ -47,3 +47,8 @@
   A recipe page and a family card cope with a recipe that has no photo. Independent
   review of all 165 before they went in. Browser-checked (five recipe pages, search);
   `npm run validate` passes (73 tests).
+- 2026-12-08: a link the app does not know opens Recipes (`src/app/+not-found.tsx`).
+  `scripts/onefile-preview.py` packs the web export into one HTML file that opens from
+  disk (photos shrunk, navigation kept in memory); it is a preview for the owner, not a
+  release. Checked by opening the file in a browser: home, a family, a recipe, cook mode,
+  all five tabs.
