@@ -68,3 +68,10 @@
   changes nothing in the app). App Store Connect: app id 6844821768, record renamed
   "Cook Like a Carcione"; TestFlight external group "Founding Family", build 1.0.0 (1)
   sent to Beta App Review. Nothing submitted for App Review.
+- 2026-12-09: Expo project link saved in `app.json` (from the owner's PC) and the update
+  address added (`updates.url`). Build 1.0.0 (1) was made WITHOUT an update address, so it
+  cannot receive over-the-air updates: changes since it reach phones only with the next
+  build, and over-the-air works from that build on.
+- 2026-12-09: example photos with credits for 130 of the 165 added recipes (searched from
+  the owner's PC, every picture looked at; `scripts/find-photos*.js`, `scripts/import-photos.py`,
+  `docs/Photo_Credits.md`). 35 added recipes still show a letter tile. In no build yet.

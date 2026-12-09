@@ -16,7 +16,7 @@ for (const r of book.recipes) {
 for (const c of book.chapters) if (BRAND.test(c.join(' '))) say(`chapter ${c[0]}: brand word (D-015)`);
 console.log(`${book.edition}: ${book.recipes.length} recipes, ${book.chapters.length} chapters, ${bad} problems`);
 
-// Added batches (D-013): same shape as the cookbook, Draft, no photo, known chapters and keys.
+// Added batches (D-013): same shape as the cookbook, Draft, a photo only with its credit, known chapters and keys.
 const dir = path.join(root, 'content/additions');
 const chapters = new Set(book.chapters.map((c) => c[0]));
 const pantry = new Set(book.pantry.items.map((i) => i[0]));
@@ -36,7 +36,11 @@ for (const file of fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.ends
     titles.add(String(r.title).toLowerCase());
     if (!chapters.has(r.ch)) say(`${at}: unknown chapter ${r.ch}`);
     if (r.status !== 'Draft') say(`${at}: an added recipe is Draft until the owner has cooked it`);
-    if (r.photo || r.photoCredit) say(`${at}: added recipes carry no photo`);
+    if (r.photo) {
+      if (!fs.existsSync(path.join(root, 'content', r.photo))) say(`${at}: photo file missing (${r.photo})`);
+      const c = r.photoCredit;
+      if (!c || !c.by || !c.lic || !c.lurl || !c.src) say(`${at}: photo without a full credit`);
+    } else if (r.photoCredit) say(`${at}: credit without a photo`);
     if (r.por) say(`${at}: has per-person rows`);
     for (const g of r.need || []) for (const k of g) if (!pantry.has(k)) say(`${at}: unknown pantry key ${k}`);
     for (const part of (r.eq && r.eq.parts) || []) for (const set of part) for (const k of set) if (!tools.has(k)) say(`${at}: unknown tool ${k}`);

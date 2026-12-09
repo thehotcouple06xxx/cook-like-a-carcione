@@ -391,8 +391,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R422.jpg",
+  "photoCredit": {
+   "by": "David Blaikie",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/12568962@N00/49169471252"
+  },
   "date": "2026-12-07"
  },
  {
@@ -611,8 +616,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R423.jpg",
+  "photoCredit": {
+   "by": "mastermaq",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/24311648@N00/3787035063"
+  },
   "date": "2026-12-07"
  },
  {
@@ -832,8 +842,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R424.jpg",
+  "photoCredit": {
+   "by": "anokarina",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/30760976@N04/6888683649"
+  },
   "date": "2026-12-07"
  },
  {
@@ -1055,8 +1070,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R425.jpg",
+  "photoCredit": {
+   "by": "sarahstierch",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/7633518@N08/51769921242"
+  },
   "date": "2026-12-07"
  },
  {
@@ -1275,8 +1295,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R426.jpg",
+  "photoCredit": {
+   "by": "Red Lobster Lover Joe twitter:RLLoverJoe",
+   "lic": "Public domain 1.0",
+   "lurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "src": "https://www.flickr.com/photos/164188154@N05/55595747051"
+  },
   "date": "2026-12-07"
  },
  {
@@ -1493,8 +1518,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R427.jpg",
+  "photoCredit": {
+   "by": "sarahstierch",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/7633518@N08/53760167397"
+  },
   "date": "2026-12-07"
  },
  {
@@ -1679,8 +1709,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R428.jpg",
+  "photoCredit": {
+   "by": "sporkist",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/17879025@N00/3384456255"
+  },
   "date": "2026-12-07"
  },
  {
@@ -1907,8 +1942,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R429.jpg",
+  "photoCredit": {
+   "by": "Thriving Vegetarian",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/90155432@N02/10879752115"
+  },
   "date": "2026-12-07",
   "family": "Chicken Cacciatore",
   "familyNote": "Classic braise, served over pasta or polenta"
@@ -2326,8 +2366,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R431.jpg",
+  "photoCredit": {
+   "by": "Red Lobster Lover Joe twitter:RLLoverJoe",
+   "lic": "Public domain 1.0",
+   "lurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "src": "https://www.flickr.com/photos/164188154@N05/55661219256"
+  },
   "date": "2026-12-07"
  },
  {
@@ -2525,8 +2570,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R432.jpg",
+  "photoCredit": {
+   "by": "anoldent",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/8563790@N08/51913144119"
+  },
   "date": "2026-12-07"
  },
  {
@@ -2724,8 +2774,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R433.jpg",
+  "photoCredit": {
+   "by": "plasticrevolver",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/31474531@N00/5413268570"
+  },
   "date": "2026-12-07"
  },
  {
@@ -2946,8 +3001,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R434.jpg",
+  "photoCredit": {
+   "by": "kailayu168",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/63378566@N07/29247272191"
+  },
   "date": "2026-12-07"
  },
  {
@@ -3603,8 +3663,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R437.jpg",
+  "photoCredit": {
+   "by": "WhereAll8",
+   "lic": "CC0 1.0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "src": "https://www.flickr.com/photos/186022898@N05/55671173463"
+  },
   "date": "2026-12-07"
  },
  {
@@ -3818,8 +3883,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R438.jpg",
+  "photoCredit": {
+   "by": "Leszek.Leszczynski",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/47190679@N06/5354476416"
+  },
   "date": "2026-12-07"
  },
  {
@@ -4056,8 +4126,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R439.jpg",
+  "photoCredit": {
+   "by": "cyclonebill",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/23178876@N03/2222710953"
+  },
   "date": "2026-12-07"
  },
  {
@@ -4397,8 +4472,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R441.jpg",
+  "photoCredit": {
+   "by": "mccun934",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/51035597937@N01/3991901694"
+  },
   "single": {
    "type": "scale",
    "ing": [
@@ -4635,8 +4715,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R442.jpg",
+  "photoCredit": {
+   "by": "sarahstierch",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/7633518@N08/53647991441"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -4859,8 +4944,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R443.jpg",
+  "photoCredit": {
+   "by": "Bex.Walton",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/7831824@N04/53435315952"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -5086,8 +5176,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R444.jpg",
+  "photoCredit": {
+   "by": "Dana L. Brown",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/13612227@N02/51340731534"
+  },
   "single": {
    "type": "scale",
    "ing": [
@@ -5314,8 +5409,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R445.jpg",
+  "photoCredit": {
+   "by": "_BuBBy_",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/12198857@N00/5822021073"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -5518,8 +5618,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R446.jpg",
+  "photoCredit": {
+   "by": "mark6mauno",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/98147195@N00/51335219446"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -5727,8 +5832,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R447.jpg",
+  "photoCredit": {
+   "by": "TheGirlsNY",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/55768440@N00/4552530260"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -5947,8 +6057,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R448.jpg",
+  "photoCredit": {
+   "by": "France1978",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/51764518@N02/51738185603"
+  },
   "single": {
    "type": "scale",
    "ing": [
@@ -6171,8 +6286,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R449.jpg",
+  "photoCredit": {
+   "by": "MBAnimalPics",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/199001793@N03/53678838754"
+  },
   "single": {
    "type": "scale",
    "ing": [
@@ -6389,8 +6509,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R450.jpg",
+  "photoCredit": {
+   "by": "fakelvis",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/40933543@N00/3177377867"
+  },
   "single": {
    "type": "scale",
    "ing": [
@@ -6606,8 +6731,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R451.jpg",
+  "photoCredit": {
+   "by": "Patrick Hoesly",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/60057912@N00/5106465256"
+  },
   "single": {
    "type": "scale",
    "ing": [
@@ -6836,8 +6966,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R452.jpg",
+  "photoCredit": {
+   "by": "loustejskal.com",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/63311602@N08/29401208003"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -7051,8 +7186,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R453.jpg",
+  "photoCredit": {
+   "by": "Roger T Wong",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/14220155@N03/4360569948"
+  },
   "single": {
    "type": "scale",
    "ing": [
@@ -7264,8 +7404,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R454.jpg",
+  "photoCredit": {
+   "by": "jules:stonesoup",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/58367355@N00/9442249122"
+  },
   "single": {
    "type": "scale",
    "ing": [
@@ -7462,8 +7607,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R455.jpg",
+  "photoCredit": {
+   "by": "elsie.hui",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/91188380@N05/12425734214"
+  },
   "single": {
    "type": "scale",
    "ing": [
@@ -7657,8 +7807,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R456.jpg",
+  "photoCredit": {
+   "by": "Red Lobster Lover Joe twitter:RLLoverJoe",
+   "lic": "Public domain 1.0",
+   "lurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "src": "https://www.flickr.com/photos/164188154@N05/55100151248"
+  },
   "single": {
    "type": "scale",
    "ing": [
@@ -7847,8 +8002,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R457.jpg",
+  "photoCredit": {
+   "by": "TheGirlsNY",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/55768440@N00/5002343239"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -8038,8 +8198,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R458.jpg",
+  "photoCredit": {
+   "by": "Red Lobster Lover Joe twitter:RLLoverJoe",
+   "lic": "Public domain 1.0",
+   "lurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "src": "https://www.flickr.com/photos/164188154@N05/55663179979"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -8246,8 +8411,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R459.jpg",
+  "photoCredit": {
+   "by": "kimberlykv",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/87542849@N00/1101432456"
+  },
   "single": {
    "type": "scale",
    "ing": [
@@ -8454,8 +8624,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R460.jpg",
+  "photoCredit": {
+   "by": "kalleboo",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/82365211@N00/142528626"
+  },
   "single": {
    "type": "scale",
    "ing": [
@@ -8675,8 +8850,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R461.jpg",
+  "photoCredit": {
+   "by": "France1978",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/51764518@N02/52861728533"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -8887,8 +9067,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R462.jpg",
+  "photoCredit": {
+   "by": "jeffreyw",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/7927684@N03/4360825644"
+  },
   "single": {
    "type": "scale",
    "ing": [
@@ -9121,8 +9306,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R463.jpg",
+  "photoCredit": {
+   "by": "timsackton",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/43581314@N08/6621108215"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -9324,8 +9514,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R464.jpg",
+  "photoCredit": {
+   "by": "wdwSteve",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/33546659@N08/32896115573"
+  },
   "single": {
    "type": "scale",
    "ing": [
@@ -9549,8 +9744,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R465.jpg",
+  "photoCredit": {
+   "by": "EBKauai",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/13470115@N08/5420563365"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -9773,8 +9973,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R466.jpg",
+  "photoCredit": {
+   "by": "ionntag",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/36496026@N00/3405111861"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -10000,8 +10205,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R467.jpg",
+  "photoCredit": {
+   "by": "Phil Denton",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/37475039@N04/8737820128"
+  },
   "single": {
    "type": "scale",
    "ing": [
@@ -10463,8 +10673,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R469.jpg",
+  "photoCredit": {
+   "by": "B.D.'s world",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/72141646@N00/3287134759"
+  },
   "single": {
    "type": "scale",
    "ing": [
@@ -10702,8 +10917,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R470.jpg",
+  "photoCredit": {
+   "by": "yoppy",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/44124362019@N01/15955745748"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -10932,8 +11152,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R471.jpg",
+  "photoCredit": {
+   "by": "jbcurio",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/69131582@N00/4499373065"
+  },
   "single": {
    "type": "scale",
    "ing": [
@@ -11143,8 +11368,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R472.jpg",
+  "photoCredit": {
+   "by": "USDAgov",
+   "lic": "Public domain 1.0",
+   "lurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "src": "https://www.flickr.com/photos/41284017@N08/51800252765"
+  },
   "single": {
    "type": "scale",
    "ing": [
@@ -11385,8 +11615,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R473.jpg",
+  "photoCredit": {
+   "by": "chooyutshing",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/25802865@N08/53460490040"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -11868,8 +12103,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R475.jpg",
+  "photoCredit": {
+   "by": "sarahstierch",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/7633518@N08/52343676085"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -12315,8 +12555,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R477.jpg",
+  "photoCredit": {
+   "by": "USDAgov",
+   "lic": "Public domain 1.0",
+   "lurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "src": "https://www.flickr.com/photos/41284017@N08/52644894458"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -12529,8 +12774,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R478.jpg",
+  "photoCredit": {
+   "by": "Charles P.",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/7210687@N08/2179131969"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -13252,8 +13502,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R481.jpg",
+  "photoCredit": {
+   "by": "photofarmer",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/62528187@N00/3065021991"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -13440,8 +13695,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R482.jpg",
+  "photoCredit": {
+   "by": "jeffreyw",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/7927684@N03/8214213532"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -13622,8 +13882,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R483.jpg",
+  "photoCredit": {
+   "by": "USDAgov",
+   "lic": "Public domain 1.0",
+   "lurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "src": "https://www.flickr.com/photos/41284017@N08/52644862885"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -13815,8 +14080,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R484.jpg",
+  "photoCredit": {
+   "by": "cadyellow",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/27600661@N03/9092900406"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -14007,8 +14277,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R485.jpg",
+  "photoCredit": {
+   "by": "Calweb",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/90542742@N00/4518928561"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -14173,8 +14448,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R486.jpg",
+  "photoCredit": {
+   "by": "kalleboo",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/82365211@N00/2215364898"
+  },
   "single": {
    "type": "scale",
    "ing": [
@@ -14356,8 +14636,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R487.jpg",
+  "photoCredit": {
+   "by": "Steam Pipe Trunk Distribution Venue",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/65067366@N00/53749911897"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -14547,8 +14832,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R488.jpg",
+  "photoCredit": {
+   "by": "kaelin.fe",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/32277757@N00/3751841329"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -14730,8 +15020,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R489.jpg",
+  "photoCredit": {
+   "by": "healthiermi",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/54781600@N05/28915624870"
+  },
   "single": {
    "type": "scale",
    "ing": [
@@ -15071,8 +15366,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R491.jpg",
+  "photoCredit": {
+   "by": "nick.amoscato",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/91374488@N07/38614148644"
+  },
   "single": {
    "type": "scale",
    "ing": [
@@ -15241,8 +15541,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R492.jpg",
+  "photoCredit": {
+   "by": "ccnull.de Bilddatenbank",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/115225894@N07/54350579764"
+  },
   "single": {
    "type": "scale",
    "ing": [
@@ -15405,8 +15710,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R493.jpg",
+  "photoCredit": {
+   "by": "frank mckenna",
+   "lic": "CC0 1.0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "src": "https://stocksnap.io/photo/still-items-8TRDBDNVUQ"
+  },
   "single": {
    "type": "scale",
    "ing": [
@@ -15563,8 +15873,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R494.jpg",
+  "photoCredit": {
+   "by": "Violette79",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/15896232@N04/6284653162"
+  },
   "single": {
    "type": "scale",
    "ing": [
@@ -15741,8 +16056,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R495.jpg",
+  "photoCredit": {
+   "by": "m01229",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/39908901@N06/6848855466"
+  },
   "single": {
    "type": "scale",
    "ing": [
@@ -15950,8 +16270,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R496.jpg",
+  "photoCredit": {
+   "by": "sarahstierch",
+   "lic": "CC0 1.0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "src": "https://www.flickr.com/photos/7633518@N08/54247340074"
+  },
   "single": {
    "type": "scale",
    "ing": [
@@ -16175,8 +16500,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R497.jpg",
+  "photoCredit": {
+   "by": "whatleydude",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/85318305@N00/6147567181"
+  },
   "single": {
    "type": "scale",
    "ing": [
@@ -16394,8 +16724,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R498.jpg",
+  "photoCredit": {
+   "by": "krossbow",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/13194817@N00/52429051746"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -16579,8 +16914,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R499.jpg",
+  "photoCredit": {
+   "by": "USDAgov",
+   "lic": "Public domain 1.0",
+   "lurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "src": "https://www.flickr.com/photos/41284017@N08/51799518071"
+  },
   "single": {
    "type": "scale",
    "ing": [
@@ -16743,8 +17083,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R500.jpg",
+  "photoCredit": {
+   "by": "anasegota",
+   "lic": "CC0 1.0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "src": "https://www.flickr.com/photos/150121377@N03/34277553406"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -16816,8 +17161,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R501.jpg",
+  "photoCredit": {
+   "by": "mosespreciado",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/49326400@N00/6870374851"
+  },
   "date": "2026-12-07",
   "id": "R501",
   "ch": "Lunches & Wraps",
@@ -17046,8 +17396,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R502.jpg",
+  "photoCredit": {
+   "by": "stu_spivack",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/35034346243@N01/170634165"
+  },
   "date": "2026-12-07",
   "id": "R502",
   "ch": "Lunches & Wraps",
@@ -17263,8 +17618,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R503.jpg",
+  "photoCredit": {
+   "by": "Eric Hossinger",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/44717021@N06/4840613761"
+  },
   "date": "2026-12-07",
   "id": "R503",
   "ch": "Lunches & Wraps",
@@ -17510,8 +17870,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R504.jpg",
+  "photoCredit": {
+   "by": "France1978",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/51764518@N02/51615045917"
+  },
   "date": "2026-12-07",
   "id": "R504",
   "ch": "Lunches & Wraps",
@@ -18130,8 +18495,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R507.jpg",
+  "photoCredit": {
+   "by": "sarahstierch",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/7633518@N08/51428487316"
+  },
   "date": "2026-12-07",
   "id": "R507",
   "ch": "Flat-Top Nights",
@@ -18612,8 +18982,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R509.jpg",
+  "photoCredit": {
+   "by": "PattayaPatrol",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/194424926@N05/54253343851"
+  },
   "date": "2026-12-07",
   "id": "R509",
   "ch": "Flat-Top Nights",
@@ -18823,8 +19198,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R510.jpg",
+  "photoCredit": {
+   "by": "CharmaineZoe's Marvelous Melange",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/53499099@N00/33741797142"
+  },
   "date": "2026-12-07",
   "id": "R510",
   "ch": "Flat-Top Nights",
@@ -19279,8 +19659,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R512.jpg",
+  "photoCredit": {
+   "by": "Joetography LLC",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/59398780@N00/53732885475"
+  },
   "date": "2026-12-07",
   "id": "R512",
   "ch": "The Smoker",
@@ -19491,8 +19876,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R513.jpg",
+  "photoCredit": {
+   "by": "patrickkuhl",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/33398244@N00/13226310563"
+  },
   "date": "2026-12-07",
   "id": "R513",
   "ch": "The Smoker",
@@ -19715,8 +20105,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R514.jpg",
+  "photoCredit": {
+   "by": "anoldent",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/8563790@N08/53122613911"
+  },
   "date": "2026-12-07",
   "id": "R514",
   "ch": "The Smoker",
@@ -19950,8 +20345,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R515.jpg",
+  "photoCredit": {
+   "by": "DesheBoard",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/30458313@N03/3582338841"
+  },
   "date": "2026-12-07",
   "id": "R515",
   "ch": "The Smoker",
@@ -20169,8 +20569,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R516.jpg",
+  "photoCredit": {
+   "by": "sarahstierch",
+   "lic": "CC0 1.0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "src": "https://www.flickr.com/photos/7633518@N08/54114614602"
+  },
   "date": "2026-12-07",
   "id": "R516",
   "ch": "Sauces, Rubs & Butters",
@@ -20687,8 +21092,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R519.jpg",
+  "photoCredit": {
+   "by": "Shreveport-Bossier: Louisiana's Other Side",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/57902140@N08/7783683464"
+  },
   "date": "2026-12-07",
   "id": "R519",
   "ch": "Sauces, Rubs & Butters",

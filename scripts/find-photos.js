@@ -1,3 +1,4 @@
+/* eslint-env node */
 // Finds free-to-use example photos for recipes that have none. Run where the photo
 // sites are reachable (the cloud workspace is not): node scripts/find-photos.js
 //   step 1 (default): for each recipe in scripts/photo-queries.json ask Openverse for
