@@ -8,8 +8,9 @@ this SDK).
 
 - 2026-12-07: APP-004 started from the Cooking project's handoff package (Edition 2,
   355 recipes). Direction APPROVED by the owner (D-001 to D-006). Bundle id
-  `com.cooklikeacarcione.app` (D-003). No Expo project, no App Store Connect record, no
-  build yet.
+  `com.cooklikeacarcione.app` (D-003). First store build 1.0.0 (1) made by the owner on
+  2026-12-08 from branch commit 3ab7df0 (Expo project @thehotcouple06xxx/cook-like-a-carcione;
+  the project id from `eas init` is on his PC only and must be committed). See CHANGELOG.
 - Built so far (branch `claude/project-thread-ghf1ul`, pull request 1, IMPLEMENTED, seen
   in a desktop browser only, never on a phone): every feature of the web cookbook.
   Five tabs: Recipes (meal tabs, filter chips, search, chapters, favourites, "I don't
