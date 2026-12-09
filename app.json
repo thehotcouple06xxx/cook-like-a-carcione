@@ -48,6 +48,17 @@
     "backgroundColor": "#141414",
     "runtimeVersion": {
       "policy": "appVersion"
-    }
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "bc0a98b9-3fbb-4bc0-b706-dd45ca2e37ac"
+      }
+    },
+    "owner": "thehotcouple06xxx"
   }
 }
