@@ -96,7 +96,7 @@ export default function RecipeScreen() {
               </Text>
             ) : null}
             <Text style={s.crumbs}>
-              {mine ? 'My recipe · only on this device' : `${r.ch} · ${r.id} · ${r.status}`}
+              {mine ? 'My recipe · only on this device' : `${r.ch} · ${r.id}${r.status === 'Tested' ? ' · Tested' : ''}`}
             </Text>
             <Text style={s.h1} accessibilityRole="header">
               {r.title}

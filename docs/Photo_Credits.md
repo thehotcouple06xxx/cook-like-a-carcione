@@ -15,14 +15,14 @@ Licenses used: CC BY, CC BY-SA, CC0, Public Domain Mark. Sources found via Openv
 | R005 | Greek Yogurt Berry Parfait | SodanieChea | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/41942551@N02/7143560723) |
 | R006 | Chicken Bacon Caesar Wraps | Tim Rodenberg | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/24556804@N04/4782004194) |
 | R007 | Smoker (and Stovetop) Hard-Boiled Eggs | LisaW123 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/32389209@N05/5923330134) |
-| R008 | Traeger Smoked Bacon | Didriks from Cambridge, MA, USA | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://commons.wikimedia.org/w/index.php?curid=34969758) |
+| R008 | Smoked Bacon | Didriks from Cambridge, MA, USA | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://commons.wikimedia.org/w/index.php?curid=34969758) |
 | R009 | Three Everyday Smoker Rubs | bnilsen | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/27127323@N00/6177932774) |
 | R010 | Honey-Garlic Stir-Fry Sauce | jeffreyw | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/7927684@N03/14459874356) |
 | R011 | Garlic-Herb Steak Butter | secretlondon123 | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/25834786@N03/3644081043) |
-| R012 | Traeger Double-Smoked Brown Sugar-Honey Glazed Ham | Shardayyy | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/13983135@N08/6395558793) |
-| R013 | Traeger Smoked Mac and Cheese | ugod | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/27513492@N00/4820238049) |
+| R012 | Double-Smoked Brown Sugar-Honey Glazed Ham | Shardayyy | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/13983135@N08/6395558793) |
+| R013 | Smoked Mac and Cheese | ugod | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/27513492@N00/4820238049) |
 | R014 | Creamy Garlic Mashed Potatoes | GbergT | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/59216116@N00/389922635) |
-| R015 | Traeger Spatchcock Smoked Turkey | joyosity | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/33993074@N00/17131888752) |
+| R015 | Spatchcock Smoked Turkey | joyosity | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/33993074@N00/17131888752) |
 | R016 | Sunday Pot Roast with Carrots and Potatoes | Merelymel13 | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/62967061@N00/2775536839) |
 | R017 | Brown-Sugar Glazed Meatloaf | jeffreyw | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/7927684@N03/5120881183) |
 | R018 | Chicken-Fried Steak with Black Pepper Gravy | KB35 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/17021192@N00/1644526369) |
@@ -35,7 +35,7 @@ Licenses used: CC BY, CC BY-SA, CC0, Public Domain Mark. Sources found via Openv
 | R025 | Overnight Protein Oats | joyosity | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/33993074@N00/14346590112) |
 | R026 | The Classic Spread | Dominik Schwind | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/51035724167@N01/6162053599) |
 | R027 | Chi-Chis (Chip-Bag Burritos) | compujeramey | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/37171504@N00/51922135) |
-| R028 | Frito Tamales | Jeff Attaway | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/33398364@N08/3667810625) |
+| R028 | Corn Chip Tamales | Jeff Attaway | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/33398364@N08/3667810625) |
 | R029 | Loaded Ramen Burritos | compujeramey | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/37171504@N00/51922135) |
 | R030 | No-Bake Barracks Lemon Cheesecake | Charles Haynes | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/87232391@N00/86579948) |
 | R031 | Crispy Air-Fryer Potatoes | J Wynia | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/73451168@N00/47416032511) |
@@ -43,10 +43,10 @@ Licenses used: CC BY, CC BY-SA, CC0, Public Domain Mark. Sources found via Openv
 | R033 | Lime-Garlic Rice | jetalone | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/92203585@N00/39780006) |
 | R034 | Skillet-Charred Corn | kae71463 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/75231152@N00/6397850181) |
 | R035 | Crunchy Creamy Coleslaw | SaucyGlo | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/67238971@N04/6234793675) |
-| R036 | Traeger Pulled Pork | jeffreyw | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/7927684@N03/8087024645) |
-| R037 | Traeger Texas-Style Brisket | jeffreyw | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/7927684@N03/8521334676) |
+| R036 | Smoker Pulled Pork | jeffreyw | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/7927684@N03/8087024645) |
+| R037 | Smoker Texas-Style Brisket | jeffreyw | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/7927684@N03/8521334676) |
 | R038 | Smoked Bone-In Chicken Thighs | Vishnu Chandra | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | [link](https://wordpress.org/photos/photo/1636a16e72/) |
-| R039 | Traeger Baby Back Ribs | snowpea&bokchoi | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/28531775@N06/4663667370) |
+| R039 | Smoker Baby Back Ribs | snowpea&bokchoi | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/28531775@N06/4663667370) |
 | R040 | Reverse-Seared Smoked Tri-Tip | eekim | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/63669472@N00/3407868275) |
 | R041 | Smoked BBQ Meatloaf | ljguitar | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/75218757@N00/8604711152) |
 | R042 | Smoked-and-Crisped Chicken Wings | rick | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/35034361412@N01/2466707152) |
@@ -55,7 +55,7 @@ Licenses used: CC BY, CC BY-SA, CC0, Public Domain Mark. Sources found via Openv
 | R045 | Classic Beef Stew | vauvau | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/98193606@N00/4311612078) |
 | R046 | Chicken and Dumplings | thebittenword.com | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/22198928@N00/3294552675) |
 | R047 | Baked Ziti | joebeone | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/71753172@N00/423517445) |
-| R048 | Blackstone Chicken Fajita Bowls | Elisa Arteaga from Caracas, Venezuela | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://commons.wikimedia.org/w/index.php?curid=2207963) |
+| R048 | Flat-Top Chicken Fajita Bowls | Elisa Arteaga from Caracas, Venezuela | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://commons.wikimedia.org/w/index.php?curid=2207963) |
 | R049 | Better Beef and Broccoli | joyosity | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/33993074@N00/28265304420) |
 | R050 | High-Protein Chicken Alfredo | MattCC716 | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/27874898@N00/51458125093) |
 | R051 | Air-Fryer Turkey Burgers | kurmanstaff | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/62558987@N07/11741229116) |
@@ -64,7 +64,7 @@ Licenses used: CC BY, CC BY-SA, CC0, Public Domain Mark. Sources found via Openv
 | R054 | Green Beans with Bacon | Charles Haynes | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/87232391@N00/4873832040) |
 | R055 | Garlic-Parmesan Roasted Broccoli | megan.chromik | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/17796522@N08/3627624310) |
 | R056 | Freezer Breakfast Burritos | stu_spivack | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/35034346243@N01/1014114127) |
-| R057 | Blackstone Buttermilk Pancakes | goldentruffleblog | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/197719855@N04/52692949676) |
+| R057 | Flat-Top Buttermilk Pancakes | goldentruffleblog | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/197719855@N04/52692949676) |
 | R058 | Biscuits and Sausage Gravy | jeffreyw | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/7927684@N03/4462255991) |
 | R059 | Sheet-Pan Egg and Sausage Bake | thelesleyshow | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/35925030@N05/6698095461) |
 | R060 | High-Protein Waffles | Qfamily | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/98545783@N00/2255557633) |
@@ -83,12 +83,12 @@ Licenses used: CC BY, CC BY-SA, CC0, Public Domain Mark. Sources found via Openv
 | R073 | Lean Turkey and Bean Chili | Keenan Pepper | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/7349212@N05/2626854098) |
 | R074 | Sheet-Pan Chicken Sausage and Vegetables | avlxyz | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/10559879@N00/2426657413) |
 | R075 | Chicken Souvlaki Bowls | Kullez | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/41819313@N02/6097368786) |
-| R076 | Blackstone Smash Burgers | Bex.Walton | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/7831824@N04/51799984634) |
-| R077 | Blackstone Philly Cheesesteaks | jeffreyw | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/7927684@N03/4509207806) |
+| R076 | Flat-Top Smash Burgers | Bex.Walton | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/7831824@N04/51799984634) |
+| R077 | Flat-Top Philly Cheesesteaks | jeffreyw | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/7927684@N03/4509207806) |
 | R078 | Hibachi Chicken and Fried Rice | avlxyz | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/10559879@N00/3334369091) |
 | R079 | Carne Asada Street Tacos | TheGirlsNY | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/55768440@N00/4010469402) |
-| R080 | Blackstone Chicken Teriyaki | mosespreciado | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/49326400@N00/6870389829) |
-| R081 | Blackstone Breakfast Hash | Stacy Spensley | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/21001756@N06/6099145926) |
+| R080 | Flat-Top Chicken Teriyaki | mosespreciado | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/49326400@N00/6870389829) |
+| R081 | Flat-Top Breakfast Hash | Stacy Spensley | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/21001756@N06/6099145926) |
 | R082 | Sheet-Pan Pizza Night | gudmundur.bjarni | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/29239089@N08/3694208549) |
 | R083 | Cheeseburger Sliders | Happy Tummy | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/29198474@N05/14536874507) |
 | R084 | Crispy Air-Fryer Chicken Tenders | FotoosVanRobin from Netherlands | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://commons.wikimedia.org/w/index.php?curid=11571643) |
@@ -102,7 +102,7 @@ Licenses used: CC BY, CC BY-SA, CC0, Public Domain Mark. Sources found via Openv
 | R092 | Crispy Ramen-Bun Sandwich | ManEatManila | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/59187590@N03/9509621792) |
 | R093 | Sloppy Ramen Joes | jeffreyw | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/7927684@N03/5101153792) |
 | R094 | Nacho Spread Bowl | aminaelahi | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/41596980@N06/6630102855) |
-| R095 | Chili-Cheese Frito Pie in the Bag | Benimoto | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/44545509@N00/1250033640) |
+| R095 | Chili-Cheese Corn Chip Pie in the Bag | Benimoto | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/44545509@N00/1250033640) |
 | R096 | High-Protein Meal-Prep Week | ella.o | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/155807330@N05/45165270525) |
 | R097 | Home-Style Freezer Meal-Prep Week | armigeress | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/37832355@N00/4311836838) |
 | R098 | Buffalo Chicken Wraps | Thriving Vegetarian | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/90155432@N02/8462205332) |
@@ -172,7 +172,7 @@ Licenses used: CC BY, CC BY-SA, CC0, Public Domain Mark. Sources found via Openv
 | R162 | Chicken Pesto Paninis | Kitchen Life of a Navy Wife | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/51047615@N06/6942981480) |
 | R163 | Smoked Turkey and Swiss Sandwiches | Ruth and Dave | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/95142644@N00/8795819836) |
 | R164 | BBQ Chicken Flatbreads | Red Lobster Lover Joe twitter:RLLoverJoe | [Public domain 1.0](https://creativecommons.org/publicdomain/mark/1.0/) | [link](https://www.flickr.com/photos/164188154@N05/53485097008) |
-| R165 | Blackstone Chicken Quesadillas | plasticrevolver | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/31474531@N00/5452560446) |
+| R165 | Flat-Top Chicken Quesadillas | plasticrevolver | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/31474531@N00/5452560446) |
 | R166 | Loaded Baked Potato Soup | whitneyinchicago | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/29298849@N05/4072293909) |
 | R167 | Homemade Chicken Noodle Soup | bobjudge | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/8286199@N08/3079682439) |
 | R168 | Broccoli Cheddar Soup | Stacy Spensley | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/21001756@N06/4081951592) |
@@ -188,11 +188,11 @@ Licenses used: CC BY, CC BY-SA, CC0, Public Domain Mark. Sources found via Openv
 | R178 | Smoked Party Meatballs | TheGirlsNY | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/55768440@N00/3609529302) |
 | R179 | Smoked Pulled Chicken | cjmemay | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/82525232@N00/3662086075) |
 | R180 | Smoked Pastrami from Corned Beef | stu_spivack | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/35034346243@N01/4239222591) |
-| R181 | Blackstone Chopped Cheese | jeffreyw | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/7927684@N03/19271143531) |
-| R182 | Blackstone Yakisoba | Merelymel13 | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/62967061@N00/1436074992) |
-| R183 | Blackstone Patty Melts | pointnshoot | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/18244673@N00/420705822) |
-| R184 | Blackstone Steak Fajitas | @joefoodie | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/98178986@N00/3122016336) |
-| R185 | Blackstone Chicken Gyros | jeffreyw | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/7927684@N03/23332732465) |
+| R181 | Flat-Top Chopped Cheese | jeffreyw | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/7927684@N03/19271143531) |
+| R182 | Flat-Top Yakisoba | Merelymel13 | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/62967061@N00/1436074992) |
+| R183 | Flat-Top Patty Melts | pointnshoot | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/18244673@N00/420705822) |
+| R184 | Flat-Top Steak Fajitas | @joefoodie | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/98178986@N00/3122016336) |
+| R185 | Flat-Top Chicken Gyros | jeffreyw | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/7927684@N03/23332732465) |
 | R186 | Lightened Chicken and Broccoli Rice Casserole | unknown | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | [link](https://www.rawpixel.com/image/5917803/image-public-domain-food-free) |
 | R187 | Turkey Sausage Breakfast Skillet | jeffreyw | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/7927684@N03/6334115819) |
 | R188 | Asian Chicken Lettuce Wraps | stu_spivack | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/35034346243@N01/410844249) |
@@ -203,7 +203,7 @@ Licenses used: CC BY, CC BY-SA, CC0, Public Domain Mark. Sources found via Openv
 | R193 | Pigs in a Blanket | plasticrevolver | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/31474531@N00/8607305819) |
 | R194 | Air-Fryer Mozzarella Sticks | TheGirlsNY | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/55768440@N00/7292787808) |
 | R195 | Baked Ham and Cheese Sliders | unknown | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | [link](https://www.rawpixel.com/image/3294232/free-photo-image-baguette-baked-bread) |
-| R196 | Blackstone Garlic-Butter Steak Bites | stu_spivack | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/35034346243@N01/857294376) |
+| R196 | Flat-Top Garlic-Butter Steak Bites | stu_spivack | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/35034346243@N01/857294376) |
 | R197 | Sheet-Pan Chicken Fajitas | Elisa Arteaga from Caracas, Venezuela | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://commons.wikimedia.org/w/index.php?curid=2207963) |
 | R198 | 15-Minute Pesto Chicken Pasta | Geoff Peters 604 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/54359128@N00/5000772035) |
 | R199 | Turkey Smash Tacos | Ross Catrow | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/76877398@N00/2402235390) |
@@ -215,11 +215,11 @@ Licenses used: CC BY, CC BY-SA, CC0, Public Domain Mark. Sources found via Openv
 | R205 | Italian Sausage and Tortellini Skillet | @joefoodie | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/98178986@N00/2035942551) |
 | R206 | Hawaiian BBQ Chicken Skillet with Pineapple | TheBusyBrain | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/26176646@N04/2917262898) |
 | R207 | Creamy Mushroom Chicken | TheGirlsNY | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/55768440@N00/5472169079) |
-| R208 | Blackstone Hibachi Steak and Zucchini | stupid_systemus | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/40750945@N06/8714523154) |
+| R208 | Flat-Top Hibachi Steak and Zucchini | stupid_systemus | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/40750945@N06/8714523154) |
 | R209 | Beef and Black Bean Burrito Skillet | time_anchor | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/58990192@N03/6286185972) |
 | R210 | Kielbasa, Pepper and Potato Hash | elvissa | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/56739839@N00/2223402078) |
 | R211 | Buffalo Chicken Rice Bowls | elsie.hui | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/91188380@N05/12579213063) |
-| R212 | Blackstone Steak Frites | stu_spivack | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/35034346243@N01/3425285547) |
+| R212 | Flat-Top Steak Frites | stu_spivack | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/35034346243@N01/3425285547) |
 | R213 | French Onion Chicken Skillet | jeffreyw | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/7927684@N03/4669587391) |
 | R214 | Garlic Parmesan Orzo with Chicken Sausage | William Beutler | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/23993156@N00/12930447895) |
 | R215 | Thai-Style Peanut Chicken Noodles | Stacy Spensley | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/21001756@N06/4670390624) |
@@ -227,14 +227,14 @@ Licenses used: CC BY, CC BY-SA, CC0, Public Domain Mark. Sources found via Openv
 | R217 | Three-Bean Vegetarian Chili | EBKauai | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/13470115@N08/6734016371) |
 | R218 | Eggplant Parmesan | BarelyFitz | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/43935390809@N01/1977028224) |
 | R219 | Chickpea Coconut Curry | pelican | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/85936780@N00/8563900925) |
-| R220 | Blackstone Veggie Fried Rice | CandyTX | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/85177432@N00/4654399883) |
+| R220 | Flat-Top Veggie Fried Rice | CandyTX | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/85177432@N00/4654399883) |
 | R221 | Loaded Black Bean Stuffed Sweet Potatoes | jules:stonesoup | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/58367355@N00/22100868223) |
 | R222 | Cheese and Bean Enchiladas | France1978 | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/51764518@N02/52272973528) |
 | R223 | Lentil Sloppy Joes | veritatem | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/66722164@N00/44853848401) |
 | R224 | Portobello Mushroom Cheesesteaks | Aaron_M | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/95813831@N00/2175139313) |
 | R225 | Spinach and Ricotta Stuffed Shells | jeffreyw | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/7927684@N03/6355714777) |
 | R226 | Crispy Tofu Teriyaki Bowls | Erik Anestad | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/58541536@N00/6943788427) |
-| R227 | Blackstone Veggie Fajitas | jeffreyw | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/7927684@N03/8247613209) |
+| R227 | Flat-Top Veggie Fajitas | jeffreyw | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/7927684@N03/8247613209) |
 | R228 | Caprese Grilled Cheese with Tomato Soup | jeffreyw | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/7927684@N03/5857257367) |
 | R229 | Margherita Flatbread Pizzas | Ruth and Dave | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/95142644@N00/8295320042) |
 | R230 | Roasted Vegetable Lasagna | YellowGreenFarmersMarket | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/82179181@N04/33642410934) |
@@ -251,12 +251,12 @@ Licenses used: CC BY, CC BY-SA, CC0, Public Domain Mark. Sources found via Openv
 | R241 | Hawaiian Huli Huli Chicken | TheGirlsNY | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/55768440@N00/3877614233) |
 | R242 | Filipino Chicken Adobo | dbgg1979 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/11538141@N08/3880492441) |
 | R243 | Cuban Sandwiches with Mojo Pork | jasonlam | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/93512023@N00/3713339340) |
-| R244 | Blackstone Korean BBQ Short Ribs (Galbi) | moonlightbulb | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/24532534@N02/3282896480) |
+| R244 | Flat-Top Korean BBQ Short Ribs (Galbi) | moonlightbulb | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/24532534@N02/3282896480) |
 | R245 | Chicken Tikka Kebabs | mynameisharsha | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/27526538@N07/4901174391) |
 | R246 | Japanese Chicken Curry | pelican | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/85936780@N00/23973213292) |
 | R247 | Chicken Pad Thai | avlxyz | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/10559879@N00/2387448684) |
 | R248 | Moroccan Chicken and Chickpea Stew | snowpea&bokchoi | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/28531775@N06/4688499865) |
-| R249 | Traeger Brazilian Picanha | Claudia_midori | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/8220615@N05/3357745833) |
+| R249 | Smoker Brazilian Picanha | Claudia_midori | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/8220615@N05/3357745833) |
 | R250 | Smoked Peruvian-Style Chicken with Green Sauce | goodiesfirst | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/49215102@N00/3230581574) |
 | R251 | Pork Schnitzel with Lemon | larryjh1234 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/83886716@N00/5477400468) |
 | R252 | Chicken and Andouille Gumbo | jeffreyw | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/7927684@N03/12036394425) |
@@ -274,7 +274,7 @@ Licenses used: CC BY, CC BY-SA, CC0, Public Domain Mark. Sources found via Openv
 | R264 | Bakery-Style Blueberry Muffins | alicegop | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/28923041@N05/8063285895) |
 | R265 | Chilaquiles Rojos | rpongsaj | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/15131913@N00/2644345268) |
 | R266 | Banana Bread Baked Oatmeal | TheFoodGroupie | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/61052907@N03/5560725191) |
-| R267 | Blackstone French Toast | Kim Scarborough | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/97321205@N00/485750003) |
+| R267 | Flat-Top French Toast | Kim Scarborough | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/97321205@N00/485750003) |
 | R268 | Peanut Butter Banana Protein Shake | unknown | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | [link](https://www.rawpixel.com/image/5963065/free-public-domain-cc0-photo) |
 | R269 | Berry Spinach Smoothie | VegaTeam | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/59256189@N04/5867754540) |
 | R270 | Classic Lemonade (with Strawberry and Mint Variations) | Bekathwia | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/23243094@N00/2487039113) |
@@ -297,9 +297,9 @@ Licenses used: CC BY, CC BY-SA, CC0, Public Domain Mark. Sources found via Openv
 | R287 | Slow Cooker Beef Ragu | jules:stonesoup | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/58367355@N00/5939611532) |
 | R288 | Slow Cooker Mississippi Pot Roast | jeffreyw | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/7927684@N03/8084010762) |
 | R289 | Slow Cooker Creamy Chicken Taco Soup | paleogrubs | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/141771825@N06/27729209225) |
-| R290 | Blackstone Shrimp Fried Rice | Phil Denton | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/37475039@N04/8737820128) |
+| R290 | Flat-Top Shrimp Fried Rice | Phil Denton | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/37475039@N04/8737820128) |
 | R291 | Baja Fish Tacos | ray_explores | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/66801522@N00/15737968131) |
-| R292 | Traeger Smoked Salmon | avlxyz | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/10559879@N00/489758881) |
+| R292 | Smoked Salmon | avlxyz | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/10559879@N00/489758881) |
 | R293 | Garlic Butter Shrimp Scampi | startcooking kathy & amandine | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/70893713@N00/2760564944) |
 | R294 | Cajun Shrimp and Sausage Foil Packs | cagrimmett | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/7723128@N04/3540518771) |
 | R295 | Air-Fryer Salmon Bites | jijokini | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/194978137@N04/52208524968) |
@@ -314,7 +314,7 @@ Licenses used: CC BY, CC BY-SA, CC0, Public Domain Mark. Sources found via Openv
 | R304 | Blackened Mahi-Mahi Bowls | gabrielsaldana | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/99058473@N00/4903302384) |
 | R305 | Shrimp and Grits | danielle_blue | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/82705783@N00/20069787195) |
 | R306 | Crispy Fish Sandwiches | jeffreyw | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/7927684@N03/6449269117) |
-| R307 | Traeger Smoked Shrimp | www.bluewaikiki.com | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/85356407@N00/3458643118) |
+| R307 | Smoked Shrimp | www.bluewaikiki.com | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/85356407@N00/3458643118) |
 | R308 | Smoked Apple Crisp | megan.chromik | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/17796522@N08/4118956994) |
 | R309 | Lemon Bars | D Coetzee | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | [link](https://www.flickr.com/photos/29507259@N02/5697610595) |
 | R310 | Tres Leches Cake | @joefoodie | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/98178986@N00/3149018473) |
@@ -330,7 +330,7 @@ Licenses used: CC BY, CC BY-SA, CC0, Public Domain Mark. Sources found via Openv
 | R320 | Smoked Elote Dip | jeffreyw | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/7927684@N03/9230698153) |
 | R321 | Brown Sugar Bacon-Wrapped Smokies | nikoretro | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/22768390@N00/4728225162) |
 | R322 | Brown Sugar Glazed Pork Loin | SodexoUSA | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/43321797@N06/5781080649) |
-| R323 | Traeger Smoked Cheeseburgers | BurgerAustin | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/42022505@N03/5007282483) |
+| R323 | Smoked Cheeseburgers | BurgerAustin | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/42022505@N03/5007282483) |
 | R324 | Holiday Sweet Potato Casserole | LowcountryLori | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/27577455@N05/4145512338) |
 | R325 | Fresh Cranberry Sauce | Veganbaking.net | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://www.flickr.com/photos/31104779@N02/3617909597) |
 | R326 | Southern Potato Salad | startcooking kathy & amandine | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/70893713@N00/2760564536) |

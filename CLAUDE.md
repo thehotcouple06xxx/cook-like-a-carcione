@@ -36,6 +36,13 @@ this SDK).
   `eas.json`, manual recipes in `.eas/workflows/` (`docs/AUTOMATION.md`,
   `docs/OTA_UPDATES.md`), store and privacy drafts (PROPOSED). The icon is chosen (D-009). Open: the Expo
   project, the App Store Connect record (`ROADMAP.md` rows 9 to 12).
+- 2026-12-08: brand words are plain words in every recipe (D-015, `npm run content` fails
+  on them) and the word "Draft" is not shown in the app (D-016; `status` stays in the
+  data). App Store Connect app id 6844821768, record "Cook Like a Carcione"; TestFlight
+  external group "Founding Family" has build 1.0.0 (1) in Beta App Review; nothing is
+  submitted for App Review. The 165 added recipes still have no photos: the finder is
+  `scripts/find-photos.js` (run on the owner's PC; every photo is looked at before it
+  goes in).
 - `src/data/youAsked.ts` holds only real requests that were built; it is empty.
 - Purchases, accounts and servers: none. See D-004.
 

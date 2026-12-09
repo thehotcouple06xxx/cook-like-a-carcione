@@ -62,3 +62,9 @@
   @thehotcouple06xxx/cook-like-a-carcione; its id was written into `app.json` on his PC
   by `eas init` and is NOT in the repository yet. Whether it reached TestFlight is not
   checked from here.
+- 2026-12-08: brand words replaced with plain words in every recipe, chapter name
+  "Flat-Top Nights" (D-015); the word "Draft" no longer shows in the app (D-016). A photo
+  finder for the 165 added recipes (`scripts/find-photos.js`, runs on the owner's PC,
+  changes nothing in the app). App Store Connect: app id 6844821768, record renamed
+  "Cook Like a Carcione"; TestFlight external group "Founding Family", build 1.0.0 (1)
+  sent to Beta App Review. Nothing submitted for App Review.
