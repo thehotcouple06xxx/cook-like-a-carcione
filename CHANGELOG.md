@@ -75,3 +75,9 @@
 - 2026-12-09: example photos with credits for 130 of the 165 added recipes (searched from
   the owner's PC, every picture looked at; `scripts/find-photos*.js`, `scripts/import-photos.py`,
   `docs/Photo_Credits.md`). 35 added recipes still show a letter tile. In no build yet.
+- 2026-12-09: pull requests 1 and 2 are merged to `main` on the owner's word. SECOND BUILD
+  1.0.0 (2) on his word ("merge 2 and then build"): Expo build 5fdc080c, production, from
+  `main` ae36c9b, finished 2:22 PM Pacific. It has the plain words, no Draft label, the 130
+  new photos, and is the first build with an update address (over-the-air updates work
+  from it). Not yet sent to TestFlight. It was the 15th of 15 iOS builds in December across
+  all four Expo projects: none are left until the reset on 31 December 4 PM Pacific.

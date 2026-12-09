@@ -45,6 +45,10 @@ this SDK).
   finder is `scripts/find-photos*.js` (run on the owner's PC) and `scripts/import-photos.py`;
   every photo is looked at before it goes in. Build 1.0.0 (1) has no update address, so
   it cannot take over-the-air updates: everything since it needs the next build.
+- 2026-12-09: `main` (ae36c9b) holds everything above (pull requests 1 and 2 merged on the
+  owner's word). Build 1.0.0 (2) (Expo 5fdc080c, from that commit) is finished and is the
+  first that takes over-the-air updates; not yet on TestFlight. December's 15 builds are
+  all used.
 - `src/data/youAsked.ts` holds only real requests that were built; it is empty.
 - Purchases, accounts and servers: none. See D-004.
 
