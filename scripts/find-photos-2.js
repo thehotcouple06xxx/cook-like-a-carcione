@@ -1,6 +1,6 @@
 /* eslint-env node */
 // Second pass of the photo finder. Run where the photo sites are reachable:
-//   node scripts/find-photos-2.js
+//   node scripts/find-photos-2.js            (add --final-only to skip step 2)
 // 1. Downloads full size every photo already picked (scripts/photo-chosen.json, written
 //    by whoever LOOKED at the previews) into photo-candidates/final/.
 // 2. For the recipes in scripts/photo-queries-2.json (no good photo yet) asks Openverse
@@ -93,4 +93,4 @@ async function search() {
   console.log('Done. Recipes with no candidate:', none.length, none.join(' '));
 }
 
-finals().then(search).catch((e) => { console.error(e); process.exit(1); });
+finals().then(() => (process.argv.includes('--final-only') ? null : search())).catch((e) => { console.error(e); process.exit(1); });
