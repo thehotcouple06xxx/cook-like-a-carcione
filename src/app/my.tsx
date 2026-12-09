@@ -1,0 +1,185 @@
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useState } from 'react';
+import { AccessibilityInfo, Alert, Platform, StyleSheet, Text, TextInput, View } from 'react-native';
+
+import { EMPTY_MY_RECIPE, newId, problems, tidy, vagueSteps, type MyRecipe } from '@/core/myRecipes';
+import { useSaved } from '@/state/store';
+import { Button, Chip, kit, PageHead, Panel, TextLink } from '@/ui/kit';
+import { Page } from '@/ui/Page';
+import { C, F } from '@/ui/theme';
+
+type Draft = Omit<MyRecipe, 'id'>;
+const MEAL_CHOICES: [string, string][] = [
+  ['breakfast', 'Breakfast'],
+  ['lunch', 'Lunch'],
+  ['dinner', 'Dinner'],
+  ['side', 'Side'],
+  ['snack', 'Snack'],
+  ['dessert', 'Dessert'],
+];
+const digits = (t: string) => t.replace(/[^0-9]/g, '').slice(0, 3);
+
+function Field({ label, hint, value, onChange, lines, placeholder, number }: { label: string; hint?: string; value: string; onChange: (v: string) => void; lines?: number; placeholder?: string; number?: boolean }) {
+  return (
+    <View style={{ gap: 6, flex: number ? 1 : undefined }}>
+      <Text style={kit.fieldLabel} accessible={false}>
+        {label}
+      </Text>
+      <TextInput
+        value={value}
+        onChangeText={(t) => onChange(number ? digits(t) : t)}
+        multiline={!!lines}
+        keyboardType={number ? 'number-pad' : 'default'}
+        placeholder={placeholder}
+        placeholderTextColor={C.muted}
+        accessibilityLabel={label}
+        accessibilityHint={hint}
+        scrollEnabled={!lines}
+        textAlignVertical="top"
+        style={[kit.input, lines ? { minHeight: lines * 24 + 24, paddingTop: 12, paddingBottom: 12, lineHeight: 24 } : null]}
+      />
+      {hint ? <Text style={s.fieldHint}>{hint}</Text> : null}
+    </View>
+  );
+}
+
+/** Add or change one of the person's own recipes. Pasted text can be sorted into the boxes. */
+export default function MyRecipeScreen() {
+  const { id } = useLocalSearchParams<{ id?: string }>();
+  const router = useRouter();
+  const { mine, saveMine, deleteMine } = useSaved();
+  // Held from when the screen opened, so the screen does not change shape while a delete closes it.
+  const [existing] = useState(() => mine.find((m) => m.id === id));
+  const [start] = useState<Draft>(() => (existing ? { ...existing } : { ...EMPTY_MY_RECIPE }));
+  const [d, setD] = useState<Draft>(start);
+  const [pasted, setPasted] = useState('');
+  const [sorted, setSorted] = useState('');
+  const [tried, setTried] = useState(false);
+  const set = (k: keyof Draft) => (v: string) => setD((old) => ({ ...old, [k]: v }));
+
+  const changed = (Object.keys(start) as (keyof Draft)[]).some((k) => d[k] !== start[k]);
+  const ask = (title: string, body: string, yes: string, go: () => void) => {
+    if (Platform.OS === 'web') return go();
+    Alert.alert(title, body, [
+      { text: 'Keep it', style: 'cancel' },
+      { text: yes, style: 'destructive', onPress: go },
+    ]);
+  };
+  const leave = () => (changed ? ask('Leave without saving?', 'What you typed here will be lost.', 'Leave', () => router.back()) : router.back());
+
+  const sort = () => {
+    if (!pasted.trim()) return;
+    const typed = d.title || d.ingredients || d.steps || d.notes;
+    if (typed) ask('Replace what is in the boxes?', 'Sorting the pasted recipe replaces the name, ingredients, steps and notes below.', 'Replace', doSort);
+    else doSort();
+  };
+  const doSort = () => {
+    const t = tidy(pasted);
+    const { unsure, ...fields } = t;
+    setD((old) => ({ ...fields, meal: old.meal }));
+    const nIng = fields.ingredients.split('\n').filter((l) => l && !l.endsWith(':')).length;
+    const nSteps = fields.steps.split('\n').filter(Boolean).length;
+    const said =
+      `Sorted: ${nIng} ${nIng === 1 ? 'ingredient' : 'ingredients'} and ${nSteps} ${nSteps === 1 ? 'step' : 'steps'}.` +
+        (unsure ? ` ${unsure} ${unsure === 1 ? 'line' : 'lines'} I was not sure about went into Notes.` : '') +
+        ' Check the boxes below and fix anything that landed in the wrong place. What you pasted is still in the box above.';
+    setSorted(said);
+    AccessibilityInfo.announceForAccessibility(said);
+  };
+
+  const missing = problems(d);
+  const vague = vagueSteps(d.steps);
+  const save = () => {
+    setTried(true);
+    if (missing.length) return AccessibilityInfo.announceForAccessibility(missing.join(' '));
+    if (existing) {
+      saveMine({ ...d, id: existing.id });
+      return router.back();
+    }
+    // A new recipe opens straight away, so the person sees where it went.
+    const newOne = newId(mine);
+    saveMine({ ...d, id: newOne });
+    router.replace({ pathname: '/recipe/[id]', params: { id: newOne } });
+  };
+  const remove = () => {
+    if (!existing) return;
+    ask('Delete this recipe?', 'It is removed from this device for good.', 'Delete', () => {
+      deleteMine(existing.id);
+      router.dismissTo('/');
+    });
+  };
+
+  return (
+    <Page>
+      <PageHead kicker="Kept only on this device" title={existing ? 'Edit my recipe' : 'Add my own recipe'} />
+      <TextLink label="‹ Back without saving" onPress={leave} />
+
+      {existing ? null : (
+        <Panel title="Have it written somewhere?" hint="Copy the whole recipe from a message, a note or a web page, paste it here, and it is sorted into the boxes below. Or skip this and type it in.">
+          <Field label="Paste the recipe" value={pasted} onChange={setPasted} lines={5} placeholder="Paste here" />
+          <Button label="Sort it for me" ghost onPress={sort} />
+        </Panel>
+      )}
+      {sorted ? (
+        <View style={s.note} accessibilityLiveRegion="polite">
+          <Text style={kit.body}>{sorted}</Text>
+        </View>
+      ) : null}
+
+      <Panel title="The recipe">
+        <Field label="Name" value={d.title} onChange={set('title')} placeholder="Sunday gravy" />
+        <View style={{ flexDirection: 'row', gap: 12 }}>
+          <Field label="Serves" value={d.serves} onChange={set('serves')} number placeholder="4" />
+          <Field label="Total minutes" value={d.minutes} onChange={set('minutes')} number placeholder="45" />
+        </View>
+        <Text style={kit.fieldLabel} accessibilityRole="header">
+          Meal
+        </Text>
+        <View style={kit.wrapRow}>
+          {MEAL_CHOICES.map(([k, label]) => (
+            <Chip key={k} label={label} on={d.meal === k} onPress={() => set('meal')(k)} />
+          ))}
+        </View>
+        <Field
+          label="Ingredients"
+          value={d.ingredients}
+          onChange={set('ingredients')}
+          lines={7}
+          placeholder={'1½ lb ground beef\n1 onion, diced\nFor the sauce:\n1 can crushed tomatoes'}
+          hint='One per line, amount first so it can be doubled. End a line with ":" to start a group, like "For the sauce:".'
+        />
+        <Field
+          label="Steps"
+          value={d.steps}
+          onChange={set('steps')}
+          lines={7}
+          placeholder={'Brown the beef over medium-high heat, 6 to 8 minutes.\nAdd the onion and cook 5 minutes, until soft.'}
+          hint="One step per line. Cook mode shows them one at a time."
+        />
+        {vague.length ? (
+          <View style={s.note}>
+            <Text style={kit.body}>
+              <Text style={kit.bold}>Step {vague.join(' and ')} says "until done" with no time or temperature. </Text>
+              You can save it as it is, and add the time the next time you cook it.
+            </Text>
+          </View>
+        ) : null}
+        <Field label="Notes" value={d.notes} onChange={set('notes')} lines={3} placeholder="Anything worth remembering" />
+        <Field label="Where it came from" value={d.source} onChange={set('source')} placeholder="Aunt Rose, a website, a friend" />
+      </Panel>
+
+      {tried && missing.length ? (
+        <View style={[s.note, { borderLeftColor: C.ember }]} accessibilityLiveRegion="polite">
+          <Text style={kit.body}>{missing.join(' ')}</Text>
+        </View>
+      ) : null}
+      <Button label={existing ? 'Save changes' : 'Save my recipe'} onPress={save} />
+      {existing ? <TextLink label="Delete this recipe" tone="ember" onPress={remove} /> : null}
+    </Page>
+  );
+}
+
+const s = StyleSheet.create({
+  fieldHint: { fontFamily: F.body, fontSize: 14, lineHeight: 20, color: C.muted },
+  note: { backgroundColor: C.card, borderRadius: 10, borderLeftWidth: 4, borderLeftColor: C.accent, padding: 12 },
+});

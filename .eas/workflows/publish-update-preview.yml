@@ -1,0 +1,24 @@
+# Over-the-air update to the "preview" channel (no store build is spent).
+# MANUAL ONLY. There is no "on:" block on purpose, so nothing here runs by itself.
+# Run it only on the owner's word, and only for changes that docs/OTA_UPDATES.md allows
+# (TypeScript, text, numbers, pictures; never anything native).
+# The checks run first; if a test fails, nothing is published.
+name: Publish over-the-air update (preview)
+
+jobs:
+  check:
+    name: Tests and type check
+    steps:
+      - uses: eas/checkout
+      - uses: eas/install_node_modules
+      - name: Validate
+        run: npm run validate
+
+  publish:
+    name: Publish to preview
+    type: update
+    needs: [check]
+    environment: production
+    params:
+      channel: preview
+      platform: ios

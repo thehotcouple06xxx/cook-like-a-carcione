@@ -1,0 +1,70 @@
+# Changelog - APP-004 Cook Like a Carcione
+
+## Unreleased
+
+- 2026-12-07: project created (Expo SDK 58). Content from the Cooking project's handoff
+  (Edition 2 · Dec 6, 2026: 355 recipes, 25 chapters, 355 example photos) added under
+  `content/`, with a content check. First prototype: browse, recipe page, cook mode,
+  favourites. Checked in a desktop browser at phone and iPad sizes; not yet on a phone.
+- 2026-12-07: five tabs (Recipes, Shopping, Make, Macros, More). Shopping list with
+  combined totals, cook days, a cooking plan and freeze and thaw notes; "I don't eat"
+  choices; What can I make?; Macros with My day; Suggest an idea, "You asked, we built
+  it", photo credits and How it works. Rules ported from the web cookbook into
+  `src/core/` (44 tests). Browser-checked only.
+- 2026-12-07: independent review of the whole app (11 findings, all handled). Fixed:
+  the search box losing the keyboard after one letter; "today" not moving on when the
+  app stays open past midnight; a failed read of saved things could wipe them; the recipe
+  page now opens at the batch size on the shopping list; duplicate keys in "Other ways to
+  cook it"; number fields under the keyboard; VoiceOver now says the step in cook mode;
+  chip contrast; large-text clipping on round buttons and tabs; freeze and thaw advice
+  for fish and more cuts (D-008). 48 tests.
+- 2026-12-07: release groundwork, nothing run: `expo-updates` installed (runtime version
+  follows the app version), `eas.json`, three manual recipes in `.eas/workflows/`,
+  `docs/AUTOMATION.md`, `docs/OTA_UPDATES.md`; drafts of the store listing and privacy
+  page (PROPOSED). Three icon choices drawn for the owner.
+- 2026-12-07: app icon and splash picture (D-009, the owner's choice: pot badge with a C).
+- 2026-12-07: the label under the icon is "Cook" (D-010).
+- 2026-12-07: "My recipes" (D-011, on the owner's "go"). A cook adds their own recipe by
+  typing it or pasting it; "Sort it for me" puts pasted text into name, serves, minutes,
+  ingredients, steps and notes without losing a line (`src/core/myRecipes.ts`, 19 tests).
+  Saved recipes show first on Recipes and work with batch size, cook mode, the shopping
+  list, favourites and search. Kept in the same saved entry on the device (`mine`).
+  Independent review: 23 findings; fixed the ones that lost text, mis-sorted lines or
+  scaled a typed "1 1/2" wrongly, and a regression it caught (cards had lost "Makes 12"
+  on 92 cookbook recipes). Left for later: a persisted id counter, a Done key on the
+  number pad. 67 tests; browser-checked only.
+- 2026-12-08: recipe families (D-012). A "Several ways to make it" row of stacked cards on
+  Recipes, a version list page (`src/app/family/[name].tsx`) and a family box with chips
+  on the recipe page; rules in `src/core/families.ts` (6 tests, 73 in all). Eight
+  families from a temporary id list (`src/data/families.ts`). Checked in a desktop
+  browser at phone size (card, list, a version, switching with a chip, Back); not on a
+  phone. `npm run validate` passes.
+- 2026-12-07 evening: 165 recipes added on the owner's word (D-013), R356 to R520, in
+  `content/additions/`: 65 reworked from his saved collection and 100 new across 16
+  chapters. All Draft, no photos, never cooked as written. The book shows 520 recipes.
+  `npm run content` now checks the added files too. Families grew from 8 to about 45
+  (the added recipes carry `family`; their cookbook siblings are in the temporary list).
+  A recipe page and a family card cope with a recipe that has no photo. Independent
+  review of all 165 before they went in. Browser-checked (five recipe pages, search);
+  `npm run validate` passes (73 tests).
+- 2026-12-08: a link the app does not know opens Recipes (`src/app/+not-found.tsx`).
+  `scripts/onefile-preview.py` packs the web export into one HTML file that opens from
+  disk (photos shrunk, navigation kept in memory); it is a preview for the owner, not a
+  release. Checked by opening the file in a browser: home, a family, a recipe, cook mode,
+  all five tabs.
+- 2026-12-08: household first names removed from 12 recipes in the app's copy of the
+  cookbook on the owner's word (D-014): 22 places, plain words instead. Checked that no
+  such name is left anywhere in the file; `npm run validate` passes.
+- 2026-12-08: FIRST BUILD. On the owner's word ("ok build it") he ran the first store
+  build himself from his PC: 1.0.0 (1), profile production, channel production, Expo
+  build a035d693-90a0-4fa0-b889-715144e1cebe, from branch commit 3ab7df0 (pull request 1,
+  not yet merged), finished 6:45 PM Pacific. The Expo project is
+  @thehotcouple06xxx/cook-like-a-carcione; its id was written into `app.json` on his PC
+  by `eas init` and is NOT in the repository yet. Whether it reached TestFlight is not
+  checked from here.
+- 2026-12-08: brand words replaced with plain words in every recipe, chapter name
+  "Flat-Top Nights" (D-015); the word "Draft" no longer shows in the app (D-016). A photo
+  finder for the 165 added recipes (`scripts/find-photos.js`, runs on the owner's PC,
+  changes nothing in the app). App Store Connect: app id 6844821768, record renamed
+  "Cook Like a Carcione"; TestFlight external group "Founding Family", build 1.0.0 (1)
+  sent to Beta App Review. Nothing submitted for App Review.

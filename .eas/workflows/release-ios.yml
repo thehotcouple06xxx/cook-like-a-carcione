@@ -1,0 +1,22 @@
+# Release recipe: one store build of the iPhone and iPad app, then send it to TestFlight.
+# MANUAL ONLY. There is no "on:" block on purpose, so nothing here runs by itself.
+# Run it only after the owner says "build". It spends one of the month's Expo builds.
+# It does NOT send anything to App Review: that stays a separate step on the owner's "submit".
+# How to run and the rules: docs/AUTOMATION.md
+name: Release iOS (store build, then TestFlight)
+
+jobs:
+  build_ios:
+    name: Store build
+    type: build
+    params:
+      platform: ios
+      profile: production
+
+  send_to_testflight:
+    name: Send to TestFlight
+    type: submit
+    needs: [build_ios]
+    params:
+      build_id: ${{ needs.build_ios.outputs.build_id }}
+      profile: production

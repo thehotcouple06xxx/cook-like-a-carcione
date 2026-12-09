@@ -1,0 +1,242 @@
+import { useRouter } from 'expo-router';
+import { useCallback, useMemo, useState } from 'react';
+import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { AVOID, avoidState, FILTERS, isFiltered, matches, MEALS, type BrowseQuery } from '@/core/browse';
+import type { Recipe } from '@/core/types';
+import { BOOK, RECIPES } from '@/data/cookbook';
+import { foldRail, visibleMembers, type RailItem } from '@/core/families';
+import { MY_CHAPTER } from '@/core/myRecipes';
+import { FAMILIES, FAMILY_OF, useBook } from '@/state/book';
+import { useSaved } from '@/state/store';
+import { FamilyCard } from '@/ui/FamilyCard';
+import { Chip } from '@/ui/kit';
+import { RecipeCard } from '@/ui/RecipeCard';
+import { C, F } from '@/ui/theme';
+
+const AVOID_LABEL = new Map(AVOID.map((a) => [a[0], a[1]]));
+const BY_CHAPTER = BOOK.chapters.map(([name, desc]) => ({ name, desc, recipes: RECIPES.filter((r) => r.ch === name) }));
+
+export default function Browse() {
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
+  const { favorites, toggleFavorite, avoid } = useSaved();
+  const { all, own } = useBook();
+  const [text, setText] = useState('');
+  const [meal, setMeal] = useState('');
+  const [chapter, setChapter] = useState('');
+  const [filters, setFilters] = useState<ReadonlySet<string>>(new Set());
+
+  const query: BrowseQuery = useMemo(
+    () => ({ text, meal, chapter, filters, favorites, avoid }),
+    [text, meal, chapter, filters, favorites, avoid],
+  );
+  const filtered = isFiltered(query);
+  const hits = useMemo(() => (filtered ? all.filter((r) => matches(r, query)) : []), [filtered, query, all]);
+
+  const open = useCallback((id: string) => router.push({ pathname: '/recipe/[id]', params: { id } }), [router]);
+  const toggleFilter = (k: string) =>
+    setFilters((old) => {
+      const next = new Set(old);
+      if (next.has(k)) next.delete(k);
+      else next.add(k);
+      return next;
+    });
+  const byChapter = useMemo(() => {
+    const book = avoid.size ? BY_CHAPTER.map((c) => ({ ...c, recipes: c.recipes.filter((r) => avoidState(r, avoid).ok) })).filter((c) => c.recipes.length) : BY_CHAPTER;
+    return own.length ? [{ name: MY_CHAPTER, desc: 'Recipes you added. They are kept only on this device.', recipes: own }, ...book] : book;
+  }, [avoid, own]);
+  const addMine = () => router.push('/my');
+  const openFamily = useCallback((name: string) => router.push({ pathname: '/family/[name]', params: { name } }), [router]);
+  const families = useMemo(() => FAMILIES.map((f) => ({ name: f.name, recipes: visibleMembers(f, avoid) })).filter((f) => f.recipes.length >= 2), [avoid]);
+  const clear = () => {
+    setText('');
+    setMeal('');
+    setChapter('');
+    setFilters(new Set());
+  };
+
+  const side = Math.max(16, insets.left, insets.right);
+  const cols = width >= 1000 ? 3 : width >= 640 ? 2 : 1;
+  const gap = 14;
+  const cardW = (width - side * 2 - gap * (cols - 1)) / cols;
+  const railW = Math.min(280, width * 0.72);
+
+  const header = (
+    <View style={{ paddingTop: insets.top + 12, paddingBottom: 10, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.rule }}>
+      <View style={[s.top, { marginHorizontal: side }]}>
+        <View style={s.kickerRow}>
+          <Text style={[s.kicker, { flex: 1 }]}>
+            {BOOK.edition.split('·')[0].trim()} · {RECIPES.length} recipes
+          </Text>
+          <Pressable onPress={addMine} accessibilityRole="button" accessibilityLabel="Add my own recipe" hitSlop={12}>
+            <Text style={s.clear}>+ My recipe</Text>
+          </Pressable>
+        </View>
+        <Text style={s.h1} accessibilityRole="header">
+          Cook Like a Carcione
+        </Text>
+      </View>
+      <View style={[s.searchWrap, { marginHorizontal: side }]}>
+        <TextInput
+          value={text}
+          onChangeText={setText}
+          placeholder="Search recipes or ingredients"
+          placeholderTextColor={C.muted}
+          style={s.search}
+          returnKeyType="search"
+          autoCorrect={false}
+          clearButtonMode="while-editing"
+          accessibilityLabel="Search recipes or ingredients"
+        />
+      </View>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={[s.row, { paddingHorizontal: side }]}>
+        {MEALS.map(([k, label]) => (
+          <Chip key={k} label={label} on={meal === k} onPress={() => setMeal(k)} />
+        ))}
+      </ScrollView>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={[s.row, { paddingHorizontal: side }]}>
+        {FILTERS.map(([k, label]) => (
+          <Chip key={k} label={label} on={filters.has(k)} tone="ember" onPress={() => toggleFilter(k)} />
+        ))}
+      </ScrollView>
+      <Pressable onPress={() => router.push('/avoid')} accessibilityRole="button" style={[s.avoidRow, { marginHorizontal: side }]}>
+        <Text style={s.avoidText} numberOfLines={2}>
+          {avoid.size ? `I don't eat: ${[...avoid].map((k) => AVOID_LABEL.get(k) ?? k).join(', ')}` : "I don't eat… (hide what you can't have)"}
+        </Text>
+        <Text style={s.clear}>{avoid.size ? 'Change' : 'Set'}</Text>
+      </Pressable>
+      {filtered ? (
+        <View style={[s.resultRow, { marginHorizontal: side }]}>
+          <Text style={s.result}>
+            {hits.length} of {all.length} recipes{chapter ? ` · ${chapter}` : ''}
+          </Text>
+          <Pressable onPress={clear} accessibilityRole="button" hitSlop={10}>
+            <Text style={s.clear}>Clear filters</Text>
+          </Pressable>
+        </View>
+      ) : null}
+    </View>
+  );
+
+  type Chapter = (typeof BY_CHAPTER)[number];
+  const renderHit = ({ item }: { item: Recipe }) => (
+    <View style={[{ marginTop: gap }, cols === 1 ? { paddingHorizontal: side } : null]}>
+      <RecipeCard recipe={item} width={cardW} favorite={favorites.has(item.id)} swap={avoid.size > 0 && avoidState(item, avoid).hit.length > 0} onOpen={open} onStar={toggleFavorite} />
+    </View>
+  );
+  const renderChapter = ({ item, index }: { item: Chapter; index: number }) => (
+    <View style={s.chapter}>
+      <Pressable onPress={() => setChapter(item.name)} accessibilityRole="button" accessibilityLabel={`${item.name}, ${item.recipes.length} recipes. See all`} style={[s.chapterHead, { marginHorizontal: side }]}>
+        <View style={{ flex: 1 }}>
+          <Text style={s.chNo}>
+            {item.name === MY_CHAPTER ? 'Yours' : `CH ${index + (own.length ? 0 : 1)}`} · {item.recipes.length} {item.recipes.length === 1 ? 'recipe' : 'recipes'}
+          </Text>
+          <Text style={s.h2}>{item.name}</Text>
+        </View>
+        <Text style={s.seeAll}>See all ›</Text>
+      </Pressable>
+      <Text style={[s.chDesc, { marginHorizontal: side }]}>{item.desc}</Text>
+      <FlatList<RailItem>
+        horizontal
+        data={foldRail(item.recipes, FAMILY_OF)}
+        keyExtractor={(x) => (x.kind === 'family' ? `f-${x.family.name}` : x.recipe.id)}
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={{ paddingHorizontal: side, gap: 12, alignItems: 'flex-end' }}
+        initialNumToRender={3}
+        windowSize={3}
+        renderItem={({ item: x }) =>
+          x.kind === 'family' ? (
+            <FamilyCard name={x.family.name} recipes={x.recipes} width={railW} onOpen={openFamily} />
+          ) : (
+            <RecipeCard recipe={x.recipe} width={railW} favorite={favorites.has(x.recipe.id)} swap={avoid.size > 0 && avoidState(x.recipe, avoid).hit.length > 0} onOpen={open} onStar={toggleFavorite} />
+          )
+        }
+      />
+    </View>
+  );
+
+  // The search box sits above the list, outside it, so typing never loses the keyboard
+  // when the list underneath changes from chapters to results.
+  return (
+    <View style={s.page}>
+      {header}
+      {filtered ? (
+        <FlatList
+          key={`hits-${cols}`}
+          data={hits}
+          keyExtractor={(r) => r.id}
+          numColumns={cols}
+          columnWrapperStyle={cols > 1 ? { gap, paddingHorizontal: side } : undefined}
+          ListEmptyComponent={<Text style={[s.empty, { marginHorizontal: side }]}>No recipes match. Try fewer filters or a different word.</Text>}
+          contentContainerStyle={{ paddingBottom: 32 }}
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="on-drag"
+          initialNumToRender={6}
+          renderItem={renderHit}
+        />
+      ) : (
+        <FlatList
+          key="chapters"
+          data={byChapter}
+          keyExtractor={(c) => c.name}
+          contentContainerStyle={{ paddingBottom: 32 }}
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="on-drag"
+          initialNumToRender={3}
+          windowSize={5}
+          renderItem={renderChapter}
+          ListHeaderComponent={
+            families.length ? (
+              <View style={s.chapter}>
+                <View style={[s.chapterHead, { marginHorizontal: side }]}>
+                  <View style={{ flex: 1 }}>
+                    <Text style={s.chNo}>{families.length} dishes</Text>
+                    <Text style={s.h2} accessibilityRole="header">
+                      Several ways to make it
+                    </Text>
+                  </View>
+                </View>
+                <Text style={[s.chDesc, { marginHorizontal: side }]}>One dish, different versions. Tap a stack to pick yours.</Text>
+                <FlatList
+                  horizontal
+                  data={families}
+                  keyExtractor={(f) => f.name}
+                  showsHorizontalScrollIndicator={false}
+                  contentContainerStyle={{ paddingHorizontal: side, gap: 12, alignItems: 'flex-end' }}
+                  initialNumToRender={3}
+                  renderItem={({ item: f }) => <FamilyCard name={f.name} recipes={f.recipes} width={railW} onOpen={openFamily} />}
+                />
+              </View>
+            ) : undefined
+          }
+        />
+      )}
+    </View>
+  );
+}
+
+const s = StyleSheet.create({
+  page: { flex: 1, backgroundColor: C.paper },
+  top: { borderBottomWidth: 2, borderBottomColor: C.accent, paddingBottom: 12 },
+  kickerRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  kicker: { fontFamily: F.mono, fontSize: 12, letterSpacing: 1.2, textTransform: 'uppercase', color: C.accent },
+  h1: { fontFamily: F.display, fontSize: 34, lineHeight: 40, color: C.ink, textTransform: 'uppercase', letterSpacing: 0.6, marginTop: 4 },
+  searchWrap: { marginTop: 14 },
+  search: { backgroundColor: C.card, borderWidth: 1, borderColor: C.rule, borderRadius: 12, minHeight: 50, paddingHorizontal: 14, fontFamily: F.body, fontSize: 17, color: C.ink },
+  row: { gap: 8, paddingTop: 12 },
+  avoidRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 12, backgroundColor: C.card, borderWidth: 1, borderColor: C.rule, borderRadius: 12, paddingHorizontal: 14, minHeight: 48, paddingVertical: 8 },
+  avoidText: { flex: 1, fontFamily: F.body, fontSize: 15, lineHeight: 20, color: C.muted },
+  resultRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 14, marginBottom: 2 },
+  result: { fontFamily: F.mono, fontSize: 13, color: C.muted, flex: 1 },
+  clear: { fontFamily: F.bodyBold, fontSize: 15, color: C.accent },
+  empty: { fontFamily: F.body, fontSize: 17, color: C.muted, marginTop: 24, textAlign: 'center' },
+  chapter: { marginTop: 22 },
+  chapterHead: { flexDirection: 'row', alignItems: 'flex-end' },
+  chNo: { fontFamily: F.mono, fontSize: 11, letterSpacing: 1, color: C.muted, textTransform: 'uppercase' },
+  h2: { fontFamily: F.display, fontSize: 24, lineHeight: 30, color: C.ink, textTransform: 'uppercase', letterSpacing: 0.4 },
+  seeAll: { fontFamily: F.bodyBold, fontSize: 15, color: C.accent, paddingBottom: 4 },
+  chDesc: { fontFamily: F.body, fontSize: 15, lineHeight: 21, color: C.muted, marginTop: 2, marginBottom: 12 },
+});
