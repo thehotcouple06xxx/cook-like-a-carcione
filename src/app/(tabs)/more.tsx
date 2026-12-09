@@ -49,7 +49,7 @@ export default function More() {
           <Text style={kit.bold}>My recipes. </Text>Add your own by typing or pasting. They scale, work in cook mode and go on the shopping list like any other, and they are kept only on this device.
         </Text>
         <Text style={kit.body}>
-          <Text style={kit.bold}>Draft and Tested. </Text>A Tested recipe has been cooked in our kitchen as written. Drafts are written with care and still waiting for their turn.
+          <Text style={kit.bold}>Tested. </Text>A recipe marked Tested has been cooked in our kitchen exactly as written.
         </Text>
         <Text style={kit.body}>
           <Text style={kit.bold}>Photos. </Text>They are example photos from other cooks, credited under each one, not from our kitchen. Real photos replace them as we cook.

@@ -5,11 +5,15 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 const book = JSON.parse(fs.readFileSync(path.join(root, 'content/recipes.json'), 'utf8'));
 let bad = 0;
+// D-015: plain words only. Photo credits are left out (a photographer's name is not ours to change).
+const BRAND = /traeger|blackstone|velveeta|heinz|redhot|fritos?\b|doritos|cheetos|jiffy/i;
 const say = (m) => { console.error(m); bad++; };
 for (const r of book.recipes) {
   if (r.photo && !fs.existsSync(path.join(root, 'content', r.photo))) say(`${r.id}: photo file missing (${r.photo})`);
   if (r.por && r.por.length) say(`${r.id}: has per-person portion rows; this is not the family copy`);
+  if (BRAND.test(JSON.stringify({ ...r, photoCredit: null }))) say(`${r.id}: brand word (D-015)`);
 }
+for (const c of book.chapters) if (BRAND.test(c.join(' '))) say(`chapter ${c[0]}: brand word (D-015)`);
 console.log(`${book.edition}: ${book.recipes.length} recipes, ${book.chapters.length} chapters, ${bad} problems`);
 
 // Added batches (D-013): same shape as the cookbook, Draft, no photo, known chapters and keys.
@@ -37,7 +41,7 @@ for (const file of fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.ends
     for (const g of r.need || []) for (const k of g) if (!pantry.has(k)) say(`${at}: unknown pantry key ${k}`);
     for (const part of (r.eq && r.eq.parts) || []) for (const set of part) for (const k of set) if (!tools.has(k)) say(`${at}: unknown tool ${k}`);
     if (!Array.isArray(r.serving) || r.serving.length !== 5) say(`${at}: serving`);
-    if (/traeger|blackstone/i.test(JSON.stringify({ ...r, ch: '' }))) say(`${at}: brand word`);
+    if (BRAND.test(JSON.stringify({ ...r, photoCredit: null }))) say(`${at}: brand word`);
   }
 }
 console.log(`added batches: ${added} recipes, ${bad} problems in all`);
