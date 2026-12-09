@@ -196,8 +196,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R357.jpg",
+  "photoCredit": {
+   "by": "jeffreyw",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/7927684@N03/4462255991"
+  },
   "date": "2026-12-07",
   "id": "R357",
   "ch": "Home-Style Classics",
@@ -591,8 +596,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R359.jpg",
+  "photoCredit": {
+   "by": "cogdogblog",
+   "lic": "CC0 1.0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "src": "https://www.flickr.com/photos/37996646802@N01/51590696109"
+  },
   "date": "2026-12-07",
   "id": "R359",
   "ch": "Holiday & Party",
@@ -800,8 +810,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R360.jpg",
+  "photoCredit": {
+   "by": "Mike Saechang",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/7390466@N06/7205464648"
+  },
   "date": "2026-12-07",
   "id": "R360",
   "ch": "Kids & Movie Night",
@@ -1020,8 +1035,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R361.jpg",
+  "photoCredit": {
+   "by": "MattCC716",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/27874898@N00/52543147231"
+  },
   "date": "2026-12-07",
   "id": "R361",
   "ch": "Health Nut / High-Protein",
@@ -1249,8 +1269,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R362.jpg",
+  "photoCredit": {
+   "by": "slgckgc",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/14771153@N04/7025216991"
+  },
   "date": "2026-12-07",
   "id": "R362",
   "ch": "Home-Style Classics",
@@ -1460,8 +1485,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R363.jpg",
+  "photoCredit": {
+   "by": "jeffreyw",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/7927684@N03/11277483134"
+  },
   "date": "2026-12-07",
   "id": "R363",
   "ch": "Health Nut / High-Protein",
@@ -1650,8 +1680,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R364.jpg",
+  "photoCredit": {
+   "by": "jblyberg",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/36813960@N00/1966907028"
+  },
   "date": "2026-12-07",
   "id": "R364",
   "ch": "Breakfast",
@@ -2243,8 +2278,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R367.jpg",
+  "photoCredit": {
+   "by": "erecepti.com",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/105392694@N02/10958886336"
+  },
   "date": "2026-12-07",
   "id": "R367",
   "ch": "Breads & Baking",
@@ -2444,8 +2484,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R368.jpg",
+  "photoCredit": {
+   "by": "Farther Along",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/77315663@N00/23836992660"
+  },
   "date": "2026-12-07",
   "id": "R368",
   "ch": "Desserts",
@@ -2638,8 +2683,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R369.jpg",
+  "photoCredit": {
+   "by": "krossbow",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/13194817@N00/52437901036"
+  },
   "date": "2026-12-07",
   "id": "R369",
   "ch": "Home-Style Classics",
@@ -2852,8 +2902,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R370.jpg",
+  "photoCredit": {
+   "by": "Debs (ò‿ó)♪",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/30223382@N06/3196431958"
+  },
   "date": "2026-12-07",
   "id": "R370",
   "ch": "One-Pot & Slow Cooker",
@@ -3043,8 +3098,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R371.jpg",
+  "photoCredit": {
+   "by": "mdburnette",
+   "lic": "CC0 1.0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "src": "https://wordpress.org/photos/photo/146620f28c/"
+  },
   "date": "2026-12-07",
   "id": "R371",
   "ch": "Lunches & Wraps",
@@ -3458,8 +3518,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R373.jpg",
+  "photoCredit": {
+   "by": "jeffreyw",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/7927684@N03/5269810260"
+  },
   "date": "2026-12-07",
   "id": "R373",
   "ch": "Home-Style Classics",
@@ -3654,8 +3719,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R374.jpg",
+  "photoCredit": {
+   "by": "jeffreyw",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/7927684@N03/8531857699"
+  },
   "date": "2026-12-07",
   "id": "R374",
   "ch": "Holiday & Party",
@@ -3866,8 +3936,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R375.jpg",
+  "photoCredit": {
+   "by": "whitneyinchicago",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/29298849@N05/3435356932"
+  },
   "date": "2026-12-07",
   "id": "R375",
   "ch": "Taco & Mexican Night",
@@ -4074,8 +4149,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R376.jpg",
+  "photoCredit": {
+   "by": "yoppy",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/44124362019@N01/639108699"
+  },
   "date": "2026-12-07",
   "id": "R376",
   "ch": "Air Fryer Favorites",
@@ -4277,8 +4357,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R377.jpg",
+  "photoCredit": {
+   "by": "secretlondon123",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/25834786@N03/4038237848"
+  },
   "date": "2026-12-07",
   "id": "R377",
   "ch": "Breads & Baking",
@@ -4553,8 +4638,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R378.jpg",
+  "photoCredit": {
+   "by": "sarahstierch",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/7633518@N08/52309764559"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -4944,8 +5034,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R380.jpg",
+  "photoCredit": {
+   "by": "stu_spivack",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/35034346243@N01/635924086"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -5326,8 +5421,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R382.jpg",
+  "photoCredit": {
+   "by": "Unknown",
+   "lic": "CC0 1.0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "src": "https://www.rawpixel.com/image/3304072/free-photo-image-bake-biscuit-bowl"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -5532,8 +5632,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R383.jpg",
+  "photoCredit": {
+   "by": "jeffreyw",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/7927684@N03/5120881183"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -5757,8 +5862,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R384.jpg",
+  "photoCredit": {
+   "by": "jeffreyw",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/7927684@N03/6332996010"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -5959,8 +6069,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R385.jpg",
+  "photoCredit": {
+   "by": "Thriving Vegetarian",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/90155432@N02/8462205332"
+  },
   "single": {
    "type": "scale",
    "ing": [
@@ -6197,8 +6312,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R386.jpg",
+  "photoCredit": {
+   "by": "avlxyz",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/10559879@N00/521246021"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -6416,8 +6536,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R387.jpg",
+  "photoCredit": {
+   "by": "PersonalCreations.com",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/127294011@N07/16038437228"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -6611,8 +6736,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R388.jpg",
+  "photoCredit": {
+   "by": "ffg",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/70048083@N00/3073445539"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -6805,8 +6935,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R389.jpg",
+  "photoCredit": {
+   "by": "anoldent",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/8563790@N08/51880389221"
+  },
   "single": {
    "type": "scale",
    "ing": [
@@ -6999,8 +7134,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R390.jpg",
+  "photoCredit": {
+   "by": "Shoshanah",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/68737200@N00/8684160281"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -7416,8 +7556,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R392.jpg",
+  "photoCredit": {
+   "by": "Maggie Hoffman",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/8830972@N08/3332286466"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -7611,8 +7756,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R393.jpg",
+  "photoCredit": {
+   "by": "ginnerobot",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/78011127@N00/3807874020"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -7819,8 +7969,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R394.jpg",
+  "photoCredit": {
+   "by": "jeffreyw",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/7927684@N03/7223830862"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -8233,8 +8388,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R396.jpg",
+  "photoCredit": {
+   "by": "Stefano A",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/7917900@N02/510243039"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -8446,8 +8606,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R397.jpg",
+  "photoCredit": {
+   "by": "elsie.hui",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/91188380@N05/9575125494"
+  },
   "single": {
    "type": "scale",
    "ing": [
@@ -8676,8 +8841,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R398.jpg",
+  "photoCredit": {
+   "by": "mastermaq",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/24311648@N00/3001807496"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -8879,8 +9049,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R399.jpg",
+  "photoCredit": {
+   "by": "cjmemay",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/82525232@N00/3662086075"
+  },
   "single": {
    "type": "batch",
    "ing": [],
@@ -9183,8 +9358,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R400.jpg",
+  "photoCredit": {
+   "by": "avlxyz",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/10559879@N00/4570999992"
+  },
   "date": "2026-12-07"
  },
  {
@@ -9602,8 +9782,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R402.jpg",
+  "photoCredit": {
+   "by": "vagueonthehow",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/22017657@N05/9476225078"
+  },
   "date": "2026-12-07"
  },
  {
@@ -9995,8 +10180,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R404.jpg",
+  "photoCredit": {
+   "by": "kae71463",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/75231152@N00/7107373977"
+  },
   "date": "2026-12-07"
  },
  {
@@ -10624,8 +10814,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R407.jpg",
+  "photoCredit": {
+   "by": "dustin.askins",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/83695035@N00/5242739193"
+  },
   "date": "2026-12-07"
  },
  {
@@ -10849,8 +11044,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R408.jpg",
+  "photoCredit": {
+   "by": "kurmanstaff",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/62558987@N07/51998230293"
+  },
   "date": "2026-12-07"
  },
  {
@@ -11069,8 +11269,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R409.jpg",
+  "photoCredit": {
+   "by": "Ruth and Dave",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/95142644@N00/52152008426"
+  },
   "date": "2026-12-07"
  },
  {
@@ -11260,8 +11465,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R410.jpg",
+  "photoCredit": {
+   "by": "photophnatic",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/70098064@N00/5579242598"
+  },
   "date": "2026-12-07"
  },
  {
@@ -11470,8 +11680,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R411.jpg",
+  "photoCredit": {
+   "by": "theimpulsivebuy",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/27410581@N07/5180124071"
+  },
   "date": "2026-12-07"
  },
  {
@@ -11700,8 +11915,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R412.jpg",
+  "photoCredit": {
+   "by": "sarahstierch",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/7633518@N08/51734018549"
+  },
   "date": "2026-12-07"
  },
  {
@@ -12084,8 +12304,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R414.jpg",
+  "photoCredit": {
+   "by": "claralieu",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/189561381@N07/51761043345"
+  },
   "date": "2026-12-07"
  },
  {
@@ -12524,8 +12749,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R416.jpg",
+  "photoCredit": {
+   "by": "Bex.Walton",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/7831824@N04/51799984634"
+  },
   "date": "2026-12-07"
  },
  {
@@ -13081,8 +13311,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R419.jpg",
+  "photoCredit": {
+   "by": "pburka",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "src": "https://www.flickr.com/photos/30047235@N03/15898459569"
+  },
   "date": "2026-12-07"
  },
  {
@@ -13280,8 +13515,13 @@
   "note": null,
   "upgrade": null,
   "history": null,
-  "photo": null,
-  "photoCredit": null,
+  "photo": "photos/R420.jpg",
+  "photoCredit": {
+   "by": "Cooking etc.",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0/",
+   "src": "https://www.flickr.com/photos/75467868@N07/6864270056"
+  },
   "date": "2026-12-07"
  }
 ]

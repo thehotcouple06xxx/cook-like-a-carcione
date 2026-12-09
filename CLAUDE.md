@@ -40,9 +40,11 @@ this SDK).
   on them) and the word "Draft" is not shown in the app (D-016; `status` stays in the
   data). App Store Connect app id 6844821768, record "Cook Like a Carcione"; TestFlight
   external group "Founding Family" has build 1.0.0 (1) in Beta App Review; nothing is
-  submitted for App Review. The 165 added recipes still have no photos: the finder is
-  `scripts/find-photos.js` (run on the owner's PC; every photo is looked at before it
-  goes in).
+  submitted for App Review. 2026-12-09: 130 of the 165 added recipes have an example photo with
+  its credit (35 still show a letter tile, listed in `docs/Photo_Credits.md`); the
+  finder is `scripts/find-photos*.js` (run on the owner's PC) and `scripts/import-photos.py`;
+  every photo is looked at before it goes in. Build 1.0.0 (1) has no update address, so
+  it cannot take over-the-air updates: everything since it needs the next build.
 - `src/data/youAsked.ts` holds only real requests that were built; it is empty.
 - Purchases, accounts and servers: none. See D-004.
 
