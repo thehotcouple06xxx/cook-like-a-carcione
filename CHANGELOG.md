@@ -52,3 +52,6 @@
   disk (photos shrunk, navigation kept in memory); it is a preview for the owner, not a
   release. Checked by opening the file in a browser: home, a family, a recipe, cook mode,
   all five tabs.
+- 2026-12-08: household first names removed from 12 recipes in the app's copy of the
+  cookbook on the owner's word (D-014): 22 places, plain words instead. Checked that no
+  such name is left anywhere in the file; `npm run validate` passes.
