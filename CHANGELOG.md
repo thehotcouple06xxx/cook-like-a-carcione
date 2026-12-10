@@ -105,3 +105,8 @@
   public page read 11:45 AM Pacific: free, 9+, Food & Drink, iPhone and iPad, "Data Not
   Linked to You", six screenshots, privacy page link works). Over-the-air updates now
   reach real users: publish only on the owner's word that names the publish.
+- 2026-12-10: on Recipes the top (title, search, meal and filter chips, "I don't eat")
+  slides away when the list is scrolled down and returns on the first scroll up, at the
+  very top, when the search box has the keyboard, and when the list changes (owner's ask,
+  2026-12-09; ROADMAP 8f). Rule in `src/core/hideOnScroll.ts` (6 tests). TypeScript only.
+  Seen in a browser at phone and iPad sizes, not on a phone. Not in the live app.
