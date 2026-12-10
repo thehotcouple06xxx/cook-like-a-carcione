@@ -110,3 +110,11 @@
   very top, when the search box has the keyboard, and when the list changes (owner's ask,
   2026-12-09; ROADMAP 8f). Rule in `src/core/hideOnScroll.ts` (6 tests). TypeScript only.
   Seen in a browser at phone and iPad sizes, not on a phone. Not in the live app.
+- 2026-12-10 11:52 AM Pacific: pull request 3 MERGED to `main` (8e8afe2) on the owner's
+  word ("Merge 3 push it OTA"); rollback point ae36c9b. FIRST over-the-air update
+  PUBLISHED once from his PC about noon: "Recipes: the top slides away while scrolling",
+  channel production, runtime 1.0.0, iOS, update group
+  6511b080-79a8-4bef-a5db-7bc420620532, from `main` 8e8afe2 (as reported by the publish
+  command on his PC; not read back from Expo here). No native file changed since build
+  1.0.0 (2). `npm run validate` passed there first (79 tests). It reaches the live App
+  Store app on its next launches. Not yet confirmed on a phone.
