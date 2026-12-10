@@ -124,3 +124,8 @@
   update yet. New rule in `src/core/hideOnScroll.ts` (9 tests, 82 in all): the top moves
   with the finger from the first point and rests all the way in or out when the list
   stops. TypeScript only; browser-checked at phone size; not merged, not published.
+- 2026-12-10: pull request 4 merged on the owner's word ("Merge and push ota"; `main`
+  452d0b5, rollback point 8e8afe2) and published over the air once from his PC: update
+  group f721d546-5ac4-4e58-8870-817db8f2efe4, channel production, runtime 1.0.0, iOS.
+  No build. Not yet confirmed on his phone. The Expo project is linked to this GitHub
+  repository since 2026-12-10 (nothing run through it yet).

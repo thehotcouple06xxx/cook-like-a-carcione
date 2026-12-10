@@ -59,7 +59,8 @@ this SDK).
 - 2026-12-10: version 1.0 (build 2) is LIVE on the App Store
   (https://apps.apple.com/us/app/cook-like-a-carcione/id6844821768). An over-the-air
   update now reaches real users.
-  `main` is 8e8afe2 (pull request 3). The first update is out (2026-12-10, group
+  `main` is 452d0b5 (pull request 4; second update f721d546: the top moves away from the
+  first point of a scroll). Before that `main` was 8e8afe2 (pull request 3). The first update is out (2026-12-10, group
   6511b080: the top of Recipes slides away while scrolling, `src/core/hideOnScroll.ts`).
 - `src/data/youAsked.ts` holds only real requests that were built; it is empty.
 - Purchases, accounts and servers: none. See D-004.
