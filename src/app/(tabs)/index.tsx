@@ -64,7 +64,7 @@ export default function Browse() {
   const [headerH, setHeaderH] = useState(0);
   const [searching, setSearching] = useState(false);
   const track = useRef(SCROLL_START);
-  const slide = useRef(new Animated.Value(0)).current;
+  const [slide] = useState(() => new Animated.Value(0));
   const showTop = useCallback(
     (shown: boolean) => {
       Animated.timing(slide, { toValue: shown ? 0 : 1, duration: 180, useNativeDriver: true }).start();
