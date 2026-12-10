@@ -94,3 +94,9 @@
   URL and the Privacy Policy URL. Store screenshots (six iPhone 6.9", six iPad 13", made
   in a browser from the web export) are in `store/screenshots/`. Build 1.0.0 (2) is in
   the TestFlight group "Founding Family" (approved for it at once).
+- 2026-12-09 7:50 PM Pacific: version 1.0 with build 1.0.0 (2) SUBMITTED for App Review
+  on the owner's word ("you can imput it for me and submit i gicve approval"); App Store
+  Connect shows "Waiting for Review"; automatic release once approved. Screenshots on
+  the page: iPhone medium display (1206x2622 copies made on his PC), iPhone large display
+  (the 1320x2868 files) and iPad 13" (2064x2752), six each. Review contact saved. If
+  Apple rejects or asks for information: read the message in App Review, tell the owner.

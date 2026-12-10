@@ -49,6 +49,13 @@ this SDK).
   owner's word). Build 1.0.0 (2) (Expo 5fdc080c, from that commit) is finished and is the
   first that takes over-the-air updates; not yet on TestFlight. December's 15 builds are
   all used.
+- 2026-12-09 evening: version 1.0 with build 1.0.0 (2) is SUBMITTED for App Review on the
+  owner's word (waiting for review, automatic release, 147 countries, free, age 9+). The
+  store text, privacy answers (published) and the public page
+  https://sites.google.com/view/cook-like-a-carcione are recorded in
+  `docs/STORE_LISTING.md` and `docs/PRIVACY_POLICY.md`; screenshots in
+  `store/screenshots/`. Build 2 is also in the TestFlight group "Founding Family". Next
+  small thing the owner asked for: ROADMAP row 8f (over the air, no build).
 - `src/data/youAsked.ts` holds only real requests that were built; it is empty.
 - Purchases, accounts and servers: none. See D-004.
 
