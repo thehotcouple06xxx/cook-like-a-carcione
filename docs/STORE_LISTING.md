@@ -16,12 +16,12 @@ called "tested" unless its status is Tested (9 of 355 today).
 
 ## Promotional text (170)
 
-355 family recipes for the smoker, the flat-top and busy weeknights. Scale any batch,
+520 family recipes for the smoker, the flat-top and busy weeknights. Scale any batch,
 cook step by step, and shop from one combined list.
 
 ## Description
 
-Cook Like a Carcione is our family cookbook in your pocket: 355 recipes for the smoker,
+Cook Like a Carcione is our family cookbook in your pocket: 520 recipes for the smoker,
 the flat-top griddle, the air fryer and everyday weeknight cooking, written so anyone
 can follow them.
 
