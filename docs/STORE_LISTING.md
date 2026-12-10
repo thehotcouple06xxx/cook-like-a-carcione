@@ -1,8 +1,10 @@
 # Store listing - Cook Like a Carcione
 
-Status: PROPOSED draft. Nothing is in App Store Connect; no record exists yet. Rules:
+Status: ENTERED in App Store Connect on 2026-12-09 on the owner's word (app 6844821768,
+version 1.0). The description there also has the line "Add your own recipes by typing or
+pasting them in." and "Built with our cooks." before the Suggest an idea sentence. Rules:
 never "Traeger" or "Blackstone" here or in screenshots; no health claims; nothing is
-called "tested" unless its status is Tested (9 of 355 today).
+called "tested" unless its status is Tested (9 of 520 today).
 
 | Field | Text | Limit |
 |---|---|---|
@@ -10,9 +12,12 @@ called "tested" unless its status is Tested (9 of 355 today).
 | Subtitle | Smoker, flat-top & weeknights | 29 of 30 |
 | Label under the icon | Cook (owner, 2026-12-07) | |
 | Category | Food & Drink | |
-| SKU | CLAC-001 | |
+| SKU | EX1796784086582 (set when the record was made) | |
 | Price | Free (TestFlight phase: everything unlocked) | |
-| Age rating | 4+ expected (answers to be given by the owner) | |
+| Age rating | 9+ (Health or Wellness Topics: yes, because of Macros targets; all else none) | |
+| Countries | 147: all but the 27 EU countries and China mainland | |
+| Copyright | 2026 NicksAIWorld | |
+| Support and privacy page | https://sites.google.com/view/cook-like-a-carcione | |
 
 ## Promotional text (170)
 
@@ -64,9 +69,13 @@ recipes,cookbook,smoker,griddle,bbq,meal prep,shopping list,air fryer,dinner,mac
 
 Welcome to Cook Like a Carcione. Tell us what you want next with "Suggest an idea".
 
-## Still needed
+## Screenshots
 
-- Screenshots (iPhone 6.9" and iPad 13"), taken once the brand words are out of the
-  content (`docs/CONTENT_REQUESTS.md` row 1).
-- Privacy page address, support address, age rating answers, App Privacy answers.
+`store/screenshots/iphone-6.9/` (1320x2868) and `store/screenshots/ipad-13/` (2064x2752),
+six each: Recipes, a recipe, cook mode, shopping list, What can I make?, Macros. Made in
+a browser from the web export (`/home/user/tools`-style Playwright script, not in the
+repo); the recipe photo shown carries its credit line.
+
+## Still open
+
 - A trademark search for the name before anything is sold (not done).

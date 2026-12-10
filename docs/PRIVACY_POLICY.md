@@ -1,7 +1,10 @@
 # Privacy page - Cook Like a Carcione
 
-Status: PROPOSED wording. Not published anywhere. The owner publishes it (his other
-apps use a Google Sites page) and its address goes into App Store Connect.
+Status: PUBLISHED 2026-12-09 on the owner's word at
+https://sites.google.com/view/cook-like-a-carcione (Google Sites, the same account as his
+other apps' pages). The live page also has a "Last updated" line, a Support paragraph
+with the contact address, and "the recipes you add yourself" in the on-device list. Keep
+this file and the live page in step.
 
 ---
 
@@ -33,9 +36,9 @@ the app. Nutrition numbers are estimates and not medical advice.
 
 ---
 
-## App Privacy answers in App Store Connect (PROPOSED)
+## App Privacy answers in App Store Connect (PUBLISHED 2026-12-09)
 
-- Identifiers: Device ID. Used for App Functionality. Not linked to the person. Not
+- Identifiers: Device ID. Used for Analytics and App Functionality. Not linked to the person. Not
   used for tracking.
 - Diagnostics: Crash Data. Used for App Functionality. Not linked. Not tracking.
 - Nothing else. Health and fitness details typed into Macros never leave the device, so

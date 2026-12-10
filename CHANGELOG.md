@@ -81,3 +81,16 @@
   new photos, and is the first build with an update address (over-the-air updates work
   from it). Not yet sent to TestFlight. It was the 15th of 15 iOS builds in December across
   all four Expo projects: none are left until the reset on 31 December 4 PM Pacific.
+- 2026-12-09 evening, store page for 1.0 on the owner's word ("go on the store page you
+  have my approval to do anything to get it submitted tonight"). No build used. In App
+  Store Connect (app 6844821768, version 1.0): subtitle, promotional text, description,
+  keywords, category Food & Drink, copyright "2026 NicksAIWorld", review notes, no sign-in,
+  automatic release, build 1.0.0 (2) attached, price free, 147 countries (no EU, no China
+  mainland, like his other apps), content rights "yes, has the rights", age rating answers
+  (all none or no, except Health or Wellness Topics: yes, because of the Macros targets;
+  result 9+), App Privacy PUBLISHED (Device ID: Analytics and App Functionality; Crash
+  Data: App Functionality; not linked, no tracking). The public privacy and support page
+  is live at https://sites.google.com/view/cook-like-a-carcione and is both the Support
+  URL and the Privacy Policy URL. Store screenshots (six iPhone 6.9", six iPad 13", made
+  in a browser from the web export) are in `store/screenshots/`. Build 1.0.0 (2) is in
+  the TestFlight group "Founding Family" (approved for it at once).

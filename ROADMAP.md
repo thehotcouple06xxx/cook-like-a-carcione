@@ -17,12 +17,13 @@ The web cookbook in the handoff package (`reference/web/index.html`) is the work
 | 8a | My recipes (D-011): add your own by typing or pasting, sorted on the phone; edit and delete; a "My recipes" row first on Recipes; a line that points out a step with no time or temperature | IMPLEMENTED (browser only; the keyboard over the long boxes needs the owner's phone try) |
 | 8d | Recipe families (D-012): stacked card on Recipes, version list, chips on the recipe page | IMPLEMENTED (browser only; families are a temporary list until the content carries `family`) |
 | 8e | Added batches (D-013): 65 from the owner's saved collection and 100 new, all Draft in the data (the label is not shown, D-016), 130 of 165 with an example photo | IMPLEMENTED (browser only). Open: the owner's cooking, example photos with credits, the Cooking project taking them in |
+| 8f | Recipes tab: the top (title, search, filters) slides away on scroll down and returns on scroll up, so more recipes show (owner, 2026-12-09). TypeScript only: over the air, no build | APPROVED, not started |
 | 8b | Import a recipe from a website link, on the phone (D-011 step 2) | PROPOSED, not started |
 | 8c | Import from a video or a photo (D-011 step 3): research both routes and bring the owner costs | PROPOSED, not started |
-| 9 | App icon and splash (D-009, in the app), store text and privacy page drafts (`docs/STORE_LISTING.md`, `docs/PRIVACY_POLICY.md`, PROPOSED) | IN PROGRESS |
+| 9 | App icon and splash (D-009), store text and privacy page (`docs/STORE_LISTING.md`, `docs/PRIVACY_POLICY.md`): entered in App Store Connect and published 2026-12-09 | IMPLEMENTED |
 | 10 | Over-the-air updates installed, `eas.json`, manual recipes in `.eas/workflows/` (`docs/AUTOMATION.md`, `docs/OTA_UPDATES.md`); Expo project and App Store Connect record need the owner | files IMPLEMENTED, nothing run |
 | 11 | Independent review, iPad pass, VoiceOver and large-text pass | not started |
-| 12 | ONE build on the owner's "build", TestFlight "Founding Family" group | not started |
+| 12 | Build 1.0.0 (2) (2026-12-09), on TestFlight, in the "Founding Family" group, attached to version 1.0 in App Store Connect | IMPLEMENTED; App Review submission: see CHANGELOG |
 
 ## Later (each needs its own decision)
 
