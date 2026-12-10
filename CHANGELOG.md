@@ -100,3 +100,8 @@
   the page: iPhone medium display (1206x2622 copies made on his PC), iPhone large display
   (the 1320x2868 files) and iPad 13" (2064x2752), six each. Review contact saved. If
   Apple rejects or asks for information: read the message in App Review, tell the owner.
+- 2026-12-10: version 1.0 (build 2) is RELEASED: live on the App Store at
+  https://apps.apple.com/us/app/cook-like-a-carcione/id6844821768 (the owner reported it;
+  public page read 11:45 AM Pacific: free, 9+, Food & Drink, iPhone and iPad, "Data Not
+  Linked to You", six screenshots, privacy page link works). Over-the-air updates now
+  reach real users: publish only on the owner's word that names the publish.

@@ -23,7 +23,7 @@ The web cookbook in the handoff package (`reference/web/index.html`) is the work
 | 9 | App icon and splash (D-009), store text and privacy page (`docs/STORE_LISTING.md`, `docs/PRIVACY_POLICY.md`): entered in App Store Connect and published 2026-12-09 | IMPLEMENTED |
 | 10 | Over-the-air updates installed, `eas.json`, manual recipes in `.eas/workflows/` (`docs/AUTOMATION.md`, `docs/OTA_UPDATES.md`); Expo project and App Store Connect record need the owner | files IMPLEMENTED, nothing run |
 | 11 | Independent review, iPad pass, VoiceOver and large-text pass | not started |
-| 12 | Build 1.0.0 (2) (2026-12-09), on TestFlight, in the "Founding Family" group, attached to version 1.0 in App Store Connect | IMPLEMENTED; version 1.0 SUBMITTED for App Review 2026-12-09, waiting for review |
+| 12 | Build 1.0.0 (2) (2026-12-09), on TestFlight, in the "Founding Family" group, attached to version 1.0 in App Store Connect | IMPLEMENTED; version 1.0 RELEASED 2026-12-10 (live on the App Store) |
 
 ## Later (each needs its own decision)
 

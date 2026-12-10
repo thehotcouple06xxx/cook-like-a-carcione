@@ -56,6 +56,9 @@ this SDK).
   `docs/STORE_LISTING.md` and `docs/PRIVACY_POLICY.md`; screenshots in
   `store/screenshots/`. Build 2 is also in the TestFlight group "Founding Family". Next
   small thing the owner asked for: ROADMAP row 8f (over the air, no build).
+- 2026-12-10: version 1.0 (build 2) is LIVE on the App Store
+  (https://apps.apple.com/us/app/cook-like-a-carcione/id6844821768). An over-the-air
+  update now reaches real users.
 - `src/data/youAsked.ts` holds only real requests that were built; it is empty.
 - Purchases, accounts and servers: none. See D-004.
 
