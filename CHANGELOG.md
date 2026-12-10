@@ -118,3 +118,9 @@
   command on his PC; not read back from Expo here). No native file changed since build
   1.0.0 (2). `npm run validate` passed there first (79 tests). It reaches the live App
   Store app on its next launches. Not yet confirmed on a phone.
+- 2026-12-10: the owner's phone showed the top of Recipes still in view after a short
+  scroll. The first rule only hid it after the list had moved further than the whole top
+  (about 360 points on his phone); it is also unconfirmed whether his app had taken the
+  update yet. New rule in `src/core/hideOnScroll.ts` (9 tests, 82 in all): the top moves
+  with the finger from the first point and rests all the way in or out when the list
+  stops. TypeScript only; browser-checked at phone size; not merged, not published.

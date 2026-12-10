@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AVOID, avoidState, FILTERS, isFiltered, matches, MEALS, type BrowseQuery } from '@/core/browse';
 import type { Recipe } from '@/core/types';
 import { BOOK, RECIPES } from '@/data/cookbook';
-import { SCROLL_START, trackScroll } from '@/core/hideOnScroll';
+import { SCROLL_START, settle, trackScroll } from '@/core/hideOnScroll';
 import { foldRail, visibleMembers, type RailItem } from '@/core/families';
 import { MY_CHAPTER } from '@/core/myRecipes';
 import { FAMILIES, FAMILY_OF, useBook } from '@/state/book';
@@ -59,38 +59,49 @@ export default function Browse() {
     setFilters(new Set());
   };
 
-  // The top (title, search, filters) slides away on the way down a list and returns on
-  // the way up, so more recipes show (owner, 2026-12-09). The rule is in core/hideOnScroll.
+  // The top (title, search, filters) moves away with the finger on the way down a list and
+  // comes back on the way up, so more recipes show (owner, 2026-12-09 and 2026-12-10). The
+  // rule is in core/hideOnScroll.
   const [headerH, setHeaderH] = useState(0);
   const [searching, setSearching] = useState(false);
+  const maxOff = Math.max(0, headerH - insets.top);
   const track = useRef(SCROLL_START);
   const [slide] = useState(() => new Animated.Value(0));
-  const showTop = useCallback(
-    (shown: boolean) => {
-      Animated.timing(slide, { toValue: shown ? 0 : 1, duration: 180, useNativeDriver: true }).start();
+  const onScroll = useCallback(
+    (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+      const next = trackScroll(track.current, e.nativeEvent.contentOffset.y, maxOff, searching);
+      if (next.off !== track.current.off) slide.setValue(next.off);
+      track.current = next;
+    },
+    [maxOff, searching, slide],
+  );
+  const rest = useCallback(
+    (to: number) => {
+      track.current = { ...track.current, off: to };
+      Animated.timing(slide, { toValue: to, duration: 160, useNativeDriver: true }).start();
     },
     [slide],
   );
-  const onScroll = useCallback(
+  // When the list stops, the top rests all the way in or all the way out.
+  const onStop = useCallback(() => {
+    const to = settle(track.current, maxOff);
+    if (to !== track.current.off) rest(to);
+  }, [maxOff, rest]);
+  const onDragEnd = useCallback(
     (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-      const before = track.current;
-      const next = trackScroll(before, e.nativeEvent.contentOffset.y, headerH, searching);
-      track.current = next;
-      if (next.shown !== before.shown) showTop(next.shown);
+      const v = e.nativeEvent.velocity?.y ?? 0;
+      if (Math.abs(v) < 0.05) onStop();
     },
-    [headerH, searching, showTop],
+    [onStop],
   );
   // A different list (results or chapters) starts at its top, so the top shows again.
   useEffect(() => {
     track.current = SCROLL_START;
-    showTop(true);
-  }, [filtered, showTop]);
+    rest(0);
+  }, [filtered, rest]);
   useEffect(() => {
-    if (searching) {
-      track.current = { ...track.current, shown: true };
-      showTop(true);
-    }
-  }, [searching, showTop]);
+    if (searching) rest(0);
+  }, [searching, rest]);
 
   const side = Math.max(16, insets.left, insets.right);
   const cols = width >= 1000 ? 3 : width >= 640 ? 2 : 1;
@@ -101,7 +112,7 @@ export default function Browse() {
   const header = (
     <Animated.View
       onLayout={(e) => setHeaderH(e.nativeEvent.layout.height)}
-      style={[s.header, { paddingTop: insets.top + 12, transform: [{ translateY: slide.interpolate({ inputRange: [0, 1], outputRange: [0, -Math.max(0, headerH - insets.top)] }) }] }]}>
+      style={[s.header, { paddingTop: insets.top + 12, transform: [{ translateY: Animated.multiply(slide, -1) }] }]}>
       <View style={[s.top, { marginHorizontal: side }]}>
         <View style={s.kickerRow}>
           <Text style={[s.kicker, { flex: 1 }]}>
@@ -211,6 +222,8 @@ export default function Browse() {
           contentContainerStyle={{ paddingTop: headerH, paddingBottom: 32 }}
           scrollIndicatorInsets={{ top: headerH - insets.top }}
           onScroll={onScroll}
+          onMomentumScrollEnd={onStop}
+          onScrollEndDrag={onDragEnd}
           scrollEventThrottle={16}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
@@ -225,6 +238,8 @@ export default function Browse() {
           contentContainerStyle={{ paddingTop: headerH, paddingBottom: 32 }}
           scrollIndicatorInsets={{ top: headerH - insets.top }}
           onScroll={onScroll}
+          onMomentumScrollEnd={onStop}
+          onScrollEndDrag={onDragEnd}
           scrollEventThrottle={16}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
