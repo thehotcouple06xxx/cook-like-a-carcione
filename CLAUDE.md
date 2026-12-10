@@ -45,6 +45,20 @@ this SDK).
   finder is `scripts/find-photos*.js` (run on the owner's PC) and `scripts/import-photos.py`;
   every photo is looked at before it goes in. Build 1.0.0 (1) has no update address, so
   it cannot take over-the-air updates: everything since it needs the next build.
+- 2026-12-09: `main` (ae36c9b) holds everything above (pull requests 1 and 2 merged on the
+  owner's word). Build 1.0.0 (2) (Expo 5fdc080c, from that commit) is finished and is the
+  first that takes over-the-air updates; not yet on TestFlight. December's 15 builds are
+  all used.
+- 2026-12-09 evening: version 1.0 with build 1.0.0 (2) is SUBMITTED for App Review on the
+  owner's word (waiting for review, automatic release, 147 countries, free, age 9+). The
+  store text, privacy answers (published) and the public page
+  https://sites.google.com/view/cook-like-a-carcione are recorded in
+  `docs/STORE_LISTING.md` and `docs/PRIVACY_POLICY.md`; screenshots in
+  `store/screenshots/`. Build 2 is also in the TestFlight group "Founding Family". Next
+  small thing the owner asked for: ROADMAP row 8f (over the air, no build).
+- 2026-12-10: version 1.0 (build 2) is LIVE on the App Store
+  (https://apps.apple.com/us/app/cook-like-a-carcione/id6844821768). An over-the-air
+  update now reaches real users.
 - `src/data/youAsked.ts` holds only real requests that were built; it is empty.
 - Purchases, accounts and servers: none. See D-004.
 

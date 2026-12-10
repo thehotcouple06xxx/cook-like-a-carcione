@@ -75,3 +75,38 @@
 - 2026-12-09: example photos with credits for 130 of the 165 added recipes (searched from
   the owner's PC, every picture looked at; `scripts/find-photos*.js`, `scripts/import-photos.py`,
   `docs/Photo_Credits.md`). 35 added recipes still show a letter tile. In no build yet.
+- 2026-12-09: pull requests 1 and 2 are merged to `main` on the owner's word. SECOND BUILD
+  1.0.0 (2) on his word ("merge 2 and then build"): Expo build 5fdc080c, production, from
+  `main` ae36c9b, finished 2:22 PM Pacific. It has the plain words, no Draft label, the 130
+  new photos, and is the first build with an update address (over-the-air updates work
+  from it). Not yet sent to TestFlight. It was the 15th of 15 iOS builds in December across
+  all four Expo projects: none are left until the reset on 31 December 4 PM Pacific.
+- 2026-12-09 evening, store page for 1.0 on the owner's word ("go on the store page you
+  have my approval to do anything to get it submitted tonight"). No build used. In App
+  Store Connect (app 6844821768, version 1.0): subtitle, promotional text, description,
+  keywords, category Food & Drink, copyright "2026 NicksAIWorld", review notes, no sign-in,
+  automatic release, build 1.0.0 (2) attached, price free, 147 countries (no EU, no China
+  mainland, like his other apps), content rights "yes, has the rights", age rating answers
+  (all none or no, except Health or Wellness Topics: yes, because of the Macros targets;
+  result 9+), App Privacy PUBLISHED (Device ID: Analytics and App Functionality; Crash
+  Data: App Functionality; not linked, no tracking). The public privacy and support page
+  is live at https://sites.google.com/view/cook-like-a-carcione and is both the Support
+  URL and the Privacy Policy URL. Store screenshots (six iPhone 6.9", six iPad 13", made
+  in a browser from the web export) are in `store/screenshots/`. Build 1.0.0 (2) is in
+  the TestFlight group "Founding Family" (approved for it at once).
+- 2026-12-09 7:50 PM Pacific: version 1.0 with build 1.0.0 (2) SUBMITTED for App Review
+  on the owner's word ("you can imput it for me and submit i gicve approval"); App Store
+  Connect shows "Waiting for Review"; automatic release once approved. Screenshots on
+  the page: iPhone medium display (1206x2622 copies made on his PC), iPhone large display
+  (the 1320x2868 files) and iPad 13" (2064x2752), six each. Review contact saved. If
+  Apple rejects or asks for information: read the message in App Review, tell the owner.
+- 2026-12-10: version 1.0 (build 2) is RELEASED: live on the App Store at
+  https://apps.apple.com/us/app/cook-like-a-carcione/id6844821768 (the owner reported it;
+  public page read 11:45 AM Pacific: free, 9+, Food & Drink, iPhone and iPad, "Data Not
+  Linked to You", six screenshots, privacy page link works). Over-the-air updates now
+  reach real users: publish only on the owner's word that names the publish.
+- 2026-12-10: on Recipes the top (title, search, meal and filter chips, "I don't eat")
+  slides away when the list is scrolled down and returns on the first scroll up, at the
+  very top, when the search box has the keyboard, and when the list changes (owner's ask,
+  2026-12-09; ROADMAP 8f). Rule in `src/core/hideOnScroll.ts` (6 tests). TypeScript only.
+  Seen in a browser at phone and iPad sizes, not on a phone. Not in the live app.

@@ -1,11 +1,12 @@
 import { useRouter } from 'expo-router';
-import { useCallback, useMemo, useState } from 'react';
-import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Animated, FlatList, type NativeScrollEvent, type NativeSyntheticEvent, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AVOID, avoidState, FILTERS, isFiltered, matches, MEALS, type BrowseQuery } from '@/core/browse';
 import type { Recipe } from '@/core/types';
 import { BOOK, RECIPES } from '@/data/cookbook';
+import { SCROLL_START, trackScroll } from '@/core/hideOnScroll';
 import { foldRail, visibleMembers, type RailItem } from '@/core/families';
 import { MY_CHAPTER } from '@/core/myRecipes';
 import { FAMILIES, FAMILY_OF, useBook } from '@/state/book';
@@ -58,6 +59,39 @@ export default function Browse() {
     setFilters(new Set());
   };
 
+  // The top (title, search, filters) slides away on the way down a list and returns on
+  // the way up, so more recipes show (owner, 2026-12-09). The rule is in core/hideOnScroll.
+  const [headerH, setHeaderH] = useState(0);
+  const [searching, setSearching] = useState(false);
+  const track = useRef(SCROLL_START);
+  const [slide] = useState(() => new Animated.Value(0));
+  const showTop = useCallback(
+    (shown: boolean) => {
+      Animated.timing(slide, { toValue: shown ? 0 : 1, duration: 180, useNativeDriver: true }).start();
+    },
+    [slide],
+  );
+  const onScroll = useCallback(
+    (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+      const before = track.current;
+      const next = trackScroll(before, e.nativeEvent.contentOffset.y, headerH, searching);
+      track.current = next;
+      if (next.shown !== before.shown) showTop(next.shown);
+    },
+    [headerH, searching, showTop],
+  );
+  // A different list (results or chapters) starts at its top, so the top shows again.
+  useEffect(() => {
+    track.current = SCROLL_START;
+    showTop(true);
+  }, [filtered, showTop]);
+  useEffect(() => {
+    if (searching) {
+      track.current = { ...track.current, shown: true };
+      showTop(true);
+    }
+  }, [searching, showTop]);
+
   const side = Math.max(16, insets.left, insets.right);
   const cols = width >= 1000 ? 3 : width >= 640 ? 2 : 1;
   const gap = 14;
@@ -65,7 +99,9 @@ export default function Browse() {
   const railW = Math.min(280, width * 0.72);
 
   const header = (
-    <View style={{ paddingTop: insets.top + 12, paddingBottom: 10, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.rule }}>
+    <Animated.View
+      onLayout={(e) => setHeaderH(e.nativeEvent.layout.height)}
+      style={[s.header, { paddingTop: insets.top + 12, transform: [{ translateY: slide.interpolate({ inputRange: [0, 1], outputRange: [0, -Math.max(0, headerH - insets.top)] }) }] }]}>
       <View style={[s.top, { marginHorizontal: side }]}>
         <View style={s.kickerRow}>
           <Text style={[s.kicker, { flex: 1 }]}>
@@ -90,6 +126,8 @@ export default function Browse() {
           autoCorrect={false}
           clearButtonMode="while-editing"
           accessibilityLabel="Search recipes or ingredients"
+          onFocus={() => setSearching(true)}
+          onBlur={() => setSearching(false)}
         />
       </View>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={[s.row, { paddingHorizontal: side }]}>
@@ -118,7 +156,7 @@ export default function Browse() {
           </Pressable>
         </View>
       ) : null}
-    </View>
+    </Animated.View>
   );
 
   type Chapter = (typeof BY_CHAPTER)[number];
@@ -162,7 +200,6 @@ export default function Browse() {
   // when the list underneath changes from chapters to results.
   return (
     <View style={s.page}>
-      {header}
       {filtered ? (
         <FlatList
           key={`hits-${cols}`}
@@ -171,7 +208,10 @@ export default function Browse() {
           numColumns={cols}
           columnWrapperStyle={cols > 1 ? { gap, paddingHorizontal: side } : undefined}
           ListEmptyComponent={<Text style={[s.empty, { marginHorizontal: side }]}>No recipes match. Try fewer filters or a different word.</Text>}
-          contentContainerStyle={{ paddingBottom: 32 }}
+          contentContainerStyle={{ paddingTop: headerH, paddingBottom: 32 }}
+          scrollIndicatorInsets={{ top: headerH - insets.top }}
+          onScroll={onScroll}
+          scrollEventThrottle={16}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
           initialNumToRender={6}
@@ -182,7 +222,10 @@ export default function Browse() {
           key="chapters"
           data={byChapter}
           keyExtractor={(c) => c.name}
-          contentContainerStyle={{ paddingBottom: 32 }}
+          contentContainerStyle={{ paddingTop: headerH, paddingBottom: 32 }}
+          scrollIndicatorInsets={{ top: headerH - insets.top }}
+          onScroll={onScroll}
+          scrollEventThrottle={16}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
           initialNumToRender={3}
@@ -214,12 +257,16 @@ export default function Browse() {
           }
         />
       )}
+      {header}
+      <View pointerEvents="none" style={[s.statusBar, { height: insets.top }]} />
     </View>
   );
 }
 
 const s = StyleSheet.create({
   page: { flex: 1, backgroundColor: C.paper },
+  header: { position: 'absolute', top: 0, left: 0, right: 0, backgroundColor: C.paper, paddingBottom: 10, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.rule },
+  statusBar: { position: 'absolute', top: 0, left: 0, right: 0, backgroundColor: C.paper },
   top: { borderBottomWidth: 2, borderBottomColor: C.accent, paddingBottom: 12 },
   kickerRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   kicker: { fontFamily: F.mono, fontSize: 12, letterSpacing: 1.2, textTransform: 'uppercase', color: C.accent },
