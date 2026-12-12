@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2026-12-11: `docs/RELEASE_SCHEDULE.md` added: the dated release schedule the owner approved by decision card ("Approve all rows, start the desk"), and how the daily release desk keeps it. Docs only, no build.
 - 2026-12-07: project created (Expo SDK 58). Content from the Cooking project's handoff
   (Edition 2 · Dec 6, 2026: 355 recipes, 25 chapters, 355 example photos) added under
   `content/`, with a content check. First prototype: browse, recipe page, cook mode,
