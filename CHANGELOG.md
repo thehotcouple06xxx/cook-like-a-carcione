@@ -129,3 +129,8 @@
   group f721d546-5ac4-4e58-8870-817db8f2efe4, channel production, runtime 1.0.0, iOS.
   No build. Not yet confirmed on his phone. The Expo project is linked to this GitHub
   repository since 2026-12-10 (nothing run through it yet).
+- 2026-12-11: release flow for all the owner's apps (his words, project chat): when a
+  release is ready he gets one yes or no with what goes in; his yes covers merge, build,
+  TestFlight and submit for exactly that list; anything new needs a new ask. Planned by
+  the release desk (PROPOSED here until it is in ROADMAP): 1.1 on 19 January 2027.
+  `docs/OTA_UPDATES.md` now says what may go over the air to the live app.
