@@ -23,7 +23,7 @@ this SDK).
   pasting (`src/app/my.tsx`, rules in `src/core/myRecipes.ts`). They live in the saved
   entry (`mine`), never in `content/`, and are turned into the cookbook's recipe shape by
   `toRecipe`; screens read the combined list through `useBook()` in `src/state/book.ts`.
-  Browser only. Import from a link, a video or a photo is PROPOSED, not built.
+  Browser only. Import from a video or a photo is PROPOSED, not built.
 - Recipe families (D-012): several versions of one dish show as one stacked card on
   Recipes, a version list (`src/app/family/[name].tsx`) and chips on the recipe page;
   rules in `src/core/families.ts`. `src/data/families.ts` is a TEMPORARY id list until
@@ -62,6 +62,13 @@ this SDK).
   `main` is 452d0b5 (pull request 4; second update f721d546: the top moves away from the
   first point of a scroll). Before that `main` was 8e8afe2 (pull request 3). The first update is out (2026-12-10, group
   6511b080: the top of Recipes slides away while scrolling, `src/core/hideOnScroll.ts`).
+- 2026-12-28, for version 1.1 (pull request 7, NOT merged when written; build planned
+  19 January 2027, `docs/RELEASE_1.1.md`): import from a website link (D-017,
+  `src/core/importLink.ts`, the fetch is in `src/app/my.tsx`; the app now contacts a
+  website the cook names) and the iPad, VoiceOver and large-text pass (`src/ui/a11y.ts`,
+  `CAP` in `src/ui/theme.ts`). Jest and browser only. `version` is 1.1.0, so once this is
+  on `main` an over-the-air update from `main` no longer reaches the live 1.0 (runtime
+  1.0.0): a fix for 1.0 must be published from a branch cut at 452d0b5.
 - `src/data/youAsked.ts` holds only real requests that were built; it is empty.
 - Purchases, accounts and servers: none. See D-004.
 

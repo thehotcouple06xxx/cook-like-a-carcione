@@ -69,6 +69,16 @@ recipes,cookbook,smoker,griddle,bbq,meal prep,shopping list,air fryer,dinner,mac
 
 Welcome to Cook Like a Carcione. Tell us what you want next with "Suggest an idea".
 
+## What's New (version 1.1, PROPOSED; not entered in App Store Connect)
+
+You asked for an easier way to add your own recipes.
+• Found a recipe on a website? Paste the link under "+ My recipe" and the app reads it into your cookbook for you to check and save. Some websites do not allow this.
+• iPad: bigger text for cooking at arm's length, and tidier layouts held any way up.
+• Works better with VoiceOver and with larger text sizes.
+
+Description, version 1.1 (PROPOSED): under MAKE IT YOURS add the line
+"• Add your own recipes: type them, paste them, or paste a website link."
+
 ## Screenshots
 
 `store/screenshots/iphone-6.9/` (1320x2868) and `store/screenshots/ipad-13/` (2064x2752),
