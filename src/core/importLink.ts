@@ -11,6 +11,31 @@ export const MAX_PAGE_CHARS = 3_000_000;
 /** How long the screen waits for a website before giving up. */
 export const LINK_TIMEOUT_MS = 15_000;
 
+/*
+ * A page is written by a stranger. These limits keep a broken or hostile page from
+ * freezing the phone or filling its storage: every piece of work below is done at most
+ * once per character of the page, and what is kept from one recipe has a ceiling.
+ */
+/** How many data blocks of one page are read. */
+export const MAX_BLOCKS = 50;
+/** A data block longer than this is skipped. */
+export const MAX_BLOCK_CHARS = 500_000;
+/** A <script ...> opening tag longer than this is not a data block. */
+const MAX_TAG_CHARS = 1_000;
+/** How much of one piece of text (a name, one ingredient, one step) is read. */
+export const MAX_FIELD_CHARS = 5_000;
+/** How much is read when a page gives all its steps as one text. */
+export const MAX_STEPS_TEXT_CHARS = 20_000;
+/** Most lines kept as ingredients, and as steps. */
+export const MAX_LINES = 200;
+/** Most characters kept as ingredients, and as steps. With the notes, one recipe stays under about 45,000 characters. */
+export const MAX_INGREDIENT_CHARS = 15_000;
+export const MAX_STEP_CHARS = 25_000;
+/** How deep a text may sit inside lists and objects. */
+const MAX_TEXT_DEPTH = 8;
+/** A time longer than this is not a time. */
+const MAX_DURATION_CHARS = 40;
+
 /* ---------- The address ---------- */
 
 /**
@@ -21,10 +46,13 @@ export const LINK_TIMEOUT_MS = 15_000;
 export function cleanAddress(input: string): string | null {
   const text = input.trim();
   if (!text) return null;
-  const inside = text.match(/https?:\/\/[^\s<>"']+/i);
+  // An apostrophe can be part of an address ("/moms-pie's-crust"), so it does not end the link.
+  const inside = text.match(/https?:\/\/[^\s<>"]+/i);
   let a = inside ? inside[0] : text;
-  // Shared links are often pasted inside brackets or with the sentence's full stop.
-  a = a.replace(/^[<(["']+/, '').replace(/[>)\]"'.,;!]+$/, '');
+  // Shared links are often pasted inside brackets or with the sentence's full stop. An
+  // apostrophe at the end is cut only when the link was put inside a pair of them.
+  const quoted = inside ? text[(inside.index ?? 0) - 1] === "'" : /^[<(["]*'/.test(a);
+  a = a.replace(/^[<(["']+/, '').replace(quoted ? /[>)\]"'.,;!]+$/ : /[>)\]".,;!]+$/, '');
   if (/\s/.test(a)) return null;
   if (/^[a-z][a-z0-9+.-]*:/i.test(a) && !/^https?:\/\//i.test(a)) {
     // "example.com:8080/page" has a colon but no scheme; "mailto:x" and "file:/x" are not web pages.
@@ -34,6 +62,10 @@ export function cleanAddress(input: string): string | null {
   const host = a.split(/[/?#]/)[0];
   if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+(:\d+)?$/i.test(host)) return null;
   if (host.startsWith('-') || /\.\.|-\.|\.-/.test(host)) return null;
+  // A website has a name. Bare numbers ("192.168.1.1", "0x7f.1") and "localhost" are devices, not websites.
+  const labels = host.replace(/:\d+$/, '').toLowerCase().split('.');
+  const last = labels[labels.length - 1];
+  if (!/^[a-z][a-z0-9-]+$/.test(last) || last === 'localhost') return null;
   return 'https://' + a;
 }
 
@@ -80,20 +112,69 @@ export function decodeEntities(text: string): string {
   });
 }
 
+const BREAK_OPEN = new Set(['br']);
+const BREAK_CLOSE = new Set(['br', 'p', 'li', 'div', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'tr']);
+const INLINE = new Set(['b', 'strong', 'i', 'em', 'u', 'a', 'span', 'sup', 'sub', 'small', 'mark']);
+const HIDDEN = new Set(['script', 'style']);
+
+/**
+ * Tags out of a text, reading it once from left to right (no pattern here can be made to
+ * re-read the text, whatever a page puts in it). A paragraph, list item or line break
+ * becomes a new line; bold, links and the like leave no gap; a script or style goes with
+ * what is inside it. A tag or comment that never ends is cut off with the rest of the text.
+ */
+function stripTags(s: string): string {
+  const out: string[] = [];
+  const tag = /<(\s*)(\/?)([a-z][a-z0-9]*)/iy;
+  const shut: Record<string, RegExp> = { script: /<\/script\s*>/gi, style: /<\/style\s*>/gi };
+  const neverShut: Record<string, boolean> = {};
+  let i = 0;
+  while (i < s.length) {
+    const lt = s.indexOf('<', i);
+    if (lt < 0) break;
+    out.push(s.slice(i, lt));
+    if (s.startsWith('<!--', lt)) {
+      const end = s.indexOf('-->', lt + 4);
+      if (end < 0) return out.join('');
+      out.push(' ');
+      i = end + 3;
+      continue;
+    }
+    tag.lastIndex = lt;
+    const m = tag.exec(s);
+    const name = m ? m[3].toLowerCase() : '';
+    const closing = !!m && m[2] === '/';
+    const isBreak = closing ? BREAK_CLOSE.has(name) : BREAK_OPEN.has(name);
+    // "2 < 3" and "a < b" are not tags; only a line break may have a space after the "<".
+    if (!m || (m[1] && !isBreak)) {
+      out.push('<');
+      i = lt + 1;
+      continue;
+    }
+    const gt = s.indexOf('>', lt);
+    if (gt < 0) return out.join('');
+    i = gt + 1;
+    if (!closing && HIDDEN.has(name) && !neverShut[name]) {
+      const re = shut[name];
+      re.lastIndex = i;
+      const end = re.exec(s);
+      if (end) i = end.index + end[0].length;
+      else neverShut[name] = true;
+      out.push(' ');
+    } else out.push(isBreak ? '\n' : INLINE.has(name) ? '' : ' ');
+  }
+  if (i < s.length) out.push(s.slice(i));
+  return out.join('');
+}
+
 /**
  * Plain text from a piece of page data: tags out (a paragraph, list item or line break
  * becomes a new line), entities read (twice, because pages often encode them twice).
+ * Only the first `max` characters are read.
  */
-export function plainText(raw: string): string {
-  return decodeEntities(
-    decodeEntities(raw)
-      .replace(/<(script|style)\b[\s\S]*?<\/\1\s*>/gi, ' ')
-      .replace(/<\s*(?:br|\/p|\/li|\/div|\/h[1-6]|\/tr)\b[^>]*>/gi, '\n')
-      // Bold, links and the like sit inside a sentence: taking them out must not leave a gap.
-      .replace(/<\/?(?:b|strong|i|em|u|a|span|sup|sub|small|mark)\b[^>]*>/gi, '')
-      .replace(/<\/?[a-z][^>]*>/gi, ' ')
-      .replace(/<!--[\s\S]*?-->/g, ' '),
-  )
+export function plainText(raw: string, max: number = MAX_FIELD_CHARS): string {
+  const cut = raw.length > max ? raw.slice(0, max) : raw;
+  return decodeEntities(stripTags(decodeEntities(cut)))
     .replace(/[\u00a0\u2009\u202f]/g, ' ')
     .replace(/[\u00ad\u200b-\u200d\ufeff]/g, '')
     .split(/\r?\n/)
@@ -106,15 +187,18 @@ const oneLine = (raw: string) => plainText(raw).replace(/\n/g, ' ');
 
 /* ---------- Durations ---------- */
 
-/** "PT1H30M" -> 90, "P1DT2H" -> 1560, "PT45M" -> 45; also "1 hr 10 min" or a bare number of minutes. 0 when unreadable. */
+/** "PT1H30M" -> 90, "P1DT2H" -> 1560, "PT45M" -> 45, "P0Y0M0DT1H5M0S" -> 65; also "1 hr 10 min" or a bare number of minutes. 0 when unreadable. */
 export function isoMinutes(value: unknown): number {
   if (typeof value === 'number') return Number.isFinite(value) && value > 0 ? Math.round(value) : 0;
   if (typeof value !== 'string') return 0;
+  if (value.length > MAX_DURATION_CHARS * 4) return 0;
   const text = value.trim();
-  const iso = text.match(/^P(?:(\d+(?:[.,]\d+)?)W)?(?:(\d+(?:[.,]\d+)?)D)?(?:T(?:(\d+(?:[.,]\d+)?)H)?(?:(\d+(?:[.,]\d+)?)M)?(?:(\d+(?:[.,]\d+)?)S)?)?$/i);
+  if (text.length > MAX_DURATION_CHARS) return 0;
+  // Years and months may stand before the T ("P0Y0M0DT1H5M0S"); a month counts as 30 days.
+  const iso = text.match(/^P(?:(\d+(?:[.,]\d+)?)Y)?(?:(\d+(?:[.,]\d+)?)M)?(?:(\d+(?:[.,]\d+)?)W)?(?:(\d+(?:[.,]\d+)?)D)?(?:T(?:(\d+(?:[.,]\d+)?)H)?(?:(\d+(?:[.,]\d+)?)M)?(?:(\d+(?:[.,]\d+)?)S)?)?$/i);
   if (iso && /\d/.test(text)) {
     const n = (s: string | undefined) => (s ? parseFloat(s.replace(',', '.')) : 0);
-    const min = n(iso[1]) * 10080 + n(iso[2]) * 1440 + n(iso[3]) * 60 + n(iso[4]) + n(iso[5]) / 60;
+    const min = n(iso[1]) * 525600 + n(iso[2]) * 43200 + n(iso[3]) * 10080 + n(iso[4]) * 1440 + n(iso[5]) * 60 + n(iso[6]) + n(iso[7]) / 60;
     // Under a minute still counts as one; nothing at all ("PT0M") is not a time.
     return min > 0 ? Math.max(1, Math.round(min)) : 0;
   }
@@ -134,17 +218,68 @@ function hasType(node: Node, name: string): boolean {
   return list(node['@type']).some((t) => typeof t === 'string' && t.replace(/^https?:\/\/schema\.org\//i, '').toLowerCase() === name.toLowerCase());
 }
 
-/** The JSON blocks a page carries about itself. A block that is not valid JSON is skipped. */
+const LD_JSON = /\btype\s*=\s*["']?\s*application\/ld\+json/i;
+
+/** A block's text without the comment or CDATA wrapping some pages put around it. */
+function unwrap(raw: string): string {
+  let body = raw.trim().replace(/^(?:<!--|\/\/\s{0,20}<!\[CDATA\[|<!\[CDATA\[)/, '');
+  if (body.endsWith('-->')) body = body.slice(0, -3);
+  else if (body.endsWith(']]>')) {
+    body = body.slice(0, -3).trimEnd();
+    if (body.endsWith('//')) body = body.slice(0, -2);
+  }
+  return body.trim();
+}
+
+/**
+ * The JSON blocks a page carries about itself. A block that is not valid JSON is skipped.
+ * The page is walked once from top to bottom: the next ">" and the next "</script>" are
+ * each looked for only past the last one found, so thousands of unfinished tags cost no
+ * more than one. At most MAX_BLOCKS blocks are read.
+ */
 export function dataBlocks(html: string): unknown[] {
   const page = html.length > MAX_PAGE_CHARS ? html.slice(0, MAX_PAGE_CHARS) : html;
   const out: unknown[] = [];
-  const re = /<script\b[^>]*\btype\s*=\s*["']?\s*application\/ld\+json[^>]*>([\s\S]*?)<\/script\s*>/gi;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(page))) {
-    const body = m[1]
-      .replace(/^\s*(?:<!--|\/\/\s*<!\[CDATA\[|<!\[CDATA\[)/, '')
-      .replace(/(?:-->|\/\/\s*\]\]>|\]\]>)\s*$/, '')
-      .trim();
+  const open = /<script\b/gi;
+  const shut = /<\/script\s*>/gi;
+  let from = 0;
+  let gt = -1;
+  let shutAt = -1;
+  let shutEnd = -1;
+  let blocks = 0;
+  while (blocks < MAX_BLOCKS) {
+    open.lastIndex = from;
+    const m = open.exec(page);
+    if (!m) break;
+    const at = m.index;
+    if (gt < at) {
+      gt = page.indexOf('>', at);
+      // No tag ends after this point, so no block starts either.
+      if (gt < 0) break;
+    }
+    if (gt - at > MAX_TAG_CHARS) {
+      // Too long to be a data block's tag, and so is every "<script" before the last stretch of it.
+      from = Math.max(at + m[0].length, gt - MAX_TAG_CHARS);
+      continue;
+    }
+    if (!LD_JSON.test(page.slice(at, gt + 1))) {
+      // Nothing up to this ">" names the data type, so no "<script" inside the tag does either.
+      from = gt + 1;
+      continue;
+    }
+    const start = gt + 1;
+    if (shutAt < start) {
+      shut.lastIndex = start;
+      const end = shut.exec(page);
+      // Nothing closes after this point: this block and any later one never ends.
+      if (!end) break;
+      shutAt = end.index;
+      shutEnd = end.index + end[0].length;
+    }
+    blocks += 1;
+    from = shutEnd;
+    if (shutAt - start > MAX_BLOCK_CHARS) continue;
+    const body = unwrap(page.slice(start, shutAt));
     if (!body) continue;
     try {
       out.push(JSON.parse(body));
@@ -180,22 +315,44 @@ function findRecipes(value: Json, out: Node[], depth: number): void {
 
 /* ---------- Reading one recipe ---------- */
 
-function text(value: Json | undefined): string {
+/**
+ * The text of a value: itself, the first item of a list that has one, or an object's
+ * "@value", name or text. Each value is looked at once, and only MAX_TEXT_DEPTH deep.
+ */
+function text(value: Json | undefined, depth = 0): string {
   if (typeof value === 'string') return value;
   if (typeof value === 'number') return String(value);
-  if (Array.isArray(value)) return text(value.find((v) => text(v)) ?? '');
-  if (isNode(value)) return text(value['@value'] ?? value.name ?? value.text ?? '');
+  if (depth >= MAX_TEXT_DEPTH || value === undefined || value === null) return '';
+  if (Array.isArray(value)) {
+    for (const v of value) {
+      const t = text(v, depth + 1);
+      if (t) return t;
+    }
+    return '';
+  }
+  if (isNode(value)) return text(value['@value'] ?? value.name ?? value.text, depth + 1);
   return '';
+}
+
+/** True while another line fits under the line and character limits; `kept` counts the characters so far. */
+function fits(out: string[], kept: { chars: number }, line: string, maxChars: number): boolean {
+  if (out.length >= MAX_LINES || kept.chars + line.length + 1 > maxChars) return false;
+  kept.chars += line.length + 1;
+  return true;
 }
 
 const BULLET = /^(?:[•·●▪■□▢☐☑✓✔*–—-]|\[[ xX]?\])\s+/;
 
 function ingredientLines(node: Node): string[] {
   const out: string[] = [];
+  const kept = { chars: 0 };
   for (const item of list(node.recipeIngredient ?? node.ingredients)) {
     for (const l of plainText(text(item)).split('\n')) {
       const clean = l.replace(BULLET, '').trim();
-      if (clean) out.push(tidyAmount(clean));
+      if (!clean) continue;
+      const line = tidyAmount(clean);
+      if (!fits(out, kept, line, MAX_INGREDIENT_CHARS)) return out;
+      out.push(line);
     }
   }
   return out;
@@ -204,32 +361,44 @@ function ingredientLines(node: Node): string[] {
 /** A step's number typed in front of it ("1. ", "Step 2:") is dropped; cook mode numbers the steps itself. */
 const STEP_NO = /^(?:step\s*\d{1,2}\s*[.:)-]?\s*|\d{1,2}\s*[.)]\s+)/i;
 
+type StepState = { kept: { chars: number }; full: boolean };
+
 /** `part.name` is the name of a part ("For the sauce"); it goes in front of that part's first step only. */
-function stepLines(value: Json | undefined, out: string[], part: { name: string }, depth: number): void {
-  if (depth > 6 || value === undefined || value === null) return;
+function stepLines(value: Json | undefined, out: string[], part: { name: string }, depth: number, state: StepState): void {
+  if (state.full || depth > 6 || value === undefined || value === null) return;
   if (Array.isArray(value)) {
-    for (const v of value) stepLines(v, out, part, depth + 1);
+    for (const v of value) {
+      if (state.full) return;
+      stepLines(v, out, part, depth + 1, state);
+    }
     return;
   }
-  const add = (raw: string) => {
-    for (const l of plainText(raw).split('\n')) {
+  const add = (raw: string, max: number) => {
+    for (const l of plainText(raw, max).split('\n')) {
       const clean = l.replace(STEP_NO, '').trim();
       if (!clean) continue;
-      out.push(part.name ? `${part.name}: ${clean}` : clean);
+      const line = part.name ? `${part.name}: ${clean}` : clean;
+      if (!fits(out, state.kept, line, MAX_STEP_CHARS)) {
+        state.full = true;
+        return;
+      }
+      out.push(line);
       part.name = '';
     }
   };
-  if (typeof value === 'string') return add(value);
+  // All the steps as one text is one long piece; a single step is a short one.
+  if (typeof value === 'string') return add(value, depth === 0 ? MAX_STEPS_TEXT_CHARS : MAX_FIELD_CHARS);
   if (!isNode(value)) return;
+  const own = text(value.text);
   const inner = value.itemListElement ?? value.steps;
-  if (inner !== undefined && inner !== null && (hasType(value, 'HowToSection') || hasType(value, 'ItemList') || !text(value.text))) {
+  if (inner !== undefined && inner !== null && (hasType(value, 'HowToSection') || hasType(value, 'ItemList') || !own)) {
     const before = out.length;
-    const name = hasType(value, 'HowToSection') ? oneLine(text(value.name)).replace(/:$/, '') : '';
-    stepLines(inner, out, name ? { name } : part, depth + 1);
-    if (out.length > before) return;
+    const name = hasType(value, 'HowToSection') ? oneLine(text(value.name)).replace(/:$/, '').slice(0, 80) : '';
+    stepLines(inner, out, name ? { name } : part, depth + 1, state);
+    if (out.length > before || state.full) return;
   }
-  const whole = text(value.text) || text(value.item) || text(value.description) || text(value.name);
-  if (whole) add(whole);
+  const whole = own || text(value.item) || text(value.description) || text(value.name);
+  if (whole) add(whole, MAX_FIELD_CHARS);
 }
 
 const SERVING_WORD = /\b(serv|people|person|portion|plate|guest)/i;
@@ -242,23 +411,26 @@ function readYield(value: Json | undefined): { serves: string; makes: string } {
     if (!t) continue;
     const n = t.match(/\d{1,3}/);
     if (n && parseInt(n[0], 10) > 0 && (/^\d{1,3}$/.test(t) || SERVING_WORD.test(t))) return { serves: String(parseInt(n[0], 10)), makes: '' };
-    if (!makes) makes = t;
+    // "0" and "0 servings" say nothing. The note already starts with "Makes:", so the page's own "Makes" is dropped.
+    if (/^0+$/.test(t) || (n && parseInt(n[0], 10) === 0 && SERVING_WORD.test(t))) continue;
+    if (!makes) makes = t.replace(/^makes\b\s*:?\s*/i, '').slice(0, 200).trim();
   }
   return { serves: '', makes };
 }
 
+/** Sweet words come last: "Sweet Potato Sides" is a side and a "pot pie" is dinner. */
 const MEALS: [RegExp, string][] = [
   [/breakfast|brunch/i, 'breakfast'],
-  [/dessert|sweet|cake|cookie|pie\b/i, 'dessert'],
   [/side\b|sides\b/i, 'side'],
   [/snack|appetizer|appetiser|starter/i, 'snack'],
   [/lunch/i, 'lunch'],
-  [/dinner|supper|main|entr[ée]e/i, 'dinner'],
+  [/dinner|supper|main|entr[ée]e|pot[\s-]?pies?\b/i, 'dinner'],
+  [/dessert|sweet|cake|cookie|pie\b/i, 'dessert'],
 ];
 
 function readMeal(node: Node): string {
   for (const item of list(node.recipeCategory)) {
-    const t = text(item);
+    const t = text(item).slice(0, 200);
     for (const [re, meal] of MEALS) if (re.test(t)) return meal;
   }
   return '';
@@ -281,7 +453,7 @@ export function readRecipePage(html: string, address: string): LinkResult {
   for (const node of found) {
     const ing = ingredientLines(node);
     const steps: string[] = [];
-    stepLines(node.recipeInstructions, steps, { name: '' }, 0);
+    stepLines(node.recipeInstructions, steps, { name: '' }, 0, { kept: { chars: 0 }, full: false });
     if (ing.length) {
       best = { node, ing, steps };
       break;
@@ -334,4 +506,17 @@ export function statusProblem(status: number): LinkProblem | null {
   if (status === 404 || status === 410) return 'missing';
   if (status === 408 || status === 504) return 'slow';
   return 'refused';
+}
+
+/**
+ * What a website's answer says about itself before any of it is read: a picture, a PDF or
+ * a download is not a recipe page, and a page that says it is larger than the app reads
+ * is not fetched. Null when the page may be read (also when the website says nothing).
+ */
+export function pageProblem(contentType: string | null | undefined, contentLength: string | null | undefined): LinkProblem | null {
+  const type = (contentType ?? '').slice(0, 200).trim().toLowerCase();
+  if (type && !/^(?:text\/|application\/(?:xhtml\+xml|xml)\b)/.test(type)) return 'none';
+  const length = (contentLength ?? '').slice(0, 30).trim();
+  if (/^\d+$/.test(length) && (length.length > 9 || parseInt(length, 10) > MAX_PAGE_CHARS)) return 'none';
+  return null;
 }

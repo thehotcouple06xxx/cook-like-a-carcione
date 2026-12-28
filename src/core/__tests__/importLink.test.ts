@@ -1,4 +1,7 @@
-import { cleanAddress, dataBlocks, decodeEntities, isoMinutes, LINK_SAYS, MAX_PAGE_CHARS, plainText, readRecipePage, siteName, statusProblem, type Imported } from '../importLink';
+import {
+  cleanAddress, dataBlocks, decodeEntities, isoMinutes, LINK_SAYS, MAX_BLOCKS, MAX_BLOCK_CHARS, MAX_FIELD_CHARS, MAX_INGREDIENT_CHARS, MAX_LINES, MAX_PAGE_CHARS,
+  MAX_STEP_CHARS, pageProblem, plainText, readRecipePage, siteName, statusProblem, type Imported,
+} from '../importLink';
 import { problems, toRecipe } from '../myRecipes';
 
 /** A page with the given JSON blocks, the way a recipe site carries them. All fixtures are made up. */
@@ -308,5 +311,239 @@ describe('what the screen says', () => {
     expect(LINK_SAYS.none).toMatch(/did not share its recipe/);
     expect(LINK_SAYS.none).toMatch(/paste box/);
     for (const say of Object.values(LINK_SAYS)) expect(say).not.toMatch(/traeger|blackstone|CORS|HTTP|JSON|server|error/i);
+  });
+});
+
+/** Runs `fn` and fails when it took longer than `ms`: a hostile page must never freeze the phone. */
+function fast<T>(fn: () => T, ms = 500): T {
+  const started = performance.now();
+  const got = fn();
+  const took = performance.now() - started;
+  // Shown with `npx jest --verbose=false` when TIMINGS=1 is set.
+  if (process.env.TIMINGS) console.log(`${expect.getState().currentTestName}: ${took.toFixed(1)} ms`);
+  expect(took).toBeLessThan(ms);
+  return got;
+}
+
+describe('review fixes: the address', () => {
+  it('says no to bare numbers and localhost', () => {
+    for (const bad of ['192.168.1.1', 'http://192.168.1.1/recipe', 'https://127.0.0.1:8080/', '10.0.0.1/admin', '127.1', '0x7f.0.0.1', '2130706433.1', 'localhost', 'localhost:8080', 'http://localhost/x', 'my.localhost', 'example.c'])
+      expect(cleanAddress(bad)).toBeNull();
+    // A name with numbers in it is still a website.
+    expect(cleanAddress('123.example.com/a')).toBe('https://123.example.com/a');
+    expect(cleanAddress('www.101cookbooks.co.uk')).toBe('https://www.101cookbooks.co.uk');
+  });
+  it('keeps an apostrophe that is part of the address and cuts one that wraps it', () => {
+    expect(cleanAddress("https://example.com/moms-pie's-crust")).toBe("https://example.com/moms-pie's-crust");
+    expect(cleanAddress("Look: https://example.com/mom's/pie.")).toBe("https://example.com/mom's/pie");
+    expect(cleanAddress("'https://example.com/soup'")).toBe('https://example.com/soup');
+    expect(cleanAddress("She said 'https://example.com/soup'.")).toBe('https://example.com/soup');
+    expect(cleanAddress("'example.com/soup'")).toBe('https://example.com/soup');
+    expect(cleanAddress('"https://example.com/soup"')).toBe('https://example.com/soup');
+  });
+});
+
+describe('review fixes: reading', () => {
+  const base = { '@type': 'Recipe', name: 'R', recipeIngredient: ['1 egg'], recipeInstructions: 'Cook.' };
+
+  it('reads a time with years and months before the T', () => {
+    expect(isoMinutes('P0Y0M0DT1H5M0S')).toBe(65);
+    expect(isoMinutes('P0Y0M0DT0H45M')).toBe(45);
+    expect(isoMinutes('P0Y0M1DT0H0M0S')).toBe(1440);
+    expect(isoMinutes('P1M')).toBe(43200);
+    expect(isoMinutes('PT1M')).toBe(1);
+    expect(isoMinutes('P0Y0M0DT0H0M0S')).toBe(0);
+    expect(read(page({ ...base, totalTime: 'P0Y0M0DT1H5M0S' })).minutes).toBe('65');
+  });
+  it('gives 0 for a time too long to be a time', () => {
+    expect(isoMinutes('PT' + '1'.repeat(60) + 'M')).toBe(0);
+    expect(isoMinutes('1'.repeat(41))).toBe(0);
+    expect(isoMinutes('   PT1H30M   ')).toBe(90);
+  });
+  it('does not say "Makes" twice, and adds nothing for a yield of 0 or nothing', () => {
+    expect(read(page({ ...base, recipeYield: 'Makes 24 cookies' })).notes).toBe(`Makes: 24 cookies\nFrom: ${ADDRESS}`);
+    expect(read(page({ ...base, recipeYield: 'makes: 2 loaves' })).notes).toBe(`Makes: 2 loaves\nFrom: ${ADDRESS}`);
+    expect(read(page({ ...base, recipeYield: '24 cookies' })).notes).toBe(`Makes: 24 cookies\nFrom: ${ADDRESS}`);
+    for (const nothing of ['0', 0, '', '   ', '00', '0 servings', 'Makes', ['0', '']]) {
+      const r = read(page({ ...base, recipeYield: nothing }));
+      expect(r.notes).toBe(`From: ${ADDRESS}`);
+      expect(r.serves).toBe('');
+    }
+    expect(read(page({ ...base, recipeYield: ['0', '6 servings'] })).serves).toBe('6');
+    expect(read(page({ ...base, recipeYield: 'x'.repeat(900) })).notes.length).toBeLessThan(300);
+  });
+  it('tests side and dinner words before sweet words', () => {
+    const meal = (c: unknown) => read(page({ ...base, recipeCategory: c })).meal;
+    expect(meal('Sweet Potato Sides')).toBe('side');
+    expect(meal('Chicken pot pie')).toBe('dinner');
+    expect(meal('Pot Pies')).toBe('dinner');
+    expect(meal('Sweet and Sour Dinner')).toBe('dinner');
+    expect(meal('Pie')).toBe('dessert');
+    expect(meal('Sweets')).toBe('dessert');
+    expect(meal('Cakes & Cookies')).toBe('dessert');
+    expect(meal(['Weeknight', 'Main Course'])).toBe('dinner');
+    expect(meal('Lunch')).toBe('lunch');
+    expect(meal('Appetizers')).toBe('snack');
+  });
+  it('still strips tags the way it did', () => {
+    expect(plainText('a<b>b</b>c <em>d</em>')).toBe('abc d');
+    expect(plainText('one<br>two<br/>three< br >four</p>five<li>six</li>seven')).toBe('one\ntwo\nthree\nfour\nfive six\nseven');
+    expect(plainText('x<script>alert(1)</script>y<STYLE type="a">p{}</style >z')).toBe('x y z');
+    expect(plainText('x<!-- hidden <b> -->y')).toBe('x y');
+    expect(plainText('2 < 3 and a < b > c, heat to <350')).toBe('2 < 3 and a < b > c, heat to <350');
+    expect(plainText('&lt;b&gt;bold&lt;/b&gt; &amp;amp; more')).toBe('bold & more');
+    expect(plainText('<div><h2>Title</h2><table><tr><td>a</td></tr></table></div>')).toBe('Title\na');
+    expect(plainText('<body>x</body>')).toBe('x');
+  });
+  it('cuts off a tag, a comment or a script that never ends', () => {
+    expect(plainText('2 cups flour <a href="x')).toBe('2 cups flour');
+    expect(plainText('salt <!-- never')).toBe('salt');
+    expect(plainText('a<script>b')).toBe('a b');
+  });
+  it('reads only the start of a very long text', () => {
+    expect(plainText('ab '.repeat(10_000)).length).toBeLessThanOrEqual(MAX_FIELD_CHARS);
+    expect(plainText('abcdef', 3)).toBe('abc');
+    expect(read(page({ ...base, name: 'T'.repeat(9000) })).title.length).toBe(120);
+  });
+  it('still reads blocks wrapped the usual ways', () => {
+    expect(dataBlocks('<script type="application/ld+json"><!--\n{"a":1}\n--></script>')).toEqual([{ a: 1 }]);
+    expect(dataBlocks('<SCRIPT TYPE=application/ld+json>//<![CDATA[\n{"a":2}\n//]]></SCRIPT >')).toEqual([{ a: 2 }]);
+    expect(dataBlocks("<script id='x' type = 'application/ld+json; charset=utf-8'><![CDATA[{\"a\":3}]]></script>")).toEqual([{ a: 3 }]);
+    expect(dataBlocks('<script>var s = "<script type=x>";</script><script type="application/ld+json">{"a":4}</script>')).toEqual([{ a: 4 }]);
+    expect(dataBlocks('<script type="text/javascript">{"a":5}</script>')).toEqual([]);
+  });
+  it('reads at most MAX_BLOCKS blocks and skips one that is too long', () => {
+    const many = Array.from({ length: MAX_BLOCKS + 20 }, (_, i) => `<script type="application/ld+json">{"n":${i}}</script>`).join('');
+    expect(dataBlocks(many)).toHaveLength(MAX_BLOCKS);
+    const long = `<script type="application/ld+json">{"x":"${'y'.repeat(MAX_BLOCK_CHARS)}"}</script>`;
+    expect(dataBlocks(long + page(SIMPLE))).toHaveLength(1);
+    expect(read(long + page(SIMPLE)).title).toBe('Skillet Lemon Chicken');
+  });
+  it('keeps at most MAX_LINES ingredients and steps, and a ceiling on their size', () => {
+    const lots = read(page({ ...base, recipeIngredient: Array.from({ length: 1000 }, (_, i) => `${i + 1} eggs`), recipeInstructions: Array.from({ length: 1000 }, (_, i) => ({ '@type': 'HowToStep', text: `Stir ${i + 1} times.` })) }));
+    expect(lots.ingredients.split('\n')).toHaveLength(MAX_LINES);
+    expect(lots.ingredients.split('\n')[MAX_LINES - 1]).toBe(`${MAX_LINES} eggs`);
+    expect(lots.steps.split('\n')).toHaveLength(MAX_LINES);
+    const oneText = read(page({ ...base, recipeInstructions: Array.from({ length: 1000 }, (_, i) => `<p>Stir ${i + 1} times.</p>`).join('') }));
+    expect(oneText.steps.split('\n')).toHaveLength(MAX_LINES);
+    const fat = read(page({ ...base, recipeIngredient: Array.from({ length: 40 }, () => 'egg '.repeat(1200)), recipeInstructions: Array.from({ length: 40 }, () => 'Stir. '.repeat(800)) }));
+    expect(fat.ingredients.length).toBeLessThanOrEqual(MAX_INGREDIENT_CHARS);
+    expect(fat.steps.length).toBeLessThanOrEqual(MAX_STEP_CHARS);
+    expect(fat.ingredients.length).toBeGreaterThan(5000);
+    const all = Object.values(fat).join('');
+    expect(all.length).toBeLessThan(45_000);
+  });
+  it('reads all the steps given as one long text, past the limit for one piece', () => {
+    const steps = Array.from({ length: 60 }, (_, i) => `Step ${i + 1}: ${'stir and wait, '.repeat(8)}done.`).join('\n');
+    expect(steps.length).toBeGreaterThan(MAX_FIELD_CHARS);
+    expect(read(page({ ...base, recipeInstructions: steps })).steps.split('\n')).toHaveLength(60);
+  });
+});
+
+describe('review fixes: what a website says about its answer', () => {
+  it('reads a page that is text, or that does not say what it is', () => {
+    for (const type of [null, undefined, '', 'text/html', 'TEXT/HTML; charset=UTF-8', ' text/html', 'text/plain', 'application/xhtml+xml', 'application/xml'])
+      expect(pageProblem(type, null)).toBeNull();
+  });
+  it('refuses a picture, a PDF, a download or data', () => {
+    for (const type of ['image/jpeg', 'application/pdf', 'application/octet-stream', 'video/mp4', 'application/json', 'application/zip', 'x'.repeat(100_000)])
+      expect(pageProblem(type, null)).toBe('none');
+  });
+  it('refuses a page that says it is larger than the app reads', () => {
+    expect(pageProblem('text/html', '3000000')).toBeNull();
+    expect(pageProblem('text/html', ' 52000 ')).toBeNull();
+    expect(pageProblem('text/html', '3000001')).toBe('none');
+    expect(pageProblem(null, '99999999999999999999')).toBe('none');
+    expect(pageProblem('text/html', 'chunked')).toBeNull();
+    expect(pageProblem('text/html', '')).toBeNull();
+  });
+});
+
+describe('review fixes: a hostile page finishes fast', () => {
+  const none = { ok: false, why: 'none' };
+
+  it('300 KB of "<script " with no ">"', () => {
+    const html = '<script '.repeat(37_500);
+    expect(fast(() => readRecipePage(html, ADDRESS))).toEqual(none);
+  });
+  it('3 MB of "<script " with no ">"', () => {
+    const html = '<script '.repeat(375_000);
+    expect(fast(() => readRecipePage(html, ADDRESS))).toEqual(none);
+  });
+  it('3 MB of "<script " with one ">" at the very end', () => {
+    const html = '<script '.repeat(374_000) + '>';
+    expect(fast(() => readRecipePage(html, ADDRESS))).toEqual(none);
+  });
+  it('3 MB of "<script " with a ">" every 1,000 characters', () => {
+    const html = ('<script '.repeat(124) + '>').repeat(3000);
+    expect(fast(() => readRecipePage(html, ADDRESS))).toEqual(none);
+  });
+  it('"<script type=" followed by megabytes of spaces', () => {
+    const open = '<script type=' + ' '.repeat(2_900_000);
+    expect(fast(() => readRecipePage(open, ADDRESS))).toEqual(none);
+    expect(fast(() => readRecipePage(open + '"application/ld+json">{"@type":"Recipe"}</script>', ADDRESS))).toEqual(none);
+    expect(fast(() => readRecipePage(('<script type=' + ' '.repeat(3000)).repeat(900), ADDRESS))).toEqual(none);
+  });
+  it('30,000 unclosed ld+json openers', () => {
+    const html = '<script type="application/ld+json">'.repeat(30_000);
+    expect(fast(() => readRecipePage(html, ADDRESS))).toEqual(none);
+    // The same with one closing tag at the very end: one block, not valid, skipped.
+    expect(fast(() => readRecipePage(html + '</script>', ADDRESS))).toEqual(none);
+  });
+  it('30,000 closed blocks that are not valid, and 3 MB of "</script" and spaces', () => {
+    const html = '<script type="application/ld+json">{"a":</script>'.repeat(30_000);
+    expect(fast(() => dataBlocks(html))).toEqual([]);
+    const shut = '<script type="application/ld+json">' + ('</script' + ' '.repeat(50)).repeat(50_000);
+    expect(fast(() => readRecipePage(shut, ADDRESS))).toEqual(none);
+  });
+  it.each(['<script ', '<style', '<a ', '<script>', '<style>x', '<!--', '<', '&', '&amp', '</script', '< br'])('one ingredient of 40,000 %s', (piece) => {
+    // As a real page writes it: "</" inside a data block is written "<\/".
+    const html = page(JSON.stringify({ '@type': 'Recipe', name: 'H', recipeIngredient: [piece.repeat(40_000), '1 egg'], recipeInstructions: [piece.repeat(10_000), 'Cook.'] }).replace(/<\//g, '<\\/'));
+    expect(html.length).toBeLessThan(MAX_BLOCK_CHARS);
+    const r = fast(() => read(html));
+    expect(r.ingredients.length).toBeLessThanOrEqual(MAX_FIELD_CHARS + 10);
+    expect(r.ingredients.split('\n').pop()).toBe('1 egg');
+    expect(r.steps.split('\n').pop()).toBe('Cook.');
+  });
+  it('400 ingredients of 400 "<a " each, and the same raw in the page', () => {
+    const html = page({ '@type': 'Recipe', name: 'H', recipeIngredient: Array.from({ length: 400 }, () => '<a '.repeat(400)).concat('1 egg'), recipeInstructions: 'Cook.' });
+    expect(html.length).toBeLessThan(MAX_BLOCK_CHARS);
+    expect(fast(() => read(html)).ingredients).toBe('1 egg');
+    expect(fast(() => read('<a '.repeat(600_000) + html)).ingredients).toBe('1 egg');
+  });
+  it('a name nested 40 lists deep', () => {
+    let name: unknown = 'Deep';
+    for (let i = 0; i < 40; i += 1) name = [name];
+    const html = page({ '@type': 'Recipe', name, headline: 'Shown', recipeIngredient: [name, '1 egg'], recipeInstructions: [{ text: name }, 'Cook.'], recipeYield: name, totalTime: name, recipeCategory: name });
+    const r = fast(() => read(html));
+    expect(r.title).toBe('Shown');
+    expect(r.ingredients).toBe('1 egg');
+    expect(r.steps).toBe('Cook.');
+    // Lists that hold nothing, two at each of 12 levels: each is looked at once.
+    let empty: unknown = '';
+    for (let i = 0; i < 12; i += 1) empty = [empty, empty];
+    expect(fast(() => read(page({ '@type': 'Recipe', name: empty, headline: 'Shown', recipeIngredient: ['1 egg'], recipeInstructions: [{ text: empty, name: 'Cook.' }] }))).steps).toBe('Cook.');
+  });
+  it('a name nested 40 objects deep', () => {
+    let name: unknown = 'Deep';
+    for (let i = 0; i < 40; i += 1) name = { name };
+    const r = fast(() => read(page({ '@type': 'Recipe', name, headline: 'Shown', recipeIngredient: ['1 egg'], recipeInstructions: 'Cook.' })));
+    expect(r.title).toBe('Shown');
+  });
+  it('a total time of 100,000 digits', () => {
+    const html = page({ '@type': 'Recipe', name: 'T', recipeIngredient: ['1 egg'], recipeInstructions: 'Cook.', totalTime: '9'.repeat(100_000), prepTime: 'PT' + '9'.repeat(100_000) + 'M', cookTime: '1 hr ' + '9'.repeat(100_000) + ' min' });
+    expect(fast(() => read(html)).minutes).toBe('');
+    expect(fast(() => isoMinutes(' '.repeat(100_000) + 'PT5M'))).toBe(0);
+  });
+  it('a page nested too deep for JSON, and thousands of recipes', () => {
+    expect(fast(() => readRecipePage(page('['.repeat(200_000)), ADDRESS))).toEqual(none);
+    const many = page(Array.from({ length: 5000 }, () => ({ '@type': 'Recipe', name: 'N', recipeInstructions: 'Cook.' })));
+    expect(fast(() => read(many)).steps).toBe('Cook.');
+  });
+  it('one step of 400 KB of entities and tags', () => {
+    const html = page({ '@type': 'Recipe', name: 'S', recipeIngredient: ['1 egg'], recipeInstructions: [{ '@type': 'HowToSection', name: '&amp;'.repeat(10_000), itemListElement: ['<b>&lt;i&gt;'.repeat(30_000) + 'Cook.'] }] });
+    expect(html.length).toBeLessThan(MAX_BLOCK_CHARS);
+    const r = fast(() => read(html));
+    expect(r.steps.length).toBeLessThanOrEqual(MAX_FIELD_CHARS + 100);
   });
 });

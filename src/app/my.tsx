@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, ActivityIndicator, Alert, Platform, StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { cleanAddress, LINK_SAYS, LINK_TIMEOUT_MS, readRecipePage, siteName, statusProblem, type Imported, type LinkProblem } from '@/core/importLink';
+import { cleanAddress, LINK_SAYS, LINK_TIMEOUT_MS, MAX_PAGE_CHARS, pageProblem, readRecipePage, siteName, statusProblem, type Imported, type LinkProblem } from '@/core/importLink';
 import { EMPTY_MY_RECIPE, newId, problems, tidy, vagueSteps, type MyRecipe } from '@/core/myRecipes';
 import { useSaved } from '@/state/store';
 import { Button, Chip, kit, PageHead, Panel, TextLink } from '@/ui/kit';
@@ -18,9 +18,30 @@ const MEAL_CHOICES: [string, string][] = [
   ['snack', 'Snack'],
   ['dessert', 'Dessert'],
 ];
-const digits = (t: string) => t.replace(/[^0-9]/g, '').slice(0, 3);
+const digits = (t: string, most = 3) => t.replace(/[^0-9]/g, '').slice(0, most);
 
-function Field({ label, hint, value, onChange, lines, placeholder, number, link, onSubmit }: { label: string; hint?: string; value: string; onChange: (v: string) => void; lines?: number; placeholder?: string; number?: boolean; link?: boolean; onSubmit?: () => void }) {
+/**
+ * The start of a page's text, at most `max` characters. Where the answer can be read piece
+ * by piece the reading stops at the limit, so a page without end is never held whole.
+ */
+async function readStart(page: Response, max: number): Promise<string> {
+  const reader = typeof TextDecoder === 'undefined' ? undefined : page.body?.getReader?.();
+  if (!reader) return (await page.text()).slice(0, max);
+  const decoder = new TextDecoder();
+  let out = '';
+  try {
+    while (out.length < max) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      out += decoder.decode(value, { stream: true });
+    }
+  } finally {
+    reader.cancel().catch(() => {});
+  }
+  return out.slice(0, max);
+}
+
+function Field({ label, hint, value, onChange, lines, placeholder, number, mostDigits, link, onSubmit }: { label: string; hint?: string; value: string; onChange: (v: string) => void; lines?: number; placeholder?: string; number?: boolean; mostDigits?: number; link?: boolean; onSubmit?: () => void }) {
   return (
     <View style={[{ gap: 6 }, number ? { flexGrow: 1, flexBasis: 120 } : null]}>
       <Text style={kit.fieldLabel} maxFontSizeMultiplier={CAP.chrome} accessible={false}>
@@ -28,7 +49,7 @@ function Field({ label, hint, value, onChange, lines, placeholder, number, link,
       </Text>
       <TextInput
         value={value}
-        onChangeText={(t) => onChange(number ? digits(t) : t)}
+        onChangeText={(t) => onChange(number ? digits(t, mostDigits) : t)}
         multiline={!!lines}
         keyboardType={number ? 'number-pad' : link ? 'url' : 'default'}
         autoCapitalize={link ? 'none' : undefined}
@@ -75,7 +96,16 @@ export default function MyRecipeScreen() {
   const [linkSaid, setLinkSaid] = useState('');
   // The request in flight, so it can be dropped when the screen closes.
   const request = useRef<AbortController | null>(null);
-  useEffect(() => () => request.current?.abort(), []);
+  // True from the moment a request starts until it has ended, so a second tap cannot start another.
+  const busy = useRef(false);
+  const open = useRef(true);
+  useEffect(() => {
+    open.current = true;
+    return () => {
+      open.current = false;
+      request.current?.abort();
+    };
+  }, []);
   const set = (k: keyof Draft) => (v: string) => setD((old) => ({ ...old, [k]: v }));
 
   const changed = (Object.keys(start) as (keyof Draft)[]).some((k) => d[k] !== start[k]);
@@ -111,7 +141,7 @@ export default function MyRecipeScreen() {
     AccessibilityInfo.announceForAccessibility(LINK_SAYS[why]);
   };
   const getLink = () => {
-    if (getting) return;
+    if (getting || busy.current) return;
     const address = cleanAddress(link);
     if (!address) return linkFailed('address');
     const typed = d.title || d.ingredients || d.steps || d.notes;
@@ -120,6 +150,9 @@ export default function MyRecipeScreen() {
   };
   /** The one place this screen goes online: it asks the website the cook named for that one page. */
   const fetchLink = async (address: string) => {
+    // Two taps, or two answers to "Replace?", still make one request.
+    if (busy.current) return;
+    busy.current = true;
     const stop = new AbortController();
     request.current = stop;
     let slow = false;
@@ -135,20 +168,29 @@ export default function MyRecipeScreen() {
     let got: Imported | null = null;
     try {
       const page = await fetch(address, { signal: stop.signal, credentials: 'omit', headers: { Accept: 'text/html,application/xhtml+xml' } });
-      why = statusProblem(page.status);
+      why = statusProblem(page.status) ?? pageProblem(page.headers?.get('content-type'), page.headers?.get('content-length'));
       if (!why) {
-        const read = readRecipePage(await page.text(), address);
-        if (read.ok) got = read.recipe;
-        else why = read.why;
+        const html = await readStart(page, MAX_PAGE_CHARS);
+        try {
+          const read = readRecipePage(html, address);
+          if (read.ok) got = read.recipe;
+          else why = read.why;
+        } catch {
+          // The page arrived but its data could not be read: that is "no recipe", not "no connection".
+          why = 'none';
+        }
       }
     } catch {
       why = slow ? 'slow' : 'offline';
     } finally {
       clearTimeout(timer);
+      // Whatever is still arriving (a refused or oversized page, the rest of a long one) is dropped.
+      stop.abort();
+      if (request.current === stop) request.current = null;
+      busy.current = false;
     }
     // The screen was closed while waiting: nothing left to show.
-    if (stop.signal.aborted && !slow) return;
-    request.current = null;
+    if (!open.current) return;
     setGetting(false);
     if (!got) return linkFailed(why ?? 'none');
     const recipe = got;
@@ -223,7 +265,7 @@ export default function MyRecipeScreen() {
         <Field label="Name" value={d.title} onChange={set('title')} placeholder="Sunday gravy" />
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
           <Field label="Serves" value={d.serves} onChange={set('serves')} number placeholder="4" />
-          <Field label="Total minutes" value={d.minutes} onChange={set('minutes')} number placeholder="45" />
+          <Field label="Total minutes" value={d.minutes} onChange={set('minutes')} number mostDigits={4} placeholder="45" />
         </View>
         <Text style={kit.fieldLabel} maxFontSizeMultiplier={CAP.chrome} accessible={false}>
           Meal

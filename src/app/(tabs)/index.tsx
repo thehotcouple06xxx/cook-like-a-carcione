@@ -44,12 +44,18 @@ export default function Browse() {
   useSayWhenChanged(filtered ? `${hits.length} of ${all.length} recipes${chapter ? ` in ${chapter}` : ''}` : '');
 
   const open = useCallback((id: string) => router.push({ pathname: '/recipe/[id]', params: { id } }), [router]);
+  // The favourites are read through a ref, so `star` stays the same function and a tap on
+  // one star redraws that card only, not every card on the screen.
+  const favoritesNow = useRef(favorites);
+  useEffect(() => {
+    favoritesNow.current = favorites;
+  }, [favorites]);
   const star = useCallback(
     (id: string) => {
-      say(favorites.has(id) ? 'Removed from favorites' : 'Added to favorites');
+      say(favoritesNow.current.has(id) ? 'Removed from favorites' : 'Added to favorites');
       toggleFavorite(id);
     },
-    [favorites, toggleFavorite],
+    [toggleFavorite],
   );
   const toggleFilter = (k: string) =>
     setFilters((old) => {
