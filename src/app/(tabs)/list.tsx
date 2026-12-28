@@ -8,7 +8,8 @@ import { useBook } from '@/state/book';
 import { useSaved } from '@/state/store';
 import { Button, Chip, kit, PageHead, Panel, TextLink } from '@/ui/kit';
 import { Page } from '@/ui/Page';
-import { C, F } from '@/ui/theme';
+import { say } from '@/ui/a11y';
+import { C, CAP, F } from '@/ui/theme';
 
 const BATCHES = [0.5, 1, 2, 3, 4];
 const short = (t: string) => (t.length > 28 ? t.slice(0, 26).trim() + '…' : t);
@@ -35,16 +36,17 @@ export default function ShoppingList() {
     );
   }
 
-  const forLine = (it: ShopItem) =>
+  /** Which recipes an item is for. `spoken` keeps whole recipe names for a screen reader. */
+  const forLine = (it: ShopItem, spoken = false) =>
     it.srcs
       .map((src) => {
         const r = recipeById(src.id);
         const amt = it.fam === 'x' || src.amt === null ? '' : fmtAmt(it.fam, src.amt);
         const d = dayLabel(cookDay[src.id], today);
-        const extra = [amt, d].filter(Boolean).join(' · ');
-        return short(r?.title ?? '') + (extra ? ` (${extra})` : '');
+        const extra = [amt, d].filter(Boolean).join(spoken ? ', ' : ' · ');
+        return (spoken ? (r?.title ?? '') : short(r?.title ?? '')) + (extra ? ` (${extra})` : '');
       })
-      .join(' · ');
+      .join(spoken ? ', and ' : ' · ');
   const send = () => Share.share({ message: listAsText(list, cookDay, RECIPES, today) }).catch(() => {});
   const clear = () => {
     if (Platform.OS === 'web') return clearList();
@@ -64,22 +66,34 @@ export default function ShoppingList() {
           return (
             <View key={id} style={s.picked}>
               <View style={s.pickedTop}>
-                <Pressable style={{ flex: 1 }} onPress={() => router.push({ pathname: '/recipe/[id]', params: { id } })} accessibilityRole="link">
+                <Pressable style={s.pickedOpen} onPress={() => router.push({ pathname: '/recipe/[id]', params: { id } })} accessibilityRole="link" accessibilityHint="Opens the recipe">
                   <Text style={s.pickedTitle}>{r.title}</Text>
                 </Pressable>
-                <TextLink label="Remove" tone="ember" onPress={() => toggleList(id)} />
+                <TextLink
+                  label="Remove"
+                  a11yLabel={`Remove ${r.title} from the shopping list`}
+                  tone="ember"
+                  onPress={() => {
+                    say(`${r.title} removed from the shopping list`);
+                    toggleList(id);
+                  }}
+                />
               </View>
-              <Text style={kit.fieldLabel}>Cook on</Text>
-              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.scroller}>
-                <Chip label="Not set" on={!dayLabel(cookDay[id], today)} onPress={() => setCookDay(id, '')} />
+              <Text style={kit.fieldLabel} maxFontSizeMultiplier={CAP.chrome} accessible={false}>
+                Cook on
+              </Text>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.scroller} accessibilityRole="radiogroup" accessibilityLabel={`Cook ${r.title} on`}>
+                <Chip radio label="Not set" a11yLabel={`Cook ${r.title} on: not set`} on={!dayLabel(cookDay[id], today)} onPress={() => setCookDay(id, '')} />
                 {days.map(([iso, label]) => (
-                  <Chip key={iso} label={label} on={cookDay[id] === iso} onPress={() => setCookDay(id, iso)} />
+                  <Chip key={iso} radio label={label} a11yLabel={`Cook ${r.title} on: ${label}`} on={cookDay[id] === iso} onPress={() => setCookDay(id, iso)} />
                 ))}
               </ScrollView>
-              <Text style={kit.fieldLabel}>Batches</Text>
-              <View style={kit.wrapRow}>
+              <Text style={kit.fieldLabel} maxFontSizeMultiplier={CAP.chrome} accessible={false}>
+                Batches
+              </Text>
+              <View style={kit.wrapRow} accessibilityRole="radiogroup" accessibilityLabel={`Batches of ${r.title}`}>
                 {BATCHES.map((m) => (
-                  <Chip key={m} label={batchLabel(m)} on={list[id] === m} onPress={() => setBatches(id, m)} />
+                  <Chip key={m} radio label={batchLabel(m)} a11yLabel={`Batches of ${r.title}: ${m === 0.5 ? 'half' : m}`} on={list[id] === m} onPress={() => setBatches(id, m)} />
                 ))}
               </View>
             </View>
@@ -91,7 +105,9 @@ export default function ShoppingList() {
         <Panel title="Your cooking plan">
           {plan.map((p) => (
             <View key={p.id} style={s.planRow}>
-              <Text style={s.planDay} maxFontSizeMultiplier={1.3}>{p.label}</Text>
+              <Text style={s.planDay} maxFontSizeMultiplier={CAP.tight}>
+                {p.label}
+              </Text>
               <View style={{ flex: 1, gap: 4 }}>
                 <Text style={kit.bold}>{recipeById(p.id)?.title}</Text>
                 {p.thaw.length ? <Text style={s.thaw}>❄ The day before: move the {p.thaw.join(', ')} from the freezer to the fridge to thaw.</Text> : null}
@@ -108,7 +124,15 @@ export default function ShoppingList() {
 
       <View style={s.actions}>
         <Button label="Send list" onPress={send} style={{ flex: 1 }} />
-        <Button label="Untick all" ghost onPress={uncheckAll} style={{ flex: 1 }} />
+        <Button
+          label="Untick all"
+          ghost
+          onPress={() => {
+            uncheckAll();
+            say('Every item is unticked');
+          }}
+          style={{ flex: 1 }}
+        />
       </View>
 
       {AISLES.filter((a) => groups[a].length).map((a) => (
@@ -116,15 +140,20 @@ export default function ShoppingList() {
           {groups[a].map((it) => {
             const done = have.has(it.key);
             const fz = freezeNote(it, cookDay, today);
+            const fzText = fz
+              ? `Cooking it ${fz.ids.map((id) => dayLabel(cookDay[id], today)).join(', ')}: raw ${
+                  fz.limit === 2 ? 'ground meat, poultry and fish keep 1–2 days' : 'steaks, chops and roasts keep 3–5 days'
+                } in the fridge. Freeze it when you get home and thaw it in the fridge the day before.`
+              : '';
             return (
               <Pressable
                 key={it.key}
                 onPress={() => toggleHave(it.key)}
                 accessibilityRole="checkbox"
                 accessibilityState={{ checked: done }}
-                accessibilityLabel={`${it.text}${it.opt ? ', optional' : ''}`}
+                accessibilityLabel={`${it.text}${it.opt ? ', optional' : ''}, for ${forLine(it, true)}${fzText && !done ? `. ${fzText}` : ''}`}
                 style={s.item}>
-                <Ionicons name={done ? 'checkbox' : 'square-outline'} size={28} color={done ? C.ok : C.muted} />
+                <Ionicons name={done ? 'checkbox' : 'square-outline'} size={28} color={done ? C.ok : C.muted} style={s.tick} />
                 <View style={{ flex: 1, gap: 2 }}>
                   <Text style={[s.itemText, done && s.done]}>
                     {it.text}
@@ -132,11 +161,7 @@ export default function ShoppingList() {
                   </Text>
                   <Text style={s.forLine}>for {forLine(it)}</Text>
                   {fz && !done ? (
-                    <Text style={s.thaw}>
-                      ❄ Cooking it {fz.ids.map((id) => dayLabel(cookDay[id], today)).join(', ')}: raw{' '}
-                      {fz.limit === 2 ? 'ground meat, poultry and fish keep 1–2 days' : 'steaks, chops and roasts keep 3–5 days'} in the fridge. Freeze it when you get home and thaw it in
-                      the fridge the day before.
-                    </Text>
+                    <Text style={s.thaw}>❄ {fzText}</Text>
                   ) : null}
                 </View>
               </Pressable>
@@ -154,14 +179,17 @@ export default function ShoppingList() {
 
 const s = StyleSheet.create({
   picked: { backgroundColor: C.card2, borderRadius: 12, padding: 12, gap: 8 },
-  pickedTop: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  // With large text the name takes the row and Remove moves under it.
+  pickedTop: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 10 },
+  pickedOpen: { flexGrow: 1, flexShrink: 1, flexBasis: 200, minHeight: 44, justifyContent: 'center' },
+  tick: { marginTop: 2 },
   pickedTitle: { fontFamily: F.bodyBold, fontSize: 17, lineHeight: 23, color: C.ink },
   scroller: { gap: 8, paddingRight: 8 },
   planRow: { flexDirection: 'row', gap: 12, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.rule, paddingTop: 10 },
-  planDay: { fontFamily: F.mono, fontSize: 13, color: C.accent, width: 86, paddingTop: 3 },
+  planDay: { fontFamily: F.mono, fontSize: 13, color: C.accent, width: 96, paddingTop: 3 },
   thaw: { fontFamily: F.body, fontSize: 14, lineHeight: 20, color: '#9CC7E8' },
   actions: { flexDirection: 'row', gap: 10 },
-  item: { flexDirection: 'row', gap: 12, alignItems: 'flex-start', minHeight: 48, paddingVertical: 6, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.rule },
+  item: { flexDirection: 'row', gap: 12, alignItems: 'flex-start', minHeight: 48, paddingVertical: 8, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.rule },
   itemText: { fontFamily: F.body, fontSize: 18, lineHeight: 25, color: C.ink },
   done: { color: C.muted, textDecorationLine: 'line-through' },
   opt: { fontFamily: F.mono, fontSize: 12, color: C.muted },

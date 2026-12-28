@@ -27,7 +27,7 @@ export default function FamilyScreen() {
   return (
     <Page>
       <PageHead kicker={`${shown.length} ways to make it${timeRange(shown) ? ` · ${timeRange(shown)}` : ''}`} title={family.name} />
-      <TextLink label="‹ All recipes" onPress={() => router.back()} />
+      <TextLink label="‹ All recipes" a11yLabel="Back to all recipes" onPress={() => router.back()} />
       <Panel title="Pick your version" hint="Same dish, different ways. Each line says what sets that version apart.">
         {shown.map((r) => (
           <RecipeRow

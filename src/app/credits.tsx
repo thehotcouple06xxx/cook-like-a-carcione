@@ -20,7 +20,7 @@ export default function Credits() {
       initialNumToRender={20}
       ListHeaderComponent={
         <View style={{ gap: 12, marginBottom: 8 }}>
-          <TextLink label="‹ Back" onPress={() => router.back()} />
+          <TextLink label="‹ Back" a11yLabel="Back" onPress={() => router.back()} />
           <PageHead
             kicker={`${WITH_PHOTO.length} photos`}
             title="Photo credits"

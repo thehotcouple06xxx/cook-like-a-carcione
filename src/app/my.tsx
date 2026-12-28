@@ -7,7 +7,7 @@ import { EMPTY_MY_RECIPE, newId, problems, tidy, vagueSteps, type MyRecipe } fro
 import { useSaved } from '@/state/store';
 import { Button, Chip, kit, PageHead, Panel, TextLink } from '@/ui/kit';
 import { Page } from '@/ui/Page';
-import { C, F } from '@/ui/theme';
+import { C, CAP, F } from '@/ui/theme';
 
 type Draft = Omit<MyRecipe, 'id'>;
 const MEAL_CHOICES: [string, string][] = [
@@ -22,8 +22,8 @@ const digits = (t: string) => t.replace(/[^0-9]/g, '').slice(0, 3);
 
 function Field({ label, hint, value, onChange, lines, placeholder, number, link, onSubmit }: { label: string; hint?: string; value: string; onChange: (v: string) => void; lines?: number; placeholder?: string; number?: boolean; link?: boolean; onSubmit?: () => void }) {
   return (
-    <View style={{ gap: 6, flex: number ? 1 : undefined }}>
-      <Text style={kit.fieldLabel} accessible={false}>
+    <View style={[{ gap: 6 }, number ? { flexGrow: 1, flexBasis: 120 } : null]}>
+      <Text style={kit.fieldLabel} maxFontSizeMultiplier={CAP.chrome} accessible={false}>
         {label}
       </Text>
       <TextInput
@@ -42,6 +42,8 @@ function Field({ label, hint, value, onChange, lines, placeholder, number, link,
         accessibilityLabel={label}
         accessibilityHint={hint}
         scrollEnabled={!lines}
+        // One line cannot wrap, so its text stops growing where it still fits; a box of several lines has no limit.
+        maxFontSizeMultiplier={lines ? undefined : CAP.chrome}
         textAlignVertical="top"
         style={[kit.input, lines ? { minHeight: lines * 24 + 24, paddingTop: 12, paddingBottom: 12, lineHeight: 24 } : null]}
       />
@@ -184,14 +186,14 @@ export default function MyRecipeScreen() {
   };
 
   return (
-    <Page>
+    <Page onAccessibilityEscape={leave}>
       <PageHead kicker="Kept only on this device" title={existing ? 'Edit my recipe' : 'Add my own recipe'} />
-      <TextLink label="‹ Back without saving" onPress={leave} />
+      <TextLink label="‹ Back without saving" a11yLabel="Back without saving" onPress={leave} />
 
       {existing ? null : (
         <Panel title="Found it on a website?" hint="Paste the page's web address and the recipe on that page is read into the boxes below. Your device asks that website for the page and nothing is sent anywhere else. Some websites do not allow this.">
           <Field label="Web address" value={link} onChange={setLink} link onSubmit={getLink} placeholder="www.example.com/recipe" />
-          <Button label={getting ? 'Getting the recipe…' : 'Get the recipe'} ghost onPress={getLink} />
+          <Button label={getting ? 'Getting the recipe…' : 'Get the recipe'} ghost busy={getting} onPress={getLink} />
           {getting ? (
             <View style={s.busy} accessible accessibilityRole="progressbar" accessibilityLabel="Getting the recipe from the website" accessibilityState={{ busy: true }} accessibilityLiveRegion="polite">
               <ActivityIndicator color={C.accent} />
@@ -219,16 +221,16 @@ export default function MyRecipeScreen() {
 
       <Panel title="The recipe">
         <Field label="Name" value={d.title} onChange={set('title')} placeholder="Sunday gravy" />
-        <View style={{ flexDirection: 'row', gap: 12 }}>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
           <Field label="Serves" value={d.serves} onChange={set('serves')} number placeholder="4" />
           <Field label="Total minutes" value={d.minutes} onChange={set('minutes')} number placeholder="45" />
         </View>
-        <Text style={kit.fieldLabel} accessibilityRole="header">
+        <Text style={kit.fieldLabel} maxFontSizeMultiplier={CAP.chrome} accessible={false}>
           Meal
         </Text>
-        <View style={kit.wrapRow}>
+        <View style={kit.wrapRow} accessibilityRole="radiogroup" accessibilityLabel="Meal">
           {MEAL_CHOICES.map(([k, label]) => (
-            <Chip key={k} label={label} on={d.meal === k} onPress={() => set('meal')(k)} />
+            <Chip key={k} radio label={label} a11yLabel={`Meal: ${label}`} on={d.meal === k} onPress={() => set('meal')(k)} />
           ))}
         </View>
         <Field

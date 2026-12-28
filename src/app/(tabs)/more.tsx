@@ -7,12 +7,12 @@ import { BOOK, RECIPES } from '@/data/cookbook';
 import { useSaved } from '@/state/store';
 import { kit, PageHead, Panel } from '@/ui/kit';
 import { Page } from '@/ui/Page';
-import { C, F } from '@/ui/theme';
+import { C, CAP, F } from '@/ui/theme';
 import { suggestIdea } from '../ideas';
 
 function Row({ icon, title, sub, onPress }: { icon: React.ComponentProps<typeof Ionicons>['name']; title: string; sub: string; onPress: () => void }) {
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${title}. ${sub}`} style={({ pressed }) => [s.row, pressed && { opacity: 0.8 }]}>
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${title.replace('…', '')}. ${sub}`} style={({ pressed }) => [s.row, pressed && { opacity: 0.8 }]}>
       <Ionicons name={icon} size={26} color={C.accent} />
       <View style={{ flex: 1 }}>
         <Text style={s.rowTitle}>{title}</Text>
@@ -62,7 +62,7 @@ export default function More() {
         </Text>
       </Panel>
 
-      <Text style={s.foot}>
+      <Text style={s.foot} maxFontSizeMultiplier={CAP.chrome}>
         Cook Like a Carcione {Constants.expoConfig?.version ?? ''} · {RECIPES.length} recipes{'\n'}Your recipes, favorites, lists and targets stay on this device.
       </Text>
     </Page>

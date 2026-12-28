@@ -10,7 +10,8 @@ import { useSaved } from '@/state/store';
 import { Chip, Choice, kit, PageHead, Panel, TextLink } from '@/ui/kit';
 import { Page } from '@/ui/Page';
 import { RecipeRow } from '@/ui/RecipeRow';
-import { C, F } from '@/ui/theme';
+import { say, useSayWhenChanged } from '@/ui/a11y';
+import { C, CAP, F } from '@/ui/theme';
 
 const PANTRY = BOOK.pantry ?? { groups: [], items: [] };
 const TOOLS = BOOK.tools ?? [];
@@ -28,9 +29,12 @@ export default function Kitchen() {
   const result = useMemo(() => findRecipes(RECIPES, { pantry, tools, basics }, { meal, maxMinutes, avoid }), [pantry, tools, basics, meal, maxMinutes, avoid]);
   const q = find.trim().toLowerCase();
   const open = (id: string) => router.push({ pathname: '/recipe/[id]', params: { id } });
+  // The matches are far below the chips: a screen reader hears how they changed.
+  useSayWhenChanged(pantry.size ? `${result.ready.length} to cook now, ${result.almost.length} almost there` : '', 1200);
+  const needs = (m: Match) => (m.miss.length ? m.miss.map((g) => `Need: ${g.map((id) => LABEL.get(id) ?? id).join(' or ')}`).join('. ') : 'You have everything');
 
   const row = (m: Match) => (
-    <RecipeRow key={m.recipe.id} recipe={m.recipe} detail={`${glance(m.recipe, 'Total')} · uses ${m.used} of your items`} onPress={() => open(m.recipe.id)}>
+    <RecipeRow key={m.recipe.id} recipe={m.recipe} detail={`${glance(m.recipe, 'Total')} · uses ${m.used} of your items`} more={needs(m)} onPress={() => open(m.recipe.id)}>
       {m.miss.length ? (
         m.miss.map((g, i) => (
           <Text key={i} style={s.need}>
@@ -55,7 +59,15 @@ export default function Kitchen() {
         </View>
         <View style={s.links}>
           {GEAR_PRESETS.map(([label, set]) => (
-            <TextLink key={label} label={label} onPress={() => setTools(set ?? TOOLS.map((t) => t[0]))} />
+            <TextLink
+              key={label}
+              label={label}
+              a11yLabel={`Set my gear to: ${label}`}
+              onPress={() => {
+                setTools(set ?? TOOLS.map((t) => t[0]));
+                say(`Gear set to ${label}`);
+              }}
+            />
           ))}
         </View>
       </Panel>
@@ -67,13 +79,16 @@ export default function Kitchen() {
           placeholder='Find an ingredient (try "chicken")'
           placeholderTextColor={C.muted}
           style={kit.input}
+          maxFontSizeMultiplier={CAP.chrome}
           autoCorrect={false}
           clearButtonMode="while-editing"
           accessibilityLabel="Find an ingredient"
         />
         <View style={s.switchRow}>
-          <Text style={[kit.body, { flex: 1 }]}>I have the basics (salt, pepper, oil, butter, flour, sugar, garlic, dried spices)</Text>
-          <Switch value={basics} onValueChange={setBasics} trackColor={{ true: C.accent, false: C.rule }} accessibilityLabel="I have the basics" />
+          <Text style={[kit.body, { flex: 1 }]} accessible={false}>
+            I have the basics (salt, pepper, oil, butter, flour, sugar, garlic, dried spices)
+          </Text>
+          <Switch value={basics} onValueChange={setBasics} trackColor={{ true: C.accent, false: C.rule }} accessibilityLabel="I have the basics: salt, pepper, oil, butter, flour, sugar, garlic, dried spices" />
         </View>
         {PANTRY.groups.map((g) => {
           const items = PANTRY.items.filter((x) => x[2] === g && (!q || x[1].toLowerCase().includes(q)));
@@ -83,13 +98,13 @@ export default function Kitchen() {
           const n = items.filter((x) => pantry.has(x[0])).length;
           return (
             <View key={g} style={{ gap: 8 }}>
-              <Text style={s.group}>
+              <Text style={s.group} accessibilityRole="header" maxFontSizeMultiplier={CAP.chrome}>
                 {g}
                 {n ? <Text style={s.picked}>  {n} picked</Text> : null}
               </Text>
               <View style={kit.wrapRow}>
                 {items.map(([id, label]) => (
-                  <Chip key={id} label={label} on={pantry.has(id) || covered(id)} onPress={covered(id) ? undefined : () => togglePantry(id)} />
+                  <Chip key={id} label={label} a11yLabel={covered(id) ? `${label}, one of the basics` : undefined} on={pantry.has(id) || covered(id)} onPress={covered(id) ? undefined : () => togglePantry(id)} />
                 ))}
               </View>
             </View>
@@ -97,7 +112,16 @@ export default function Kitchen() {
         })}
         <View style={s.links}>
           <Text style={kit.mono}>{pantry.size} picked</Text>
-          {pantry.size ? <TextLink label="Clear my picks" tone="ember" onPress={clearPantry} /> : null}
+          {pantry.size ? (
+            <TextLink
+              label="Clear my picks"
+              tone="ember"
+              onPress={() => {
+                clearPantry();
+                say('Your picks are cleared');
+              }}
+            />
+          ) : null}
         </View>
       </Panel>
 
@@ -106,9 +130,13 @@ export default function Kitchen() {
         <Choice label="Ready in" options={TIME_OPTIONS} value={maxMinutes} onChange={setMaxMinutes} />
         {pantry.size ? (
           <>
-            <Text style={s.sub}>Cook now · {result.ready.length}</Text>
+            <Text style={s.sub} accessibilityRole="header" maxFontSizeMultiplier={CAP.chrome}>
+              Cook now · {result.ready.length}
+            </Text>
             {result.ready.length ? result.ready.slice(0, SHOW).map(row) : <Text style={kit.hint}>Nothing yet with everything on hand. Check "Almost there" below, or add a few more items.</Text>}
-            <Text style={s.sub}>Almost there · 1–2 things to grab · {result.almost.length}</Text>
+            <Text style={s.sub} accessibilityRole="header" maxFontSizeMultiplier={CAP.chrome}>
+              Almost there · 1–2 things to grab · {result.almost.length}
+            </Text>
             {result.almost.length ? result.almost.slice(0, SHOW).map(row) : <Text style={kit.hint}>No close matches.</Text>}
             <Text style={kit.hint}>Matches look at each recipe's main ingredients; toppings and garnishes don't count. Your "I don't eat" choices still apply.</Text>
           </>
