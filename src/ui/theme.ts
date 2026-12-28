@@ -25,3 +25,20 @@ export const F = {
 };
 /** Widest a page of text gets on an iPad. */
 export const MAX_W = 760;
+
+/**
+ * Largest text size setting each kind of text follows (`maxFontSizeMultiplier`). Recipe
+ * text, cook mode and ordinary sentences have no cap. Dense chrome has one, so a chip or a
+ * tab label never outgrows its place, and headings that are already large stop where a
+ * long word still fits a phone.
+ */
+export const CAP = {
+  /** Chips, tags, buttons, small labels, numbers in boxes. */
+  chrome: 1.8,
+  /** Tab labels, badges and symbols drawn as text. */
+  tight: 1.4,
+  /** Screen titles and other display headings. */
+  heading: 1.5,
+  /** The grey line of explanation under a heading, and the credit under a photo. */
+  note: 2.2,
+};

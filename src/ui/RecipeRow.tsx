@@ -3,18 +3,21 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { Recipe } from '@/core/types';
 import { photoFor } from '@/data/cookbook';
-import { C, F } from './theme';
+import { C, CAP, F } from './theme';
 
-/** A compact recipe line: small photo, title, one line of detail, optional extra lines. */
-export function RecipeRow({ recipe: r, detail, onPress, children }: { recipe: Recipe; detail: string; onPress: () => void; children?: React.ReactNode }) {
+/**
+ * A compact recipe line: small photo, title, one line of detail, optional extra lines.
+ * `more` is what the extra lines say, for a screen reader, which reads the row as one item.
+ */
+export function RecipeRow({ recipe: r, detail, more, onPress, children }: { recipe: Recipe; detail: string; more?: string; onPress: () => void; children?: React.ReactNode }) {
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${r.title}. ${detail}`} style={({ pressed }) => [s.row, pressed && { opacity: 0.8 }]}>
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${r.title}. ${detail}${more ? `. ${more}` : ''}`} style={({ pressed }) => [s.row, pressed && { opacity: 0.8 }]}>
       {photoFor(r) ? <Image source={photoFor(r)} style={s.photo} contentFit="cover" accessible={false} /> : <View style={s.photo} accessible={false} />}
       <View style={{ flex: 1, gap: 2 }}>
-        <Text style={s.title} numberOfLines={2}>
-          {r.title}
+        <Text style={s.title}>{r.title}</Text>
+        <Text style={s.detail} maxFontSizeMultiplier={CAP.chrome}>
+          {detail}
         </Text>
-        <Text style={s.detail}>{detail}</Text>
         {children}
       </View>
     </Pressable>

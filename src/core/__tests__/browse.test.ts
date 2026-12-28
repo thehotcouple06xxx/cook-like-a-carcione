@@ -1,6 +1,6 @@
 import { avoidState, isFiltered, matches, mealOK, type BrowseQuery } from '../browse';
 import { checkCookbook } from '../content';
-import { splitTemps } from '../text';
+import { plainText, splitTemps } from '../text';
 import type { Cookbook, Recipe } from '../types';
 
 const book = require('../../../content/recipes.json') as Cookbook;
@@ -70,5 +70,13 @@ describe('splitTemps', () => {
       { text: '225°F', temp: true },
       { text: '. Rest.', temp: false },
     ]);
+  });
+});
+
+describe('plainText', () => {
+  it('takes the temperature marks out and keeps every word', () => {
+    expect(plainText('Heat to <t>225°F</t>, then <t>350°F</t>. Rest.')).toBe('Heat to 225°F, then 350°F. Rest.');
+    expect(plainText('No marks here.')).toBe('No marks here.');
+    expect(plainText('')).toBe('');
   });
 });

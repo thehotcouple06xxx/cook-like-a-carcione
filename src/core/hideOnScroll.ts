@@ -21,3 +21,16 @@ export function settle(t: ScrollTrack, max: number): number {
   // Fully out only when the list has moved far enough that no gap would show above it.
   return t.off >= max / 2 && t.y >= max ? max : 0;
 }
+
+/**
+ * With a screen reader on, the top stays in view: a control that slid off the screen cannot
+ * be found by touch. It may stay only while it leaves the list at least two fifths of the
+ * window (very large text can make it taller than that); otherwise it moves away as usual
+ * and any scroll up brings it back.
+ */
+/** The most of the window the top may cover while it is kept in view. */
+export const KEEP_TOP_SHARE = 0.6;
+
+export function keepTop(screenReader: boolean, topHeight: number, windowHeight: number): boolean {
+  return screenReader && topHeight > 0 && topHeight <= windowHeight * KEEP_TOP_SHARE;
+}
