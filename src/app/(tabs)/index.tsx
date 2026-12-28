@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AVOID, avoidState, FILTERS, isFiltered, matches, MEALS, type BrowseQuery } from '@/core/browse';
 import type { Recipe } from '@/core/types';
 import { BOOK, RECIPES } from '@/data/cookbook';
-import { SCROLL_START, settle, trackScroll } from '@/core/hideOnScroll';
+import { keepTop, SCROLL_START, settle, trackScroll } from '@/core/hideOnScroll';
 import { foldRail, visibleMembers, type RailItem } from '@/core/families';
 import { MY_CHAPTER } from '@/core/myRecipes';
 import { FAMILIES, FAMILY_OF, useBook } from '@/state/book';
@@ -14,7 +14,8 @@ import { useSaved } from '@/state/store';
 import { FamilyCard } from '@/ui/FamilyCard';
 import { Chip } from '@/ui/kit';
 import { RecipeCard } from '@/ui/RecipeCard';
-import { C, F } from '@/ui/theme';
+import { say, useSayWhenChanged, useScreenReader, useTextScale } from '@/ui/a11y';
+import { C, CAP, F } from '@/ui/theme';
 
 const AVOID_LABEL = new Map(AVOID.map((a) => [a[0], a[1]]));
 const BY_CHAPTER = BOOK.chapters.map(([name, desc]) => ({ name, desc, recipes: RECIPES.filter((r) => r.ch === name) }));
@@ -22,7 +23,9 @@ const BY_CHAPTER = BOOK.chapters.map(([name, desc]) => ({ name, desc, recipes: R
 export default function Browse() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
+  const reader = useScreenReader();
+  const textScale = useTextScale();
   const { favorites, toggleFavorite, avoid } = useSaved();
   const { all, own } = useBook();
   const [text, setText] = useState('');
@@ -37,7 +40,17 @@ export default function Browse() {
   const filtered = isFiltered(query);
   const hits = useMemo(() => (filtered ? all.filter((r) => matches(r, query)) : []), [filtered, query, all]);
 
+  // A screen reader hears how many recipes are left after a filter or a search changes.
+  useSayWhenChanged(filtered ? `${hits.length} of ${all.length} recipes${chapter ? ` in ${chapter}` : ''}` : '');
+
   const open = useCallback((id: string) => router.push({ pathname: '/recipe/[id]', params: { id } }), [router]);
+  const star = useCallback(
+    (id: string) => {
+      say(favorites.has(id) ? 'Removed from favorites' : 'Added to favorites');
+      toggleFavorite(id);
+    },
+    [favorites, toggleFavorite],
+  );
   const toggleFilter = (k: string) =>
     setFilters((old) => {
       const next = new Set(old);
@@ -65,15 +78,17 @@ export default function Browse() {
   const [headerH, setHeaderH] = useState(0);
   const [searching, setSearching] = useState(false);
   const maxOff = Math.max(0, headerH - insets.top);
+  // The top stays put while the search box has the keyboard, and for a screen reader.
+  const pinned = searching || keepTop(reader, headerH, height);
   const track = useRef(SCROLL_START);
   const [slide] = useState(() => new Animated.Value(0));
   const onScroll = useCallback(
     (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-      const next = trackScroll(track.current, e.nativeEvent.contentOffset.y, maxOff, searching);
+      const next = trackScroll(track.current, e.nativeEvent.contentOffset.y, maxOff, pinned);
       if (next.off !== track.current.off) slide.setValue(next.off);
       track.current = next;
     },
-    [maxOff, searching, slide],
+    [maxOff, pinned, slide],
   );
   const rest = useCallback(
     (to: number) => {
@@ -100,70 +115,104 @@ export default function Browse() {
     rest(0);
   }, [filtered, rest]);
   useEffect(() => {
-    if (searching) rest(0);
-  }, [searching, rest]);
+    if (pinned) rest(0);
+  }, [pinned, rest]);
 
   const side = Math.max(16, insets.left, insets.right);
   const cols = width >= 1000 ? 3 : width >= 640 ? 2 : 1;
   const gap = 14;
   const cardW = (width - side * 2 - gap * (cols - 1)) / cols;
-  const railW = Math.min(280, width * 0.72);
+  // Cards in a row get wider with larger text, so a name needs fewer lines.
+  const railW = Math.min(280 * Math.min(textScale, 1.4), width * 0.72);
+  // A wide window (an iPad, a phone on its side) has room for the search box and the
+  // "I don't eat" row side by side. A low one (a phone on its side) also drops the big
+  // title and keeps the chips in one row, so the list keeps most of the screen.
+  const wide = width >= 700;
+  const low = height < 520;
+  const mealChips = MEALS.map(([k, label]) => <Chip key={k} radio label={label} a11yLabel={`Meal: ${label}`} on={meal === k} onPress={() => setMeal(k)} />);
+  const filterChips = FILTERS.map(([k, label]) => <Chip key={k} label={label} a11yLabel={`Filter: ${label.replace('★ ', '')}`} on={filters.has(k)} tone="ember" onPress={() => toggleFilter(k)} />);
+  const avoidNames = [...avoid].map((k) => AVOID_LABEL.get(k) ?? k).join(', ');
 
+  const avoidRow = (
+    <Pressable
+      onPress={() => router.push('/avoid')}
+      accessibilityRole="button"
+      accessibilityLabel={avoid.size ? `I don't eat: ${avoidNames}. Change` : "I don't eat: nothing set. Hide what you can't have"}
+      style={[s.avoidRow, wide ? { flex: 2, marginTop: 14 } : null]}>
+      <Text style={s.avoidText} numberOfLines={textScale > 1.15 ? undefined : 2} maxFontSizeMultiplier={CAP.chrome}>
+        {avoid.size ? `I don't eat: ${avoidNames}` : "I don't eat… (hide what you can't have)"}
+      </Text>
+      <Text style={s.clear} maxFontSizeMultiplier={CAP.chrome}>
+        {avoid.size ? 'Change' : 'Set'}
+      </Text>
+    </Pressable>
+  );
   const header = (
     <Animated.View
       onLayout={(e) => setHeaderH(e.nativeEvent.layout.height)}
       style={[s.header, { paddingTop: insets.top + 12, transform: [{ translateY: Animated.multiply(slide, -1) }] }]}>
       <View style={[s.top, { marginHorizontal: side }]}>
         <View style={s.kickerRow}>
-          <Text style={[s.kicker, { flex: 1 }]}>
+          <Text style={[s.kicker, { flex: 1 }]} maxFontSizeMultiplier={CAP.chrome} accessibilityRole={low ? 'header' : undefined}>
             {BOOK.edition.split('·')[0].trim()} · {RECIPES.length} recipes
           </Text>
-          <Pressable onPress={addMine} accessibilityRole="button" accessibilityLabel="Add my own recipe" hitSlop={12}>
-            <Text style={s.clear}>+ My recipe</Text>
+          <Pressable onPress={addMine} accessibilityRole="button" accessibilityLabel="Add my own recipe" hitSlop={14}>
+            <Text style={s.clear} maxFontSizeMultiplier={CAP.chrome}>
+              + My recipe
+            </Text>
           </Pressable>
         </View>
-        <Text style={s.h1} accessibilityRole="header">
-          Cook Like a Carcione
-        </Text>
+        {low ? null : (
+          <Text style={s.h1} accessibilityRole="header" maxFontSizeMultiplier={CAP.heading}>
+            Cook Like a Carcione
+          </Text>
+        )}
       </View>
-      <View style={[s.searchWrap, { marginHorizontal: side }]}>
-        <TextInput
-          value={text}
-          onChangeText={setText}
-          placeholder="Search recipes or ingredients"
-          placeholderTextColor={C.muted}
-          style={s.search}
-          returnKeyType="search"
-          autoCorrect={false}
-          clearButtonMode="while-editing"
-          accessibilityLabel="Search recipes or ingredients"
-          onFocus={() => setSearching(true)}
-          onBlur={() => setSearching(false)}
-        />
+      <View style={[wide ? s.searchRowWide : null, { marginHorizontal: side }]}>
+        <View style={[s.searchWrap, wide ? { flex: 3 } : null]}>
+          <TextInput
+            value={text}
+            onChangeText={setText}
+            placeholder="Search recipes or ingredients"
+            placeholderTextColor={C.muted}
+            style={s.search}
+            maxFontSizeMultiplier={CAP.chrome}
+            returnKeyType="search"
+            autoCorrect={false}
+            clearButtonMode="while-editing"
+            accessibilityLabel="Search recipes or ingredients"
+            onFocus={() => setSearching(true)}
+            onBlur={() => setSearching(false)}
+          />
+        </View>
+        {wide ? avoidRow : null}
       </View>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={[s.row, { paddingHorizontal: side }]}>
-        {MEALS.map(([k, label]) => (
-          <Chip key={k} label={label} on={meal === k} onPress={() => setMeal(k)} />
-        ))}
-      </ScrollView>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={[s.row, { paddingHorizontal: side }]}>
-        {FILTERS.map(([k, label]) => (
-          <Chip key={k} label={label} on={filters.has(k)} tone="ember" onPress={() => toggleFilter(k)} />
-        ))}
-      </ScrollView>
-      <Pressable onPress={() => router.push('/avoid')} accessibilityRole="button" style={[s.avoidRow, { marginHorizontal: side }]}>
-        <Text style={s.avoidText} numberOfLines={2}>
-          {avoid.size ? `I don't eat: ${[...avoid].map((k) => AVOID_LABEL.get(k) ?? k).join(', ')}` : "I don't eat… (hide what you can't have)"}
-        </Text>
-        <Text style={s.clear}>{avoid.size ? 'Change' : 'Set'}</Text>
-      </Pressable>
+      {low ? (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={[s.row, { paddingHorizontal: side }]}>
+          {mealChips}
+          <View style={s.chipRule} />
+          {filterChips}
+        </ScrollView>
+      ) : (
+        <>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={[s.row, { paddingHorizontal: side }]} accessibilityRole="radiogroup" accessibilityLabel="Meal">
+            {mealChips}
+          </ScrollView>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={[s.row, { paddingHorizontal: side }]}>
+            {filterChips}
+          </ScrollView>
+        </>
+      )}
+      {wide ? null : <View style={{ marginHorizontal: side }}>{avoidRow}</View>}
       {filtered ? (
         <View style={[s.resultRow, { marginHorizontal: side }]}>
-          <Text style={s.result}>
+          <Text style={s.result} maxFontSizeMultiplier={CAP.chrome}>
             {hits.length} of {all.length} recipes{chapter ? ` · ${chapter}` : ''}
           </Text>
-          <Pressable onPress={clear} accessibilityRole="button" hitSlop={10}>
-            <Text style={s.clear}>Clear filters</Text>
+          <Pressable onPress={clear} accessibilityRole="button" hitSlop={14}>
+            <Text style={s.clear} maxFontSizeMultiplier={CAP.chrome}>
+              Clear filters
+            </Text>
           </Pressable>
         </View>
       ) : null}
@@ -172,35 +221,43 @@ export default function Browse() {
 
   type Chapter = (typeof BY_CHAPTER)[number];
   const renderHit = ({ item }: { item: Recipe }) => (
-    <View style={[{ marginTop: gap }, cols === 1 ? { paddingHorizontal: side } : null]}>
-      <RecipeCard recipe={item} width={cardW} favorite={favorites.has(item.id)} swap={avoid.size > 0 && avoidState(item, avoid).hit.length > 0} onOpen={open} onStar={toggleFavorite} />
+    <View style={[s.hit, { marginTop: gap }, cols === 1 ? { paddingHorizontal: side } : null]}>
+      <RecipeCard recipe={item} width={cardW} favorite={favorites.has(item.id)} swap={avoid.size > 0 && avoidState(item, avoid).hit.length > 0} onOpen={open} onStar={star} />
     </View>
   );
   const renderChapter = ({ item, index }: { item: Chapter; index: number }) => (
     <View style={s.chapter}>
-      <Pressable onPress={() => setChapter(item.name)} accessibilityRole="button" accessibilityLabel={`${item.name}, ${item.recipes.length} recipes. See all`} style={[s.chapterHead, { marginHorizontal: side }]}>
-        <View style={{ flex: 1 }}>
-          <Text style={s.chNo}>
+      <View style={[s.chapterHead, { marginHorizontal: side }]}>
+        <Pressable onPress={() => setChapter(item.name)} accessibilityRole="header" accessibilityLabel={`${item.name}, ${item.recipes.length} ${item.recipes.length === 1 ? 'recipe' : 'recipes'}`} style={{ flex: 1 }}>
+          <Text style={s.chNo} maxFontSizeMultiplier={CAP.chrome}>
             {item.name === MY_CHAPTER ? 'Yours' : `CH ${index + (own.length ? 0 : 1)}`} · {item.recipes.length} {item.recipes.length === 1 ? 'recipe' : 'recipes'}
           </Text>
-          <Text style={s.h2}>{item.name}</Text>
-        </View>
-        <Text style={s.seeAll}>See all ›</Text>
-      </Pressable>
+          <Text style={s.h2} maxFontSizeMultiplier={CAP.heading}>
+            {item.name}
+          </Text>
+        </Pressable>
+        <Pressable onPress={() => setChapter(item.name)} accessibilityRole="button" accessibilityLabel={`See all of ${item.name}`} hitSlop={10} style={s.seeAllBox}>
+          <Text style={s.seeAll} maxFontSizeMultiplier={CAP.chrome}>
+            See all ›
+          </Text>
+        </Pressable>
+      </View>
       <Text style={[s.chDesc, { marginHorizontal: side }]}>{item.desc}</Text>
       <FlatList<RailItem>
         horizontal
         data={foldRail(item.recipes, FAMILY_OF)}
         keyExtractor={(x) => (x.kind === 'family' ? `f-${x.family.name}` : x.recipe.id)}
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ paddingHorizontal: side, gap: 12, alignItems: 'flex-end' }}
+        contentContainerStyle={{ paddingHorizontal: side, gap: 12 }}
         initialNumToRender={3}
         windowSize={3}
         renderItem={({ item: x }) =>
           x.kind === 'family' ? (
             <FamilyCard name={x.family.name} recipes={x.recipes} width={railW} onOpen={openFamily} />
           ) : (
-            <RecipeCard recipe={x.recipe} width={railW} favorite={favorites.has(x.recipe.id)} swap={avoid.size > 0 && avoidState(x.recipe, avoid).hit.length > 0} onOpen={open} onStar={toggleFavorite} />
+            <View style={s.railCard}>
+              <RecipeCard recipe={x.recipe} width={railW} favorite={favorites.has(x.recipe.id)} swap={avoid.size > 0 && avoidState(x.recipe, avoid).hit.length > 0} onOpen={open} onStar={star} />
+            </View>
           )
         }
       />
@@ -211,6 +268,9 @@ export default function Browse() {
   // when the list underneath changes from chapters to results.
   return (
     <View style={s.page}>
+      {/* First in the tree, so a screen reader meets the search and filters before the list they change. */}
+      {header}
+      <View pointerEvents="none" style={[s.statusBar, { height: insets.top }]} />
       {filtered ? (
         <FlatList
           key={`hits-${cols}`}
@@ -251,8 +311,10 @@ export default function Browse() {
               <View style={s.chapter}>
                 <View style={[s.chapterHead, { marginHorizontal: side }]}>
                   <View style={{ flex: 1 }}>
-                    <Text style={s.chNo}>{families.length} dishes</Text>
-                    <Text style={s.h2} accessibilityRole="header">
+                    <Text style={s.chNo} maxFontSizeMultiplier={CAP.chrome}>
+                      {families.length} dishes
+                    </Text>
+                    <Text style={s.h2} accessibilityRole="header" maxFontSizeMultiplier={CAP.heading}>
                       Several ways to make it
                     </Text>
                   </View>
@@ -263,7 +325,7 @@ export default function Browse() {
                   data={families}
                   keyExtractor={(f) => f.name}
                   showsHorizontalScrollIndicator={false}
-                  contentContainerStyle={{ paddingHorizontal: side, gap: 12, alignItems: 'flex-end' }}
+                  contentContainerStyle={{ paddingHorizontal: side, gap: 12 }}
                   initialNumToRender={3}
                   renderItem={({ item: f }) => <FamilyCard name={f.name} recipes={f.recipes} width={railW} onOpen={openFamily} />}
                 />
@@ -272,21 +334,26 @@ export default function Browse() {
           }
         />
       )}
-      {header}
-      <View pointerEvents="none" style={[s.statusBar, { height: insets.top }]} />
     </View>
   );
 }
 
 const s = StyleSheet.create({
   page: { flex: 1, backgroundColor: C.paper },
-  header: { position: 'absolute', top: 0, left: 0, right: 0, backgroundColor: C.paper, paddingBottom: 10, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.rule },
-  statusBar: { position: 'absolute', top: 0, left: 0, right: 0, backgroundColor: C.paper },
+  header: { position: 'absolute', zIndex: 2, top: 0, left: 0, right: 0, backgroundColor: C.paper, paddingBottom: 10, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.rule },
+  statusBar: { position: 'absolute', zIndex: 3, top: 0, left: 0, right: 0, backgroundColor: C.paper },
   top: { borderBottomWidth: 2, borderBottomColor: C.accent, paddingBottom: 12 },
   kickerRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   kicker: { fontFamily: F.mono, fontSize: 12, letterSpacing: 1.2, textTransform: 'uppercase', color: C.accent },
   h1: { fontFamily: F.display, fontSize: 34, lineHeight: 40, color: C.ink, textTransform: 'uppercase', letterSpacing: 0.6, marginTop: 4 },
   searchWrap: { marginTop: 14 },
+  searchRowWide: { flexDirection: 'row', alignItems: 'stretch', gap: 12 },
+  chipRule: { width: 1, alignSelf: 'stretch', marginHorizontal: 4, backgroundColor: C.rule },
+  // A row, so the card inside is as tall as its neighbours.
+  hit: { flexDirection: 'row' },
+  // Lines the card up with the stacks beside it, which have 10 points of edges on top.
+  railCard: { flexDirection: 'row', paddingTop: 10 },
+  seeAllBox: { minHeight: 44, justifyContent: 'flex-end' },
   search: { backgroundColor: C.card, borderWidth: 1, borderColor: C.rule, borderRadius: 12, minHeight: 50, paddingHorizontal: 14, fontFamily: F.body, fontSize: 17, color: C.ink },
   row: { gap: 8, paddingTop: 12 },
   avoidRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 12, backgroundColor: C.card, borderWidth: 1, borderColor: C.rule, borderRadius: 12, paddingHorizontal: 14, minHeight: 48, paddingVertical: 8 },
@@ -300,5 +367,5 @@ const s = StyleSheet.create({
   chNo: { fontFamily: F.mono, fontSize: 11, letterSpacing: 1, color: C.muted, textTransform: 'uppercase' },
   h2: { fontFamily: F.display, fontSize: 24, lineHeight: 30, color: C.ink, textTransform: 'uppercase', letterSpacing: 0.4 },
   seeAll: { fontFamily: F.bodyBold, fontSize: 15, color: C.accent, paddingBottom: 4 },
-  chDesc: { fontFamily: F.body, fontSize: 15, lineHeight: 21, color: C.muted, marginTop: 2, marginBottom: 12 },
+  chDesc: { fontFamily: F.body, fontSize: 15, lineHeight: 21, color: C.muted, marginTop: 2, marginBottom: 4 },
 });
