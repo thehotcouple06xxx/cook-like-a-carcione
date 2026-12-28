@@ -1,7 +1,8 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useState } from 'react';
-import { AccessibilityInfo, Alert, Platform, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { AccessibilityInfo, ActivityIndicator, Alert, Platform, StyleSheet, Text, TextInput, View } from 'react-native';
 
+import { cleanAddress, LINK_SAYS, LINK_TIMEOUT_MS, readRecipePage, siteName, statusProblem, type Imported, type LinkProblem } from '@/core/importLink';
 import { EMPTY_MY_RECIPE, newId, problems, tidy, vagueSteps, type MyRecipe } from '@/core/myRecipes';
 import { useSaved } from '@/state/store';
 import { Button, Chip, kit, PageHead, Panel, TextLink } from '@/ui/kit';
@@ -19,7 +20,7 @@ const MEAL_CHOICES: [string, string][] = [
 ];
 const digits = (t: string) => t.replace(/[^0-9]/g, '').slice(0, 3);
 
-function Field({ label, hint, value, onChange, lines, placeholder, number }: { label: string; hint?: string; value: string; onChange: (v: string) => void; lines?: number; placeholder?: string; number?: boolean }) {
+function Field({ label, hint, value, onChange, lines, placeholder, number, link, onSubmit }: { label: string; hint?: string; value: string; onChange: (v: string) => void; lines?: number; placeholder?: string; number?: boolean; link?: boolean; onSubmit?: () => void }) {
   return (
     <View style={{ gap: 6, flex: number ? 1 : undefined }}>
       <Text style={kit.fieldLabel} accessible={false}>
@@ -29,7 +30,13 @@ function Field({ label, hint, value, onChange, lines, placeholder, number }: { l
         value={value}
         onChangeText={(t) => onChange(number ? digits(t) : t)}
         multiline={!!lines}
-        keyboardType={number ? 'number-pad' : 'default'}
+        keyboardType={number ? 'number-pad' : link ? 'url' : 'default'}
+        autoCapitalize={link ? 'none' : undefined}
+        autoCorrect={link ? false : undefined}
+        spellCheck={link ? false : undefined}
+        textContentType={link ? 'URL' : undefined}
+        returnKeyType={onSubmit ? 'go' : undefined}
+        onSubmitEditing={onSubmit}
         placeholder={placeholder}
         placeholderTextColor={C.muted}
         accessibilityLabel={label}
@@ -43,7 +50,13 @@ function Field({ label, hint, value, onChange, lines, placeholder, number }: { l
   );
 }
 
-/** Add or change one of the person's own recipes. Pasted text can be sorted into the boxes. */
+const countLines = (text: string, groups = false) => text.split('\n').filter((l) => l && !(groups && l.endsWith(':'))).length;
+const plural = (n: number, one: string) => `${n} ${n === 1 ? one : one + 's'}`;
+
+/**
+ * Add or change one of the person's own recipes. Pasted text can be sorted into the boxes,
+ * and a web address can be read: the phone asks that website for the page, nothing else.
+ */
 export default function MyRecipeScreen() {
   const { id } = useLocalSearchParams<{ id?: string }>();
   const router = useRouter();
@@ -55,6 +68,12 @@ export default function MyRecipeScreen() {
   const [pasted, setPasted] = useState('');
   const [sorted, setSorted] = useState('');
   const [tried, setTried] = useState(false);
+  const [link, setLink] = useState('');
+  const [getting, setGetting] = useState(false);
+  const [linkSaid, setLinkSaid] = useState('');
+  // The request in flight, so it can be dropped when the screen closes.
+  const request = useRef<AbortController | null>(null);
+  useEffect(() => () => request.current?.abort(), []);
   const set = (k: keyof Draft) => (v: string) => setD((old) => ({ ...old, [k]: v }));
 
   const changed = (Object.keys(start) as (keyof Draft)[]).some((k) => d[k] !== start[k]);
@@ -77,12 +96,67 @@ export default function MyRecipeScreen() {
     const t = tidy(pasted);
     const { unsure, ...fields } = t;
     setD((old) => ({ ...fields, meal: old.meal }));
-    const nIng = fields.ingredients.split('\n').filter((l) => l && !l.endsWith(':')).length;
-    const nSteps = fields.steps.split('\n').filter(Boolean).length;
     const said =
-      `Sorted: ${nIng} ${nIng === 1 ? 'ingredient' : 'ingredients'} and ${nSteps} ${nSteps === 1 ? 'step' : 'steps'}.` +
+      `Sorted: ${plural(countLines(fields.ingredients, true), 'ingredient')} and ${plural(countLines(fields.steps), 'step')}.` +
         (unsure ? ` ${unsure} ${unsure === 1 ? 'line' : 'lines'} I was not sure about went into Notes.` : '') +
         ' Check the boxes below and fix anything that landed in the wrong place. What you pasted is still in the box above.';
+    setSorted(said);
+    AccessibilityInfo.announceForAccessibility(said);
+  };
+
+  const linkFailed = (why: LinkProblem) => {
+    setLinkSaid(LINK_SAYS[why]);
+    AccessibilityInfo.announceForAccessibility(LINK_SAYS[why]);
+  };
+  const getLink = () => {
+    if (getting) return;
+    const address = cleanAddress(link);
+    if (!address) return linkFailed('address');
+    const typed = d.title || d.ingredients || d.steps || d.notes;
+    if (typed) ask('Replace what is in the boxes?', 'Getting the recipe from the website replaces the name, ingredients, steps and notes below.', 'Replace', () => void fetchLink(address));
+    else void fetchLink(address);
+  };
+  /** The one place this screen goes online: it asks the website the cook named for that one page. */
+  const fetchLink = async (address: string) => {
+    const stop = new AbortController();
+    request.current = stop;
+    let slow = false;
+    const timer = setTimeout(() => {
+      slow = true;
+      stop.abort();
+    }, LINK_TIMEOUT_MS);
+    setGetting(true);
+    setLinkSaid('');
+    setSorted('');
+    AccessibilityInfo.announceForAccessibility('Getting the recipe from the website.');
+    let why: LinkProblem | null = null;
+    let got: Imported | null = null;
+    try {
+      const page = await fetch(address, { signal: stop.signal, credentials: 'omit', headers: { Accept: 'text/html,application/xhtml+xml' } });
+      why = statusProblem(page.status);
+      if (!why) {
+        const read = readRecipePage(await page.text(), address);
+        if (read.ok) got = read.recipe;
+        else why = read.why;
+      }
+    } catch {
+      why = slow ? 'slow' : 'offline';
+    } finally {
+      clearTimeout(timer);
+    }
+    // The screen was closed while waiting: nothing left to show.
+    if (stop.signal.aborted && !slow) return;
+    request.current = null;
+    setGetting(false);
+    if (!got) return linkFailed(why ?? 'none');
+    const recipe = got;
+    setD((old) => ({ ...recipe, meal: recipe.meal || old.meal }));
+    const nIng = countLines(recipe.ingredients, true);
+    const nSteps = countLines(recipe.steps);
+    const said =
+      `Read from ${siteName(address)}: ${plural(nIng, 'ingredient')} and ${plural(nSteps, 'step')}.` +
+      (nIng && nSteps ? '' : ` The page did not list its ${nIng ? 'steps' : 'ingredients'}, so add them yourself.`) +
+      ' Check the boxes below against the page and fix anything that is off. The address is kept in Notes, so the credit stays with the recipe.';
     setSorted(said);
     AccessibilityInfo.announceForAccessibility(said);
   };
@@ -114,6 +188,23 @@ export default function MyRecipeScreen() {
       <PageHead kicker="Kept only on this device" title={existing ? 'Edit my recipe' : 'Add my own recipe'} />
       <TextLink label="‹ Back without saving" onPress={leave} />
 
+      {existing ? null : (
+        <Panel title="Found it on a website?" hint="Paste the page's web address and the recipe on that page is read into the boxes below. Your device asks that website for the page and nothing is sent anywhere else. Some websites do not allow this.">
+          <Field label="Web address" value={link} onChange={setLink} link onSubmit={getLink} placeholder="www.example.com/recipe" />
+          <Button label={getting ? 'Getting the recipe…' : 'Get the recipe'} ghost onPress={getLink} />
+          {getting ? (
+            <View style={s.busy} accessible accessibilityRole="progressbar" accessibilityLabel="Getting the recipe from the website" accessibilityState={{ busy: true }} accessibilityLiveRegion="polite">
+              <ActivityIndicator color={C.accent} />
+              <Text style={[kit.body, { flex: 1 }]}>Getting the recipe from the website. This can take a few seconds.</Text>
+            </View>
+          ) : null}
+          {linkSaid ? (
+            <View style={[s.note, { borderLeftColor: C.ember }]} accessibilityLiveRegion="polite">
+              <Text style={kit.body}>{linkSaid}</Text>
+            </View>
+          ) : null}
+        </Panel>
+      )}
       {existing ? null : (
         <Panel title="Have it written somewhere?" hint="Copy the whole recipe from a message, a note or a web page, paste it here, and it is sorted into the boxes below. Or skip this and type it in.">
           <Field label="Paste the recipe" value={pasted} onChange={setPasted} lines={5} placeholder="Paste here" />
@@ -181,5 +272,6 @@ export default function MyRecipeScreen() {
 
 const s = StyleSheet.create({
   fieldHint: { fontFamily: F.body, fontSize: 14, lineHeight: 20, color: C.muted },
+  busy: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   note: { backgroundColor: C.card, borderRadius: 10, borderLeftWidth: 4, borderLeftColor: C.accent, padding: 12 },
 });
