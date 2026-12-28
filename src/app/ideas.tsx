@@ -16,7 +16,7 @@ export default function Ideas() {
   const router = useRouter();
   return (
     <Page>
-      <TextLink label="‹ Back" onPress={() => router.back()} />
+      <TextLink label="‹ Back" a11yLabel="Back" onPress={() => router.back()} />
       <PageHead kicker="We read every one" title="Your ideas shape this cookbook" sub="Want a recipe, a fix or a new tool? Tell us. This app is built from what cooks ask for." />
       <Button label="Suggest an idea" onPress={suggestIdea} />
       <Text style={kit.hint}>Opens your email app with a note to {SUPPORT_EMAIL}. Nothing is sent until you press send.</Text>

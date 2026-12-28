@@ -126,3 +126,31 @@
   update yet. New rule in `src/core/hideOnScroll.ts` (9 tests, 82 in all): the top moves
   with the finger from the first point and rests all the way in or out when the list
   stops. TypeScript only; browser-checked at phone size; not merged, not published.
+- 2026-12-10: pull request 4 merged on the owner's word ("Merge and push ota"; `main`
+  452d0b5, rollback point 8e8afe2) and published over the air once from his PC: update
+  group f721d546-5ac4-4e58-8870-817db8f2efe4, channel production, runtime 1.0.0, iOS.
+  No build. Not yet confirmed on his phone. The Expo project is linked to this GitHub
+  repository since 2026-12-10 (nothing run through it yet).
+- 2026-12-11: release flow for all the owner's apps (his words, project chat): when a
+  release is ready he gets one yes or no with what goes in; his yes covers merge, build,
+  TestFlight and submit for exactly that list; anything new needs a new ask. Planned by
+  the release desk (PROPOSED here until it is in ROADMAP): 1.1 on 19 January 2027.
+  `docs/OTA_UPDATES.md` now says what may go over the air to the live app.
+- 2026-12-28, for version 1.1 (pull request 7; not merged, not built, not on any phone):
+  - Import from a website link (ROADMAP 8b, D-017): "Found it on a website?" on the add
+    screen. The phone fetches the page itself and `src/core/importLink.ts` reads the
+    page's own recipe data (schema.org Recipe) into the boxes; the address is kept in
+    Notes. No server, no new package.
+  - iPad, VoiceOver and large-text pass (ROADMAP 11) over every screen: `src/ui/a11y.ts`,
+    text caps in `src/ui/theme.ts`, a busy and disabled state on the shared button, the
+    Recipes top stays in view while a screen reader is on (`keepTop`), iPad reading size
+    1.2 on the recipe page and cook mode, chips and text links 44 points high, the
+    recipe photo capped at 45% of the window height, a low-window Recipes top for a
+    phone on its side.
+  - Independent review: 1 docs finding, 5 to fix, 8 small; all fixed except three left on
+    purpose (older Latin-1 pages may show odd letters; international domain names are
+    refused; where a streamed read is not available a page with no stated length is read
+    whole). The parser is bounded against hostile pages (40 timing tests).
+  - `version` 1.1.0 in `app.json`. `npm run validate` passes (160 tests).
+  - Founding Family fixes: none on file (no TestFlight feedback, reviews or crashes).
+

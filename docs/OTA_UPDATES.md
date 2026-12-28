@@ -11,6 +11,13 @@ TypeScript, screen text, colours, numbers, and CONTENT: a new `content/recipes.j
 and new photos from the Cooking project. That is how new recipe batches reach cooks
 without a store build.
 
+Since the app is live (2026-12-10) the owner's rule for all his apps, as passed on by the
+project's coordinator and release desk (2026-12-09 and 2026-12-11; his own wording is in
+the project chat, not in this repository): over the air is for fixes, wording, small
+tuning and, for this app, new or corrected recipes, photos and credits. A new screen or
+new behaviour goes through a store build and App Review. Each publish still needs his
+word.
+
 Never over the air: a new native package, a change to the native parts of `app.json`
 (permissions, bundle id, icon, splash, plugins). Those need a store build.
 

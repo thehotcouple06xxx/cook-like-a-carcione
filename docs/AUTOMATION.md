@@ -1,8 +1,10 @@
 # Build and release automation - Cook Like a Carcione
 
-Status: files in place, NOTHING run. The same recipe as the owner's other apps (his
-standard of 2026-12-06 for all apps and future ones). No Expo project exists yet, so
-none of this can run until the steps under "Before the first build" are done.
+Status: files in place; no recipe in `.eas/workflows/` has been run. The same recipe as
+the owner's other apps (his standard of 2026-12-06 for all apps and future ones). The
+Expo project @thehotcouple06xxx/cook-like-a-carcione exists and is linked to this GitHub
+repository since 2026-12-10 (done in the owner's browser on his word), so a build can be
+started from GitHub; builds 1 and 2 and both over-the-air updates were run from his PC.
 
 ## What stays with the owner, always
 

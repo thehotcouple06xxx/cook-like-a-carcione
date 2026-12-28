@@ -1,4 +1,4 @@
-import { SCROLL_START, settle, trackScroll, type ScrollTrack } from '../hideOnScroll';
+import { keepTop, SCROLL_START, settle, trackScroll, type ScrollTrack } from '../hideOnScroll';
 
 const MAX = 300;
 const run = (ys: number[], pinned = false, from: ScrollTrack = SCROLL_START) => ys.reduce((t, y) => trackScroll(t, y, MAX, pinned), from);
@@ -48,5 +48,27 @@ describe('the top of a list moves away while scrolling', () => {
 
   it('never rests out of view where that would leave a gap above the list', () => {
     expect(settle({ y: 200, off: 200 }, MAX)).toBe(0);
+  });
+});
+
+describe('the top stays in view for a screen reader', () => {
+  it('moves away as usual when no screen reader is on', () => {
+    expect(keepTop(false, 330, 932)).toBe(false);
+  });
+
+  it('stays when a screen reader is on and the list keeps two fifths of the window', () => {
+    expect(keepTop(true, 330, 932)).toBe(true);
+    expect(keepTop(true, 358, 667)).toBe(true);
+    expect(keepTop(true, 400, 667)).toBe(true);
+  });
+
+  it('moves away when it would leave the list less than that', () => {
+    expect(keepTop(true, 330, 430)).toBe(false);
+    expect(keepTop(true, 401, 667)).toBe(false);
+    expect(keepTop(true, 700, 932)).toBe(false);
+  });
+
+  it('is not kept before it has been measured', () => {
+    expect(keepTop(true, 0, 932)).toBe(false);
   });
 });

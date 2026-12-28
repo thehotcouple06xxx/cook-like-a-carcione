@@ -24,6 +24,12 @@ ID created by the app and, if an update failed to start, technical crash details
 does not include your name, email, location or anything you saved in the app. We do not
 use it to identify or track you.
 
+**Recipes from a website (version 1.1; PROPOSED wording, NOT on the live page yet).**
+When you paste a web address under "Found it on a website?", your device asks that
+website for the page, the same way a browser would, so that website sees the request
+and your internet address. Nothing is sent to us. The recipe that is read is saved only
+on your device.
+
 **Email.** "Suggest an idea" opens your own email app. We receive only what you choose
 to send, and use it only to answer you and improve the app.
 
@@ -41,5 +47,8 @@ the app. Nutrition numbers are estimates and not medical advice.
 - Identifiers: Device ID. Used for Analytics and App Functionality. Not linked to the person. Not
   used for tracking.
 - Diagnostics: Crash Data. Used for App Functionality. Not linked. Not tracking.
+- Version 1.1's link import does not change these answers (the agent's reading of
+  Apple's definition: the request goes from the device to a website the person chose,
+  and neither we nor a partner of ours receives it).
 - Nothing else. Health and fitness details typed into Macros never leave the device, so
   they are not "collected" in Apple's sense.

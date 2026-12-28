@@ -18,6 +18,13 @@ export function splitTemps(s: string): TextPart[] {
   return out;
 }
 
+/** Recipe text without the temperature marks, for a screen reader to say. */
+export function plainText(s: string): string {
+  return splitTemps(s)
+    .map((p) => p.text)
+    .join('');
+}
+
 export const CONTAINS_LABEL: Record<string, string> = {
   dairy: 'Dairy', gluten: 'Gluten', egg: 'Egg', peanut: 'Peanut', treenut: 'Tree nuts', soy: 'Soy',
   sesame: 'Sesame', fish: 'Fish', shellfish: 'Shellfish', pork: 'Pork', beef: 'Beef', poultry: 'Poultry',

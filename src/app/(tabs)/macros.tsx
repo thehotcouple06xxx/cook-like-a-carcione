@@ -11,16 +11,21 @@ import { useSaved, type TargetText } from '@/state/store';
 import { Button, Choice, kit, PageHead, Panel, TextLink } from '@/ui/kit';
 import { Page } from '@/ui/Page';
 import { RecipeRow } from '@/ui/RecipeRow';
-import { C, F } from '@/ui/theme';
+import { say, useTextScale } from '@/ui/a11y';
+import { C, CAP, F } from '@/ui/theme';
 
 const SEX = [['male', 'Male'], ['female', 'Female']] as const;
 const digits = (t: string) => t.replace(/[^0-9]/g, '').slice(0, 4);
 
-function Num({ label, value, onChange, placeholder }: { label: string; value: string; onChange: (v: string) => void; placeholder?: string }) {
+function Num({ label, spoken, value, onChange, placeholder }: { label: string; spoken?: string; value: string; onChange: (v: string) => void; placeholder?: string }) {
+  // A box wide enough for four digits at the person's text size; fewer fit on a row then.
+  const scale = Math.min(useTextScale(), CAP.chrome);
   return (
-    <View style={s.num}>
-      <Text style={kit.fieldLabel}>{label}</Text>
-      <TextInput value={value} onChangeText={(t) => onChange(digits(t))} keyboardType="number-pad" placeholder={placeholder} placeholderTextColor={C.muted} style={kit.input} accessibilityLabel={label} />
+    <View style={[s.num, { minWidth: 72 * scale }]}>
+      <Text style={kit.fieldLabel} maxFontSizeMultiplier={CAP.chrome} accessible={false}>
+        {label}
+      </Text>
+      <TextInput value={value} onChangeText={(t) => onChange(digits(t))} keyboardType="number-pad" placeholder={placeholder} placeholderTextColor={C.muted} style={kit.input} maxFontSizeMultiplier={CAP.chrome} accessibilityLabel={spoken ?? label} />
     </View>
   );
 }
@@ -29,10 +34,12 @@ function Bar({ label, value, target, unit }: { label: string; value: number; tar
   const over = target > 0 && value > target * 1.05;
   const text = `${Math.round(value)}${unit}${target > 0 ? ` / ${target}${unit}` : ''}`;
   return (
-    <View style={{ gap: 4 }} accessible accessibilityLabel={`${label} ${text}`}>
+    <View style={{ gap: 4 }} accessible accessibilityRole="progressbar" accessibilityLabel={`${label}: ${Math.round(value)}${unit === 'g' ? ' grams' : ''}${target > 0 ? ` of ${target}` : ', no target set'}${over ? ', over target' : ''}`}>
       <View style={s.barTop}>
         <Text style={kit.bold}>{label}</Text>
-        <Text style={kit.mono}>{text}</Text>
+        <Text style={kit.mono} maxFontSizeMultiplier={CAP.chrome}>
+          {text}
+        </Text>
       </View>
       <View style={s.track}>
         <View style={[s.fill, { width: `${pct}%` }, over && { backgroundColor: C.ember }]} />
@@ -64,9 +71,9 @@ export default function Macros() {
         <Choice label="Sex (for the formula)" options={SEX} value={profile.sex} onChange={(v) => setProfile({ sex: v })} />
         <View style={s.nums}>
           <Num label="Age" value={profile.age} onChange={set('age')} placeholder="30" />
-          <Num label="Height ft" value={profile.ft} onChange={set('ft')} placeholder="5" />
-          <Num label="Height in" value={profile.inch} onChange={set('inch')} placeholder="10" />
-          <Num label="Weight lb" value={profile.lb} onChange={set('lb')} placeholder="180" />
+          <Num label="Height ft" spoken="Height, feet" value={profile.ft} onChange={set('ft')} placeholder="5" />
+          <Num label="Height in" spoken="Height, inches" value={profile.inch} onChange={set('inch')} placeholder="10" />
+          <Num label="Weight lb" spoken="Weight, pounds" value={profile.lb} onChange={set('lb')} placeholder="180" />
         </View>
         <Choice label="Activity" options={ACTIVITY} value={profile.act} onChange={set('act')} />
         <Choice label="Goal" options={GOALS} value={profile.goal} onChange={set('goal')} />
@@ -83,15 +90,23 @@ export default function Macros() {
                   ['Fat', `${est.f} g`],
                 ] as const
               ).map(([k, v]) => (
-                <View key={k} style={s.tile} accessible accessibilityLabel={`${k} ${v}`}>
-                  <Text style={s.tileV}>{v}</Text>
-                  <Text style={s.tileK}>{k}</Text>
+                <View key={k} style={s.tile} accessible accessibilityLabel={`${k} ${v.replace(' g', ' grams')}`}>
+                  <Text style={s.tileV} maxFontSizeMultiplier={CAP.tight}>
+                    {v}
+                  </Text>
+                  <Text style={s.tileK} maxFontSizeMultiplier={CAP.tight}>
+                    {k}
+                  </Text>
                 </View>
               ))}
             </View>
             <Text style={kit.hint}>You burn about {est.tdee} kcal a day.</Text>
             {est.veryLow ? <Text style={s.warn}>That's a very low target. Consider a gentler goal, and talk to a doctor or dietitian before eating this little.</Text> : null}
-            <Button label="Use these as my targets" onPress={() => setTarget({ kcal: String(est.kcal), p: String(est.p), c: String(est.c), f: String(est.f) })} />
+            <Button label="Use these as my targets" onPress={() => {
+                setTarget({ kcal: String(est.kcal), p: String(est.p), c: String(est.c), f: String(est.f) });
+                say('These are now your targets');
+              }}
+            />
           </>
         ) : (
           <Text style={kit.hint}>Enter age, height and weight to see an estimate.</Text>
@@ -101,9 +116,9 @@ export default function Macros() {
       <Panel title="2 · Targets in use" hint="Change any number. These set the bars below.">
         <View style={s.nums}>
           <Num label="Calories" value={target.kcal} onChange={setT('kcal')} />
-          <Num label="Protein g" value={target.p} onChange={setT('p')} />
-          <Num label="Carbs g" value={target.c} onChange={setT('c')} />
-          <Num label="Fat g" value={target.f} onChange={setT('f')} />
+          <Num label="Protein g" spoken="Protein, grams" value={target.p} onChange={setT('p')} />
+          <Num label="Carbs g" spoken="Carbs, grams" value={target.c} onChange={setT('c')} />
+          <Num label="Fat g" spoken="Fat, grams" value={target.f} onChange={setT('f')} />
         </View>
       </Panel>
 
@@ -120,17 +135,32 @@ export default function Macros() {
               const sv = r.serving ?? ['', 0, 0, 0, 0];
               return (
                 <View key={i} style={s.dayRow}>
-                  <View style={{ flex: 1 }}>
+                  <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: 200 }} accessible>
                     <Text style={kit.bold}>{r.title}</Text>
-                    <Text style={kit.mono}>
+                    <Text style={kit.mono} maxFontSizeMultiplier={CAP.chrome}>
                       {portionLabel(it.n)} serving · {Math.round(sv[1] * it.n)} kcal · {Math.round(sv[2] * it.n)}g P
                     </Text>
                   </View>
-                  <TextLink label="Remove" tone="ember" onPress={() => removeFromDay(i)} />
+                  <TextLink
+                    label="Remove"
+                    a11yLabel={`Remove ${r.title} from my day`}
+                    tone="ember"
+                    onPress={() => {
+                      removeFromDay(i);
+                      say(`${r.title} removed from my day`);
+                    }}
+                  />
                 </View>
               );
             })}
-            <TextLink label="Clear today" tone="ember" onPress={clearDay} />
+            <TextLink
+              label="Clear today"
+              tone="ember"
+              onPress={() => {
+                clearDay();
+                say('Today is cleared');
+              }}
+            />
           </>
         ) : (
           <Text style={kit.hint}>Nothing logged yet today.</Text>
@@ -172,8 +202,8 @@ const s = StyleSheet.create({
   tileV: { fontFamily: F.display, fontSize: 19, color: C.ink },
   tileK: { fontFamily: F.mono, fontSize: 11, color: C.muted, textTransform: 'uppercase', marginTop: 2 },
   warn: { fontFamily: F.body, fontSize: 15, lineHeight: 21, color: '#FFB59E' },
-  barTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
+  barTop: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 12, justifyContent: 'space-between', alignItems: 'baseline' },
   track: { height: 10, backgroundColor: C.card2, borderRadius: 5, overflow: 'hidden' },
   fill: { height: 10, backgroundColor: C.accent, borderRadius: 5 },
-  dayRow: { flexDirection: 'row', alignItems: 'center', gap: 10, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.rule, paddingTop: 8 },
+  dayRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 10, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.rule, paddingTop: 8 },
 });

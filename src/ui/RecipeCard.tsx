@@ -7,7 +7,8 @@ import { glance } from '@/core/text';
 import type { Recipe } from '@/core/types';
 import { photoFor } from '@/data/cookbook';
 import { Tag } from './kit';
-import { C, F } from './theme';
+import { useTextScale } from './a11y';
+import { C, CAP, F } from './theme';
 
 interface Props {
   recipe: Recipe;
@@ -24,9 +25,12 @@ export const RecipeCard = memo(function RecipeCard({ recipe: r, favorite, swap, 
   const first = r.g.find((x) => x[0] === 'Serves' || x[0] === 'Makes');
   const serves = first ? `${first[0]} ${first[1]}` : '';
   const photo = photoFor(r);
+  // At the standard text size a long name stops at three lines; with larger text nothing is cut.
+  const large = useTextScale() > 1.15;
+  const veg = !!r.diet?.includes('vegetarian');
   return (
     <View style={[s.card, width ? { width } : null]}>
-      <Pressable onPress={() => onOpen(r.id)} accessibilityRole="button" accessibilityLabel={`${[r.title, total, serves].filter(Boolean).join('. ')}.${r.status === 'Tested' ? ' Tested.' : ''}${swap ? ' Swap available.' : ''}`} style={({ pressed }) => pressed && { opacity: 0.85 }}>
+      <Pressable onPress={() => onOpen(r.id)} accessibilityRole="button" accessibilityLabel={`${[r.title, total, serves].filter(Boolean).join('. ')}.${r.status === 'Tested' ? ' Tested.' : ''}${swap ? ' Swap available.' : ''}${veg ? ' Vegetarian.' : ''}`} style={({ pressed }) => [s.open, pressed && { opacity: 0.85 }]}>
         {photo ? (
           <Image source={photo} style={s.photo} contentFit="cover" transition={150} accessible={false} />
         ) : (
@@ -35,13 +39,13 @@ export const RecipeCard = memo(function RecipeCard({ recipe: r, favorite, swap, 
           </View>
         )}
         <View style={s.body}>
-          <Text style={s.kicker} numberOfLines={1}>
+          <Text style={s.kicker} numberOfLines={large ? undefined : 1} maxFontSizeMultiplier={CAP.chrome}>
             {r.ch}
           </Text>
-          <Text style={s.title} numberOfLines={2}>
+          <Text style={s.title} numberOfLines={large ? undefined : 3} maxFontSizeMultiplier={CAP.chrome}>
             {r.title}
           </Text>
-          <Text style={s.meta} numberOfLines={1}>
+          <Text style={s.meta} numberOfLines={large ? undefined : 2} maxFontSizeMultiplier={CAP.chrome}>
             {total}
             {total && serves ? ' · ' : ''}
             {serves}
@@ -49,7 +53,7 @@ export const RecipeCard = memo(function RecipeCard({ recipe: r, favorite, swap, 
           <View style={s.tags}>
             {r.status === 'Tested' ? <Tag label="Tested" tone="ok" /> : null}
             {swap ? <Tag label="Swap available" tone="ember" /> : null}
-            {r.diet?.includes('vegetarian') ? <Tag label="Vegetarian" tone="ok" /> : null}
+            {veg ? <Tag label="Vegetarian" tone="ok" /> : null}
             {r.f.slice(0, 2).map((x) => (FILTER_LABEL[x] ? <Tag key={x} label={FILTER_LABEL[x]} /> : null))}
           </View>
         </View>
@@ -57,7 +61,8 @@ export const RecipeCard = memo(function RecipeCard({ recipe: r, favorite, swap, 
       <Pressable
         onPress={() => onStar(r.id)}
         accessibilityRole="button"
-        accessibilityLabel={favorite ? `Remove ${r.title} from favorites` : `Add ${r.title} to favorites`}
+        accessibilityLabel={`Favorite: ${r.title}`}
+        accessibilityHint={favorite ? 'Removes it from your favorites' : 'Adds it to your favorites'}
         accessibilityState={{ selected: favorite }}
         hitSlop={6}
         style={s.star}>
@@ -69,6 +74,7 @@ export const RecipeCard = memo(function RecipeCard({ recipe: r, favorite, swap, 
 
 const s = StyleSheet.create({
   card: { backgroundColor: C.card, borderRadius: 14, borderWidth: 1, borderColor: C.rule, overflow: 'hidden' },
+  open: { flexGrow: 1 },
   photo: { width: '100%', aspectRatio: 16 / 9, backgroundColor: C.card2 },
   noPhoto: { alignItems: 'center', justifyContent: 'center' },
   initial: { fontFamily: F.display, fontSize: 64, color: C.chipEdge },
